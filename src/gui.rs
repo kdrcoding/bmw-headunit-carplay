@@ -194,8 +194,9 @@ fn about(ui: &mut egui::Ui) {
                 official release zip, downloaded from its GitHub release and checked against its sha256, every file copied unchanged. \
                 CarPlay needs the user's own MFi identity; this app has none and never gives one. CPPlugin, libcicplay and the c64avc \
                 decoder are under the GNU GPL v3.0; its cicaalive and dspload come from AAPlugin and stay under the PolyForm \
-                Noncommercial License 1.0.0 (Required Notice: Copyright (c) 2026 josemalm32). The release's NOTICE lists mbed TLS, lwIP \
-                and its other parts.\n\
+                Noncommercial License 1.0.0 (Required Notice: Copyright (c) 2026 josemalm32). Its install menu (instmenu) is under the \
+                PolyForm Noncommercial License 1.0.0 too (Required Notice: Install menu by jmalm and scrypt_tokens). The release's \
+                NOTICE lists mbed TLS, lwIP and its other parts.\n\
                 Copyright (C) 2026 CPL-CIC_Plugin contributors", crate::cic::CPL_VERSION));
             link(ui, crate::cic::CPL_PROJECT, crate::cic::CPL_PROJECT);
         });
@@ -704,8 +705,8 @@ impl App {
                         }
                         ui.label("one USB stick in this laptop, 32 GB or less: it is erased.");
                     });
-                    step(ui, "3", if cp { "Car: ignition on, wait 2 min. Stick into the GLOVEBOX USB. It installs and restarts by itself \
-                        (a red screen is normal). Don't pull it before." } else { "Car: ignition on, wait until the CIC has started. Stick into \
+                    step(ui, "3", if cp { "Car: ignition on, wait 2 min. Stick into the GLOVEBOX USB. The install menu comes up: iDrive \
+                        knob > Install CarPlay. It restarts once by itself (a red screen is normal). Don't pull it before." } else { "Car: ignition on, wait until the CIC has started. Stick into \
                         the car's USB. It installs and restarts by itself. Don't pull it before." });
                     step(ui, "4", if cp { "Stick out. CD/Multimedia > CarPlay > Connect, iPhone into the glovebox USB, allow CarPlay. \
                         First time: 1-2 min." } else { "Stick out, phone in with a data cable: Multimedia > Android Auto > Conectar Android Auto." });
@@ -738,7 +739,10 @@ impl App {
                                 Get wired CarPlay working first.");
                             qa(ui, "\"This CIC's software is not supported\"", "CarPlay knows most 2009-2012 CIC software, not all. Nothing \
                                 is broken; ask for yours on the project page below.");
-                            qa(ui, "Take CarPlay off again", "Remove CarPlay, below: it makes the project's remove stick. Same steps in the car.");
+                            qa(ui, "The install menu says CIC Unsupported", "REMOTE_HMI is not aktiv in CIC / HU_CIC, or CarPlay does not \
+                                know this CIC's software yet. The menu then offers only Extract FS0: Read CIC result says what to send.");
+                            qa(ui, "Take CarPlay off again", "Remove CarPlay, below: it makes the project's install stick. In the car choose \
+                                Uninstall CarPlay in its menu.");
                         } else {
                             qa(ui, "Nothing happens when the stick is in", "Wait until the CIC has fully started, then plug in. Make the stick \
                                 again with this app; try another stick.");
@@ -1214,7 +1218,7 @@ impl eframe::App for App {
                         "mgu-ssh" => "MGU-SSH is open (as administrator): back up the coding first, then its one-click flow.",
                         "mgu-first-install" => "The mgu Store installer is open in its own window: answer its questions there.",
                         "mgu-uninstall" => "The mgu Store remover is open in its own window: it asks before it removes anything.",
-                        "cic-remove" => "Remove stick ready. In the car: CIC fully started, stick into the glovebox USB, wait for the restart.",
+                        "cic-remove" => "Stick ready. In the car: CIC fully started, stick into the glovebox USB, choose Uninstall CarPlay in its menu, wait for the restart.",
                         "cic-result" => "The CIC's report is in the details below.",
                         "knob-fix" if log.contains("fix added") => "Controller fix added. The head unit is restarting: then try the iDrive controller in CarPlay.",
                         "knob-unfix" if log.contains("fix removed") => "Controller fix removed. The head unit is restarting.",
