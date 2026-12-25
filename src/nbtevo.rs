@@ -381,7 +381,7 @@ const INVENTORY: [(&str, &str); 12] = [
 
 fn inventory(nbt: &Nbt, on: &str) -> String {
     let nodes: &[(&str, &str)] = if on.is_empty() { &[("this node", "")] } else { &[("this node", ""), ("hu-omap", on)] };
-    let mut r = format!("NBT CarPlay {} by kdrcoding (esysmax.com): hardware report for our own CarPlay on NBT EVO (in the works, NOT TESTED in a car yet)\n\n", env!("CARGO_PKG_VERSION"));
+    let mut r = format!("NBT CarPlay {} by esysmax (esysmax.com): hardware report for our own CarPlay on NBT EVO (in the works, NOT TESTED in a car yet)\n\n", env!("CARGO_PKG_VERSION"));
     for (title, cmd) in INVENTORY {
         for (node, pre) in nodes {
             r.push_str(&format!("== {title} ({node}) ==\n"));

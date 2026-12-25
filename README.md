@@ -1,6 +1,6 @@
 # NBT CarPlay - free CarPlay installer for BMW NBT (iDrive 4)
 
-**By [kdrcoding](https://github.com/kdrcoding)** · [esysmax.com](https://esysmax.com)
+**By [esysmax](https://esysmax.com)**
 
 A free one-click Windows installer that puts CarPlay / Android Auto on BMW NBT (iDrive 4) head units, CarPlay
 Advanced Settings on NBT EVO (iDrive 5 / 6: it improves CarPlay that already works, it does not activate it) and Android Auto or Apple CarPlay on EntryNav2 head units, from the ENET cable or remotely. **[Download the latest version](../../releases/latest)**
@@ -11,7 +11,7 @@ Fault Codes, and the mgu Store with every iDrive 7 / 8 app): [see the list](#mor
 
 Free for everyone: no licence, no account.
 
-> **Coming in the next version** (already in the code here, not in the download yet): four newer apps.
+> **New in 1.2.4:** four newer apps, and fixes.
 > - **Wireless on the original NBT, nbt-wireless 2026.12.25:** Android phones that were on the car's Bluetooth but never started
 >   wireless Android Auto are now woken up by the NBT itself. Wireless CarPlay also works without the `BTAS_IAP` coding. It works
 >   only with the CarPlay version this app installs, so the app now checks that first and changes nothing when it does not fit.
@@ -19,10 +19,10 @@ Free for everyone: no licence, no account.
 >   plays; the car's Bluetooth stays connected; the telephone key on the wheel hangs up.
 > - **myNBT Apps 1.3.0:** new Temperatures, Tuning Health, Fault Memory and xDrive apps, four dashboard styles, mph and °F.
 > - **ID6 Apps 2.1.1:** new MDrive app (power, G-force, tyres, drive recording) and 24 new looks.
-> - **Fixes by kdrcoding:** wireless reads the CarPlay version before it writes anything; Start with car refuses when it would stay
+> - **Fixes by esysmax:** wireless reads the CarPlay version before it writes anything; Start with car refuses when it would stay
 >   silent; big app downloads are unpacked piece by piece; a PC keeps its internet while the Radxa is plugged into it.
 >
-> **New in 1.2.3:** wireless on the original NBT installs without the false "Read-back mismatch" error, and Android Auto on CIC can also be the newest AAPlugin 1.1.3, for many more CIC versions. From 1.2.2: on the Radxa page you pick your home Wi-Fi from a list, **Make it normal again** brings back a USB stick or SD card, and **Stop** ends the writing. From 1.2.1: **Make SD card** puts your Wi-Fi on the Radxa's card also when Windows shows no drive for it. From 1.2.0: a new window with a menu on the left (your car, then the tools), a link when a newer version is out, and **Save logs** says what is wrong and what to do.
+> **From 1.2.3:** wireless on the original NBT installs without the false "Read-back mismatch" error, and Android Auto on CIC can also be the newest AAPlugin 1.1.3, for many more CIC versions. From 1.2.2: on the Radxa page you pick your home Wi-Fi from a list, **Make it normal again** brings back a USB stick or SD card, and **Stop** ends the writing. From 1.2.1: **Make SD card** puts your Wi-Fi on the Radxa's card also when Windows shows no drive for it. From 1.2.0: a new window with a menu on the left (your car, then the tools), a link when a newer version is out, and **Save logs** says what is wrong and what to do.
 >
 > **Since 1.1.3:** every error has a [code](#error-codes) and says what to do, and the app finds out by itself why no head unit answers.
 >
@@ -641,7 +641,7 @@ Rust stable (MSVC). From this folder: `cargo build --release`, and for the link 
 `cargo build --release --manifest-path car-link/Cargo.toml` (standard library only). The exe icon and version details need the
 Windows SDK's rc.exe; without it, the exe builds without them.
 
-## Fixes and tools by kdrcoding
+## Fixes and tools by esysmax
 
 | What | Where |
 |---|---|
@@ -664,4 +664,4 @@ package is checked are in [NOTICE.md](NOTICE.md) and on the app's About page.
 
 ---
 
-Made by [kdrcoding](https://github.com/kdrcoding) · [esysmax.com](https://esysmax.com)
+Made by [esysmax](https://esysmax.com)
