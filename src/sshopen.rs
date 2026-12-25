@@ -62,7 +62,83 @@ pub(crate) fn removable_drives() -> Vec<(String, String)> {
         v
     }
     #[cfg(not(windows))]
-    Vec::new()
+    {
+        parse_diskutil_list(&std::process::Command::new("diskutil")
+            .args(["list", "-plist", "external", "physical"])
+            .output()
+            .map(|o| String::from_utf8_lossy(&o.stdout).into_owned())
+            .unwrap_or_default())
+    }
+}
+
+/// parse `diskutil list -plist external physical` output into (mount_point, filesystem) pairs
+#[cfg(not(windows))]
+fn parse_diskutil_list(xml: &str) -> Vec<(String, String)> {
+    let mut drives = Vec::new();
+    // find every leaf <dict>…</dict> (no nested <dict>) that has a MountPoint — these are partitions
+    let mut pos = 0;
+    while let Some(i) = xml[pos..].find("<dict>") {
+        let open = pos + i;
+        let content_start = open + 6;
+        let close = match xml[content_start..].find("</dict>") {
+            Some(e) => content_start + e,
+            None => break,
+        };
+        let content = &xml[content_start..close];
+        if content.contains("<dict>") {
+            // not a leaf dict — advance past this <dict> tag to find the inner ones
+            pos = content_start;
+            continue;
+        }
+        let mount = plist_string(content, "MountPoint");
+        if !mount.is_empty() {
+            let fs = plist_string(content, "FilesystemName").to_lowercase();
+            // "MS-DOS (FAT32)" -> "fat32", "ExFAT" -> "exfat", etc.
+            let fs_short = if fs.contains("fat32") { "FAT32".to_string() }
+                else if fs.contains("exfat") { "exFAT".to_string() }
+                else if fs.is_empty() { "unknown".to_string() }
+                else { fs };
+            drives.push((mount, fs_short));
+        }
+        pos = close + 7;
+    }
+    drives
+}
+
+/// read a <string> value after a <key>name</key> in plist XML
+#[cfg(not(windows))]
+fn plist_string(xml: &str, key: &str) -> String {
+    let needle = format!("<key>{key}</key>");
+    let Some(ki) = xml.find(&needle) else { return String::new() };
+    let after = &xml[ki + needle.len()..];
+    let Some(si) = after.find("<string>") else { return String::new() };
+    let val_start = si + 8;
+    let Some(ei) = after[val_start..].find("</string>") else { return String::new() };
+    after[val_start..val_start + ei].to_string()
+}
+
+/// the whole disk identifier (e.g. "disk2") for a mount point, from `diskutil info -plist`
+#[cfg(not(windows))]
+fn diskutil_parent_disk(mount: &str) -> Option<String> {
+    let out = std::process::Command::new("diskutil")
+        .args(["info", "-plist", mount])
+        .output().ok()?;
+    if !out.status.success() { return None; }
+    let xml = String::from_utf8_lossy(&out.stdout);
+    let parent = plist_string(&xml, "ParentWholeDisk");
+    if parent.is_empty() { None } else { Some(parent) }
+}
+
+/// read an <integer> value after a <key>name</key> in plist XML
+#[cfg(not(windows))]
+fn plist_integer(xml: &str, key: &str) -> Option<u64> {
+    let needle = format!("<key>{key}</key>");
+    let ki = xml.find(&needle)?;
+    let after = &xml[ki + needle.len()..];
+    let si = after.find("<integer>")?;
+    let val_start = si + 9;
+    let ei = after[val_start..].find("</integer>")?;
+    after[val_start..val_start + ei].trim().parse().ok()
 }
 
 /// format a removable drive as FAT32 (erases it). Only ever called on a drive `removable_drives()` returned,
@@ -106,8 +182,26 @@ fn drive_bytes(root: &str) -> Option<u64> {
     let (mut a, mut total, mut c) = (0u64, 0u64, 0u64);
     (unsafe { GetDiskFreeSpaceExW(w.as_ptr(), &mut a, &mut total, &mut c) } != 0).then_some(total)
 }
+
 #[cfg(not(windows))]
-pub(crate) fn format_fat32(_root: &str) -> R<()> {
+pub(crate) fn format_fat32(root: &str) -> R<()> {
+    if let Some(dir) = crate::test_hook("NBT_TEST_STICK") {
+        for e in std::fs::read_dir(&dir).into_iter().flatten().flatten() {
+            let _ = std::fs::remove_file(e.path());
+        }
+        return Ok(());
+    }
+    let disk = diskutil_parent_disk(root)
+        .ok_or(format!("Cannot find the disk identifier for {root}. Is the USB stick still plugged in?"))?;
+    let out = std::process::Command::new("diskutil")
+        .args(["eraseDisk", "FAT32", "NBTSSH", &format!("/dev/{disk}")])
+        .output()
+        .map_err(|e| format!("Could not format {root}: {e}"))?;
+    if !out.status.success() {
+        let stderr = String::from_utf8_lossy(&out.stderr);
+        return Err(format!(
+            "Could not format {root} as FAT32: {stderr}\nFormat it yourself (Disk Utility > Erase > MS-DOS FAT), then click Prepare USB stick again."));
+    }
     Ok(())
 }
 
@@ -176,13 +270,14 @@ pub(crate) fn stick_now() -> (String, u32) {
     (format!("{} {label}", root.trim_end_matches('\\')).trim_end().to_string(), serial)
 }
 
-/// the files on the stick (Windows' own System Volume Information left out)
+/// the files on the stick (OS metadata directories left out)
 pub(crate) fn stick_files(root: &str) -> R<Vec<String>> {
+    const SKIP: &[&str] = &["System Volume Information", ".fseventsd", ".Spotlight-V100", ".Trashes", ".DS_Store"];
     Ok(std::fs::read_dir(root)
         .map_err(|e| format!("Cannot open the stick {root}: {e}"))?
         .flatten()
         .map(|e| e.file_name().to_string_lossy().into_owned())
-        .filter(|n| !n.eq_ignore_ascii_case("System Volume Information"))
+        .filter(|n| !SKIP.iter().any(|s| n.eq_ignore_ascii_case(s)))
         .collect())
 }
 
@@ -527,5 +622,96 @@ mod tests {
         tar[257..262].copy_from_slice(b"ustar");
         assert!(looks_like_unlock(&tar));
         assert!(!looks_like_unlock(b"MZ not a tar"));
+    }
+
+    #[cfg(not(windows))]
+    #[test]
+    fn removable_drives_no_external() {
+        let xml = r#"<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict><key>AllDisksAndPartitions</key><array>
+<dict><key>DeviceIdentifier</key><string>disk0</string><key>Content</key><string>GUID_partition_scheme</string></dict>
+</array></dict></plist>"#;
+        assert_eq!(super::parse_diskutil_list(xml), Vec::<(String, String)>::new());
+    }
+
+    #[cfg(not(windows))]
+    #[test]
+    fn removable_drives_one_fat32_stick() {
+        let xml = r#"<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict><key>AllDisksAndPartitions</key><array>
+<dict>
+  <key>DeviceIdentifier</key><string>disk2</string>
+  <key>Partitions</key><array>
+    <dict>
+      <key>MountPoint</key><string>/Volumes/USBSTICK</string>
+      <key>FilesystemName</key><string>MS-DOS (FAT32)</string>
+      <key>Content</key><string>Microsoft Basic Data</string>
+    </dict>
+  </array>
+</dict>
+</array></dict></plist>"#;
+        let drives = super::parse_diskutil_list(xml);
+        assert_eq!(drives, vec![("/Volumes/USBSTICK".to_string(), "FAT32".to_string())]);
+    }
+
+    #[cfg(not(windows))]
+    #[test]
+    fn removable_drives_multiple_partitions() {
+        let xml = r#"<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict><key>AllDisksAndPartitions</key><array>
+<dict>
+  <key>DeviceIdentifier</key><string>disk3</string>
+  <key>Partitions</key><array>
+    <dict>
+      <key>MountPoint</key><string>/Volumes/DATA</string>
+      <key>FilesystemName</key><string>ExFAT</string>
+    </dict>
+    <dict>
+      <key>MountPoint</key><string>/Volumes/BOOT</string>
+      <key>FilesystemName</key><string>MS-DOS (FAT32)</string>
+    </dict>
+  </array>
+</dict>
+</array></dict></plist>"#;
+        let drives = super::parse_diskutil_list(xml);
+        assert_eq!(drives, vec![
+            ("/Volumes/DATA".to_string(), "exFAT".to_string()),
+            ("/Volumes/BOOT".to_string(), "FAT32".to_string()),
+        ]);
+    }
+
+    #[cfg(not(windows))]
+    #[test]
+    fn removable_drives_unmounted_partition() {
+        let xml = r#"<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict><key>AllDisksAndPartitions</key><array>
+<dict>
+  <key>DeviceIdentifier</key><string>disk2</string>
+  <key>Partitions</key><array>
+    <dict>
+      <key>MountPoint</key><string></string>
+      <key>FilesystemName</key><string>MS-DOS (FAT32)</string>
+    </dict>
+  </array>
+</dict>
+</array></dict></plist>"#;
+        assert_eq!(super::parse_diskutil_list(xml), Vec::<(String, String)>::new());
+    }
+
+    #[cfg(not(windows))]
+    #[test]
+    fn plist_string_basic() {
+        let xml = r#"<dict><key>Name</key><string>hello</string></dict>"#;
+        assert_eq!(super::plist_string(xml, "Name"), "hello");
+        assert_eq!(super::plist_string(xml, "Missing"), "");
+    }
+
+    #[cfg(not(windows))]
+    #[test]
+    fn plist_integer_basic() {
+        let xml = r#"<dict><key>TotalSize</key><integer>16000000000</integer></dict>"#;
+        assert_eq!(super::plist_integer(xml, "TotalSize"), Some(16_000_000_000u64));
+        assert_eq!(super::plist_integer(xml, "Missing"), None);
     }
 }
