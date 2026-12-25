@@ -11,7 +11,11 @@ Fault Codes, and the mgu Store with every iDrive 7 / 8 app): [see the list](#mor
 
 Free for everyone: no licence, no account.
 
-> **New in 1.2.4:** four newer apps, and fixes.
+> **New in 1.2.5** (fixes by esysmax):
+> - **Open SSH with the USB stick:** the steps now say 10 minutes and then a restart, with a **Reboot head unit** button right there.
+> - **No sound in CarPlay or Android Auto (NBT):** what to change in the car, [here](#no-sound-in-carplay-or-android-auto-nbt) and in the app under **Fixes**.
+>
+> **From 1.2.4:** four newer apps, and fixes.
 > - **Wireless on the original NBT, nbt-wireless 2026.12.25:** Android phones that were on the car's Bluetooth but never started
 >   wireless Android Auto are now woken up by the NBT itself. Wireless CarPlay also works without the `BTAS_IAP` coding. It works
 >   only with the CarPlay version this app installs, so the app now checks that first and changes nothing when it does not fit.
@@ -87,9 +91,8 @@ debug serial port; here they run over the SSH the HU Tool stick opens, so no ser
    removable USB drive, never a disk in the laptop. A stick already empty and FAT32 is not reformatted.
 3. In the car: ignition on, ENET cable in, stick into the NBT's USB port, iDrive > Settings > Software update >
    Update software. iDrive then says "Operation currently not available" (or another error): normal. Leave the stick
-   in 30 seconds, then restart the head unit: hold the volume knob until iDrive goes off and starts again (about
-   30 seconds), stick still in. About 2 minutes later SSH answers on port 31 and the app finds it. No green light after
-   5 minutes: do this step again. Still nothing: leave the stick in with the ignition on for 30 minutes, no restart (one
+   in for 10 minutes, ignition on. Then click **Reboot head unit** (same page; or hold the volume knob about 30 seconds), stick still in. About 2 minutes later
+   SSH answers on port 31 and the app finds it. No green light after 5 minutes: do this step again. Still nothing: leave the stick in with the ignition on for 30 minutes, no restart (one
    owner's NBT needed that).
 4. **Make SSH permanent**: the app types the guide's lines in `sysetshell` (`connect`, `login Diagnose`,
    `setk SYS_DEBUG=0x01`, `store`), reads the value back and stores only if every answer was clean. Then Install.
@@ -133,6 +136,12 @@ older version than the package asks for; nbt-android-auto issues
 controller**: it adds one setting line (`NBT_MOST_MINOR=3`) to the package's start file, only when the head unit's
 controller log shows exactly this problem, and restarts the head unit. **Undo controller fix** takes the line out again.
 After a CarPlay update, click it again. This fixes the controller; media audio on those head units is not solved yet.
+
+### No sound in CarPlay or Android Auto (NBT)
+
+On the car's screen, open CarPlay's settings, change the audio source from F3 to F6, then **Reboot head unit**. This
+helped owners in [#44](../../issues/44) and [#43](../../issues/43). On some older NBT software it does not
+([#21](../../issues/21)), and there is no fix for that yet.
 
 ### Side view or top view camera restarts the NBT
 

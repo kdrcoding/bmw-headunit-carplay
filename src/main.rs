@@ -1665,7 +1665,7 @@ fn diagnose_connection(o: &Opts, error: &str) -> (String, u16, String) {
     } else if let Some((h, _, _)) = refused.filter(|s| !gateways.contains(&s.0)) {
         (15, format!("The head unit is at {h}, but SSH is closed (port 22 and 31). NBT: the NBT Open SSH page: 1. Prepare USB stick, 2. stick in the NBT's own USB port \
                  (not a hub, phone out), ignition on, iDrive fully started, 3. Software update: 'Operation currently not available' is normal, \
-                 wait 30 s, restart iDrive (hold the volume knob), stick stays in, then Check. Still closed? Some NBT software does not take the \
+                 wait 10 minutes, click Reboot head unit, stick stays in, 2 minutes later click Check. Still closed? Some NBT software does not take the \
                  stick: then FeatureInstaller with a feature code. NBT EVO / EntryNav2: their own SSH unlock."))
     } else if cable.is_empty() && cars.is_empty() {
         (11, "No ENET connection: ENET cable from the laptop to the OBD port, ignition on, wait until iDrive has started, then try again. \

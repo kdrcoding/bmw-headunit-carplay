@@ -867,9 +867,10 @@ impl App {
                 }
                 step(ui, "3", "In the car: ignition on, ENET cable in, stick into the NBT's USB port (armrest), iDrive > Settings > \
                     Software update > Update software. iDrive then says \"Operation currently not available\" (or another error): normal. \
-                    Leave the stick in 30 seconds, then restart the head unit: hold the volume knob until iDrive goes off and starts again \
-                    (about 30 seconds), stick still in. Wait about 2 minutes. Not \"ready\" under step 4 after 5 minutes: do step 3 again. \
-                    Still not: leave the stick in with the ignition on for 30 minutes, no restart (one owner's NBT needed that).");
+                    Leave the stick in for 10 minutes, ignition on. Then, stick still in, click Reboot head unit (or hold the volume knob about 30 seconds) and wait 2 minutes. \
+                    Not \"ready\" under step 4 after 5 minutes: do step 3 again. Still not: 30 minutes with the ignition on, no reboot \
+                    (one owner's NBT needed that). Some NBT software does not take the stick.");
+                self.button(ui, "reboot", "Reboot head unit", true, ctx);
                 step(ui, "4", "The line under the button says ready (port 31). Then make it permanent, so the stick is not needed again:");
                 let on31 = car.as_ref().is_some_and(|(_, p)| *p == 31);
                 let b = egui::Button::new(RichText::new("Make SSH permanent").size(17.0).strong().color(Color32::WHITE)).fill(BLUE).min_size(egui::vec2(ui.available_width(), 42.0));
@@ -1182,6 +1183,12 @@ impl App {
             // a Check that names the fix opens the list
             let open = (log.contains("click Fix iDrive controller") || crate::test_hook("NBT_GUI_FIXES").is_some()).then_some(true);
             egui::CollapsingHeader::new("Fixes: only if something does not work").open(open).show(ui, |ui| {
+                if g == Unit::Nbt {
+                    ui.label(bold("No sound in CarPlay or Android Auto", 14.5));
+                    ui.label("On the car's screen, in CarPlay's settings: change the audio source from F3 to F6, then click Reboot head unit. \
+                        Helped other owners; on some older NBT software it does not.");
+                    ui.separator();
+                }
                 for a in fixes {
                     self.app_row(ui, a, false, ctx);
                     ui.separator();
