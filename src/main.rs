@@ -1918,7 +1918,7 @@ pub(crate) fn official_package(exe_dir: &PathBuf, p: &Package) -> R<PathBuf> {
 }
 
 /// every app's official package: taken ahead of time while the laptop has internet, so Install works in the car without
-/// (not among them, fetched when its button is clicked: the myNBT Apps Manager and the ID6 App Installer, over 100 MB each; HUD Plus, whose Windows zip
+/// (not among them, fetched when its button is clicked: the myNBT Apps Manager and the ID6 App Installer, 120 and 760 MB; HUD Plus, whose Windows zip
 /// Windows Defender's machine-learning check flags (Wacatac.H!ml, a false alarm) and so blocked the whole download)
 pub(crate) static ALL_PACKAGES: [&Package; 9] = [&NBT_PACKAGE, &wireless::PACKAGE, &nbtevo::PACKAGE, &evoaa::PACKAGE, &entrynav2::PACKAGE, &encarplay::PACKAGE,
     &extras::EN_APPS[0].package, &extras::EN_APPS[1].package, &extras::EN_APPS[2].package];
@@ -2340,7 +2340,8 @@ pub(crate) fn explain(e: &str) -> (u16, &'static str) {
         (37, "Do it in this order. 1. SSH on port 31 (USB stick)? NBT Open SSH page > Make SSH permanent, stick out, let the car sleep: the \
          Wi-Fi adapter needs that USB port. 2. Install at CarPlay + Android Auto and use it with the cable once. 3. In its settings \
          Maintain Bluetooth off, restart, wait 1 minute. 4. Install at Wireless CarPlay. 5. Phone cable out, adapter in, Try it now.")
-    } else if has("without a cable on this head unit yet") || has("the car's own Bluetooth address yet") {
+    } else if has("without a cable on this head unit yet") || has("the car's own Bluetooth address yet")
+        || has("Wireless works only with CarPlay") || has("NOT STARTED: nbt-wireless") || has("Android Auto is running without the cable") {
         (38, AS_SAID)
     } else if starts("SD card:") {
         (62, AS_SAID)

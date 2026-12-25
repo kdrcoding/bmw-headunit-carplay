@@ -1598,7 +1598,7 @@ impl eframe::App for App {
                         "ssh-stick" => "USB stick ready. Now steps 3 and 4 in the car.",
                         "cic-stick" => "CIC stick ready. Now step 3 in the car.",
                         "cic-update" => "Update stick ready. Now step 3 in the car: Update CarPlay.",
-                        "id6-installer" => "The ID6 App Installer is open: tick your apps there. Leave MStrobe and MApps off.",
+                        "id6-installer" => "The ID6 App Installer is open: tick your apps there. Leave MStrobe and M Apps off.",
                         "mynbt-apps" => "The myNBT Apps Manager is opening: Connect, pick your apps. Leave its CarPlay alone, yours stays.",
                         "bav-ssh" => "Bavarian SSH Client is open: leave Car IP blank, Enable SSH, then Check here.",
                         "evo-ssh" => "NBT EVO software 007.xxx: the SSH tool is open. A charger on the car, then its steps.",
@@ -1898,7 +1898,7 @@ static APPS: [AppEntry; 26] = [
         2 minutes. Then plug the phone into the armrest USB port (iPhone unlocked, tap Trust); the first connection takes up \
         to 3 minutes. It adds its own program files; BMW's software stays as it is. Remove takes its files off and restarts the NBT."),
     app!("app-nbt-wireless", Nbt, "Wireless CarPlay + Android Auto", "aurimelisprojects (nbt-wireless)", WIRELESS,
-        "Experimental, tried in one car. No phone cable: the NBT's own Bluetooth and a TP-Link Archer T2U Nano USB Wi-Fi adapter (only this one).",
+        "Experimental. No phone cable: the NBT's own Bluetooth and a TP-Link Archer T2U Nano USB Wi-Fi adapter (only this one).",
         "SSH must work without the unlock stick (NBT Open SSH page > Make SSH permanent): the adapter needs its USB port. CarPlay must work with the cable first, and iDrive > CarPlay / Android Auto settings > \"Maintain Bluetooth\" must be off. After Install: \
         phone paired with the car's Bluetooth, phone cable out, the adapter straight into that USB port (no hub). The cable still works when it is plugged in instead. \
         It runs its own programs on the NBT: a fault can restart it, also while driving. Free, noncommercial use only. Remove takes it off again; CarPlay stays.",
@@ -1910,9 +1910,9 @@ static APPS: [AppEntry; 26] = [
         Start with car. If the NBT restarts twice within 3 minutes of a start, wireless switches itself off and the cable still works.",
         new: true, btn: Btn::Pair(("wireless-start", "Try it now"), ("wireless-enable", "Start with car"))),
     app!("app-nbt-mynbt", Nbt, "myNBT Apps (pick yours)", "Kammelleon (myNBT-iD4-Apps)", MYNBT,
-        "Apps under Vehicle information: performance dashboard, acceleration timer, trip and fuel, G-Force, boost (N55).",
+        "Apps under Vehicle information: performance dashboard, acceleration timer, trip and fuel, G-Force, temperatures, boost, tuning health, fault codes, xDrive.",
         "Coding: REMOTE_HMI and TERMINAL_UI on in HU_NBT. Opens its author's own app manager on this laptop (checked, unchanged). In it: \
-        the magnifier finds the head unit, type its root password, Connect, pick an app, Install, Restart NBT; ignition on for 2 minutes \
+        Auto-connect finds the head unit, type its root password, Connect, pick an app, Install, Restart NBT; ignition on for 2 minutes \
         after that. Apps come off in the same manager. Leave its \"Android Auto and CarPlay\" alone: it would replace the CarPlay \
         installed here. Not yet tried by us next to our CarPlay.",
         new: true, btn: Btn::Open("mynbt-apps", "Open app manager")),
@@ -1959,17 +1959,17 @@ static APPS: [AppEntry; 26] = [
         are kept) and restarts iDrive.",
         new: true, app: Some("hudplus")),
     app!("app-evo-id6", Evo, "ID6 Apps (pick yours)", "CalgonDD (Custom-ID6-Apps)", ID6APPS,
-        "14 apps under My Vehicle: boost, shift light, temperatures, fault codes, service history, 0-100 timer and more. iDrive 6.",
-        "Opens its author's own installer on this laptop (checked, unchanged). In it: Find car (it fills in \
+        "18 apps under My Vehicle, 36 looks: boost, shift light, temperatures, tyres, fault codes, service history, 0-100 timer and more. iDrive 6.",
+        "Opens its author's own installer on this laptop (checked, unchanged; about 760 MB the first time, so click it once at home). In it: Find car (it fills in \
         the password and the screen size), add your apps, Install, then restart iDrive with the volume knob. Apps \
-        come off in the same installer. Leave MStrobe and MApps off: they flash the car's outside lights.",
+        come off in the same installer. Leave MStrobe and M Apps off: they flash the car's outside lights. MxDrive and MDPF are test versions that change things on the car (xDrive, particle filter).",
         new: true, btn: Btn::Open("id6-installer", "Open installer")),
     app!("app-en-aa", EntryNav2, "Android Auto", "Jiraiya43 (EntryNav2-Android-Auto)", ENTRYNAV2,
         "Android Auto on the EntryNav2 screen.",
         "Plug the Android phone into the car's USB port. Can sit next to Apple CarPlay. If Android Auto runs, stop it first in \
         iDrive (Media > Android Auto) before an update. Remove takes its files off and restarts the unit."),
     app!("app-en-cp", EntryNav2, "Apple CarPlay", "Oğuz Karcan (EntryNav2-CarPlay)", ENCARPLAY,
-        "Apple CarPlay on the EntryNav2 screen. Still being tested by its author.",
+        "Apple CarPlay on the EntryNav2 screen, over the USB cable. Still being tested by its author.",
         "Plug the iPhone into the car's USB port (unlocked, tap Trust). Can sit next to Android Auto. Remove takes its files \
         off and restarts the unit.",
         new: true, carplay: true, page: Some(crate::encarplay::PROJECT)),

@@ -43,9 +43,9 @@ PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/nonco
    Required Notice: Copyright (c) 2026 Jiraiya43 - EntryNav2 (EntryEvo) Android Auto
 
 5. EntryNav2 Apple CarPlay
-   project: https://github.com/oguzkarcan/EntryNav2-CarPlay  (release v0.4.1)
-   file:    entrynav2-carplay-v0.4.1-armhf.tar.gz
-   sha256:  04ec7dcf66d42deadddace49f41f085a8498a202640d27006f5e9e40154ce716
+   project: https://github.com/oguzkarcan/EntryNav2-CarPlay  (release v0.4.3)
+   file:    entrynav2-carplay-v0.4.3-armhf.tar.gz
+   sha256:  05efaa655ad3395f3c2eecff8ef98f27475a1a405b438a9a903c4e1cd0c5f36d
    licence: GPL-3.0 or later, except platform files derived from EntryNav2-Android-Auto (PolyForm Noncommercial 1.0.0).
             See LICENSE and THIRD_PARTY_NOTICES.md in the archive.
    Required Notice: Copyright (c) 2026 Oğuz Karcan - EntryNav2-CarPlay

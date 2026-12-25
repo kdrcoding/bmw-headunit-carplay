@@ -9,6 +9,15 @@ Fault Codes, and the mgu Store with every iDrive 7 / 8 app): [see the list](#mor
 
 Free for everyone: no licence, no account.
 
+> **Coming in the next version** (already in the code here, not in the download yet): four newer apps.
+> - **Wireless on the original NBT, nbt-wireless 2026.12.25:** Android phones that were on the car's Bluetooth but never started
+>   wireless Android Auto are now woken up by the NBT itself. Wireless CarPlay also works without the `BTAS_IAP` coding. It works
+>   only with the CarPlay version this app installs, so the app now checks that first and changes nothing when it does not fit.
+> - **Apple CarPlay on EntryNav2 0.4.3:** no more head unit restart when CarPlay starts with *Car speakers* on while Bluetooth music
+>   plays; the car's Bluetooth stays connected; the telephone key on the wheel hangs up.
+> - **myNBT Apps 1.3.0:** new Temperatures, Tuning Health, Fault Memory and xDrive apps, four dashboard styles, mph and °F.
+> - **ID6 Apps 2.1.1:** new MDrive app (power, G-force, tyres, drive recording) and 24 new looks.
+>
 > **New in 1.2.3:** wireless on the original NBT installs without the false "Read-back mismatch" error, and Android Auto on CIC can also be the newest AAPlugin 1.1.3, for many more CIC versions. From 1.2.2: on the Radxa page you pick your home Wi-Fi from a list, **Make it normal again** brings back a USB stick or SD card, and **Stop** ends the writing. From 1.2.1: **Make SD card** puts your Wi-Fi on the Radxa's card also when Windows shows no drive for it. From 1.2.0: a new window with a menu on the left (your car, then the tools), a link when a newer version is out, and **Save logs** says what is wrong and what to do.
 >
 > **Since 1.1.3:** every error has a [code](#error-codes) and says what to do, and the app finds out by itself why no head unit answers.
@@ -218,8 +227,8 @@ NBT-CarPlay install|check|logs|reboot|uninstall|radxa-sd|radxa-setup|radxa-check
 
 ## Wireless on the original NBT (experimental)
 
-> **Tried in one car only** (its author's). A fault can restart the head unit, also while driving, and in the worst case
-> leave it unusable. No warranty, own risk. Car parked, charger on.
+> **Experimental.** Its author counts more than 10 cars where it works; we have not tried it in ours yet. A fault can restart the
+> head unit, also while driving, and in the worst case leave it unusable. No warranty, own risk. Car parked, charger on.
 
 [nbt-wireless](https://github.com/aurimelisprojects/nbt-wireless) by aurimelisprojects replaces the phone cable: the phone
 finds the car over the NBT's own Bluetooth, then picture and sound go over a small USB Wi-Fi adapter. Its files are the
@@ -227,7 +236,8 @@ author's official release, included in our download, checked by sha256 and insta
 
 You need:
 
-- **CarPlay + Android Auto** from this app, already working with the cable.
+- **CarPlay + Android Auto** from this app, already working with the cable. nbt-wireless starts only with CarPlay 2026.12.14 (the one
+  this app installs), 2026.12.14.44 and 2026.12.14.48. With any other version the app says so and changes nothing.
 - SSH that works **without the unlock stick** (NBT Open SSH page > **Make SSH permanent**, stick out, let the car sleep): the
   adapter needs the USB port the stick is in.
 - The USB Wi-Fi adapter [**TP-Link Archer T2U Nano (AC600)**](https://www.tp-link.com/us/home-networking/usb-adapter/archer-t2u-nano/), straight into the USB port, no hub. The only one its
@@ -240,8 +250,9 @@ Steps:
 1. **Install** on the row *Wireless CarPlay + Android Auto*. A copy of the CarPlay folder is saved on your laptop first
    (`wireless-backups`; it holds your phone's pairing, so keep it to yourself).
 2. Pair the phone with the car's Bluetooth, take the phone cable out and put the adapter into that USB port.
-3. **Try it now**, phone unlocked. The first time takes a minute or two. Phone on Bluetooth but nothing comes: the NBT
-   may need `BTAS_IAP` = aktiv coded.
+3. **Try it now**, phone unlocked. The first time takes a minute or two. An Android phone that stays
+   silent: wait a minute, the NBT connects its Bluetooth anew by itself. If the car's screen asks for coding, set `BTAS_IAP` = aktiv
+   in HU_NBT.
 4. It worked? **Start with car**. The button refuses until a phone has connected once. If the head unit restarts twice
    within 3 minutes of a start, wireless switches itself off.
 
@@ -328,7 +339,7 @@ with it ([issue #11](https://github.com/oguzkarcan/EntryNav2-CarPlay/issues/11))
 Uninstall.
 - Its SSH must already be open. The app logs in by itself with EntryNav2's public default password; if your head unit has another one (from BMW or your SSH unlock), type it in the app.
 - Install runs the project's own steps, the ones its README and its own iPhone installer use: the official release
-  archive (version 0.4.2, sha256 checked) goes to the head unit's memory and is unpacked there, the package's
+  archive (version 0.4.3, sha256 checked) goes to the head unit's memory and is unpacked there, the package's
   compatibility check runs (one blocking point and nothing is installed), its installer rehearses, then installs in
   safe mode. That installer backs up every file it changes. The files are read back and the head unit restarts (the
   screen can stay black about 3 minutes).
@@ -399,9 +410,9 @@ release, checked and never changed; **Install** puts it on, **Remove** takes it 
 
 | App | Head unit | What it does | After install |
 |---|---|---|---|
-| [myNBT Apps](https://github.com/Kammelleon/myNBT-iD4-Apps) by Kammelleon | NBT (iDrive 4) | Performance dashboard, acceleration timer, trip and fuel, G-Force, boost and torque (N55B30 only). Needs `REMOTE_HMI` and `TERMINAL_UI` coded. | **Open app manager** opens its author's own manager (checked, unchanged): find the head unit, root password, Connect, pick an app, Install, Restart NBT, ignition on for 2 minutes. Then **Vehicle information** in iDrive. Leave its **Android Auto and CarPlay** alone: it would replace the CarPlay installed here. |
+| [myNBT Apps](https://github.com/Kammelleon/myNBT-iD4-Apps) by Kammelleon | NBT (iDrive 4) | Performance dashboard, acceleration timer, trip and fuel, G-Force, temperatures, boost and torque, tuning health, fault codes (read and clear), xDrive on / off (parked, in P). Needs `REMOTE_HMI` and `TERMINAL_UI` coded. | **Open app manager** opens its author's own manager (checked, unchanged): Auto-connect, root password, Connect, pick an app, Install, Restart NBT, ignition on for 2 minutes. Then **Vehicle information** in iDrive. Leave its **Android Auto and CarPlay** alone: it would replace the CarPlay installed here. |
 | [HUD Plus](https://github.com/LeongKY/HUD-Plus) by LeongKY | NBT EVO with the factory HUD | More head-up display pages: shift light, navigation, driving data. The HUD layout (wide F15 or F30) is found by itself. Tested on X5 F15 and 3 Series F30. | My Vehicle > HUD Plus > tick **HUD+ Enable**. Untick it before you update or remove. |
-| [ID6 Apps](https://github.com/CalgonDD/Custom-ID6-Apps) by CalgonDD | NBT EVO, iDrive 6 | 14 apps: boost, shift light, temperatures, fault codes, service history, 0-100 timer and more. | **Open installer** opens its author's own installer (checked, unchanged): Find car, add your apps, Install, restart iDrive with the volume knob. Leave **MStrobe** and **MApps** off: they flash the car's outside lights. |
+| [ID6 Apps](https://github.com/CalgonDD/Custom-ID6-Apps) by CalgonDD | NBT EVO, iDrive 6 | 18 apps in 36 looks: boost, shift light, temperatures, tyres, fault codes, service history, 0-100 timer and more. | **Open installer** opens its author's own installer (checked, unchanged): Find car, add your apps, Install, restart iDrive with the volume knob. About 760 MB the first time: click it once at home. Leave **MStrobe** and **M Apps** off: they flash the car's outside lights. **MxDrive** and **MDPF** are test versions that change things on the car (xDrive, particle filter) and were never tried on a car they are made for. |
 | [BoostDeck](https://github.com/CallMeLewis/EntryNav-Apps) by CallMeLewis | EntryNav2 | Eight live engine readings (boost, air-fuel ratio, temperatures). Made on a B58. | My Vehicle > BoostDeck |
 | [ShiftDeck](https://github.com/CallMeLewis/EntryNav-Apps) | EntryNav2 | Rev bar with shift lights, and road speed. | My Vehicle > ShiftDeck |
 | [Engine Fault Codes](https://github.com/CallMeLewis/EntryNav-Apps) | EntryNav2 | Read and clear the engine's fault codes. | My Vehicle > Engine Fault Codes |

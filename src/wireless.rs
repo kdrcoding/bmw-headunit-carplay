@@ -24,6 +24,8 @@ const AUTO: &str = "trace-cluster";
 const RUN: &str = "cluster-trace.sh";
 /// how its own cluster-trace.sh is told from somebody else's
 const MARK: &str = "nbt-wireless-launcher";
+/// the CarPlay versions this release starts with (HOSTS in its wireless.sh and install.py): next to any other it does nothing
+const HOSTS: [&str; 3] = ["2026.12.14.44", "2026.12.14.48", "2026.12.14"];
 const NEED_KB: u64 = 70 * 1024; // the animation (~14 MB) lies next to the old one during an update
 
 /// in the release -> in its folder, mode
@@ -43,6 +45,17 @@ const ANIM_FILES: [(&str, &str, &str); 4] = [
 
 fn at(name: &str) -> R<String> {
     q(&format!("{RT_DIR}/{name}"))
+}
+
+/// one of HOSTS, also with a label behind it (2026.12.14-W12203)
+fn host_ok(version: &str) -> bool {
+    HOSTS.iter().any(|h| version.trim().strip_prefix(h).is_some_and(|rest| rest.is_empty() || rest.starts_with(['-', '+'])))
+}
+
+/// its own words when it does not start next to the CarPlay version that runs, and what to do
+fn other_carplay(out: &str) -> Option<String> {
+    let l = out.lines().find(|l| l.contains("NOT STARTED"))?;
+    Some(format!("{}. Click Install at \"CarPlay + Android Auto\" for the version this app brings, restart the head unit, then click the same button again.", l.trim()))
 }
 
 fn is_mac(s: &str) -> bool {
@@ -299,7 +312,8 @@ pub fn install(o: &Opts, nbt: &Nbt) -> R<()> {
     // everything that must be right first; reads only
     let rt = q(RT_DIR)?;
     let out = nbt.read(&format!(
-        "S=`sed 1q {rt}/slot 2>/dev/null`; test -f {rt}/slot-$S/boot.sh && echo CARPLAY; grep -q 'cluster-trace[.]sh' {rt}/slot-$S/boot.sh 2>/dev/null && echo HOOK; \
+        "S=`sed 1q {rt}/slot 2>/dev/null`; test -f {rt}/slot-$S/boot.sh && echo CARPLAY; echo HOST `sed 1q {rt}/slot-$S/version 2>/dev/null`; \
+         pidin ar 2>/dev/null | grep -q '/nbtwifi-aa ' && echo AARUNS; grep -q 'cluster-trace[.]sh' {rt}/slot-$S/boot.sh 2>/dev/null && echo HOOK; \
          test -f {rt}/disabled && echo DISABLED; echo CAR `cat {rt}/bt-own-addr 2>/dev/null`; echo PHONE `cat {rt}/bt-user 2>/dev/null`; \
          echo DISK `df -k {rt} 2>/dev/null | tail -1`; LD_LIBRARY_PATH=/lib:/usr/lib:/opt/sys/lib /usr/sbin/usb 2>/dev/null | grep -q -i 0x2357 && echo ADAPTER"))?;
     let has = |k: &str| out.lines().any(|l| l.trim() == k);
@@ -309,6 +323,16 @@ pub fn install(o: &Opts, nbt: &Nbt) -> R<()> {
     }
     if !has("HOOK") || has("DISABLED") {
         return Err("This CarPlay cannot start wireless CarPlay (an older version, or switched off): click Install at \"CarPlay + Android Auto\" once more, then try again. Nothing was changed.".into());
+    }
+    // before the first write, as its author's installer does: an older wireless version that works stays in place
+    let host = word("HOST ");
+    if !host_ok(&host) {
+        return Err(format!("Wireless works only with CarPlay {} (this app brings that one), {} and {}, and this head unit has {}. Click Install at \"CarPlay + Android Auto\", \
+            restart the head unit, then click Install here again. Nothing was changed.", HOSTS[2], HOSTS[0], HOSTS[1], if host.is_empty() { "an unknown version" } else { &host }));
+    }
+    if has("AARUNS") {
+        return Err("Android Auto is running without the cable: stopped now, the car's Bluetooth may take no phone until a restart. Switch Bluetooth off on the Android phone, \
+            wait until Android Auto has gone from the car's screen, then click Install again. Nothing was changed.".into());
     }
     place_free(nbt)?;
     if !word("DISK ").starts_with("/dev/sda") {
@@ -325,7 +349,7 @@ pub fn install(o: &Opts, nbt: &Nbt) -> R<()> {
     }
     println!("  ok      CarPlay, free space, the car's Bluetooth address");
     println!("  {}", if has("ADAPTER") { "ok      USB Wi-Fi adapter" } else { "later   USB Wi-Fi adapter: not plugged in yet" });
-    println!("\nExperimental: its author tried it in one car. It runs its own programs on the head unit; a fault can restart the head unit, also while driving,\n\
+    println!("\nExperimental: its author counts more than 10 cars where it works. It runs its own programs on the head unit; a fault can restart the head unit, also while driving,\n\
         and in the worst case leave it unusable. No warranty, own risk. Never install or try it while driving.");
     if !o.yes && !ask("Type yes to go on: ").trim().eq_ignore_ascii_case("yes") {
         return Err("Cancelled. Nothing was changed.".into());
@@ -384,11 +408,7 @@ pub fn start(nbt: &Nbt) -> R<()> {
     let (h, a) = (at(HOME)?, at(ANIM)?);
     // "if", not "test && langas &": there the head unit's shell (pdksh) keeps a waiting copy of itself on the SSH channel until langas ends
     nbt.run(&format!("trap '' 1; if test -x {a}/langas && test ! -f {a}/isjungta; then LD_LIBRARY_PATH=/lib:/usr/lib {a}/langas {a} </dev/null >/dev/null 2>&1 & fi; \
-        sh {h}/wireless.sh start 2>&1"), b"", true).map_err(|e| match e.lines().find(|l| l.contains("NOT STARTED")) {
-        // since 2026.12.25 it starts only with the CarPlay versions it was made for (this app's one is among them), and says which
-        Some(l) => format!("{}. Click Install at \"CarPlay + Android Auto\" for the version this app brings, restart the head unit, then click Try it now again.", l.trim()),
-        None => e,
-    })?;
+        sh {h}/wireless.sh start 2>&1"), b"", true).map_err(|e| other_carplay(&e).unwrap_or(e))?;
     std::thread::sleep(Duration::from_secs(3));
     let status = nbt.read(&format!("sh {h}/wireless.sh status 2>&1"))?;
     println!("{}", hide_macs(status.trim()));
@@ -396,7 +416,7 @@ pub fn start(nbt: &Nbt) -> R<()> {
         return Err("Wireless CarPlay did not start. Take the adapter out, click Reboot head unit, wait 3 minutes, adapter in, then click Try it now. Again? Use the cable and click Remove on its row.".into());
     }
     println!("wireless started. Phone unlocked and on the car's Bluetooth: CarPlay comes up by itself, the first time in a minute or two (allow it on the phone).");
-    println!("It worked? Then click Start with car. Phone on Bluetooth but nothing comes: the NBT may need BTAS_IAP = aktiv coded.");
+    println!("It worked? Then click Start with car. An Android phone that stays silent: wait a minute, the NBT connects its Bluetooth anew by itself. The car's screen asks for coding? Set BTAS_IAP = aktiv in HU_NBT.");
     Ok(())
 }
 
@@ -409,6 +429,10 @@ pub fn enable(nbt: &Nbt) -> R<()> {
     intact(nbt)?;
     place_free(nbt)?;
     let h = at(HOME)?;
+    // it would stay silent at every start (a version before 2026.12.25 does not know "host" and has no such limit)
+    if let Some(e) = other_carplay(&String::from_utf8_lossy(&nbt.run(&format!("sh {h}/wireless.sh host 2>&1"), b"", false)?.1)) {
+        return Err(e);
+    }
     nbt.run(&format!("test -f {} && rm -f {h}/gave-up && echo 0 > {h}/starts && echo v{} > {}", at(RUN)?, s.version, at(AUTO)?), b"", true)?;
     settle();
     println!("wireless starts with the car from now on. If the head unit restarts twice within 3 minutes of a start, it switches itself off.");
@@ -497,6 +521,34 @@ mod tests {
         assert_ne!(settings("", "", car).unwrap(), first);
         // its script runs this file: nothing odd from the head unit gets into it
         assert!(!settings("PASS='aaaaaaaaaaaaaaaaaa;reboot'\nANDROID=$(x)\n", "", car).unwrap().contains(['$', ';']));
+    }
+
+    #[test]
+    fn carplay_versions_it_starts_with() {
+        for v in ["2026.12.14", "2026.12.14\n", "2026.12.14-W12203", "2026.12.14.44", "2026.12.14.48-W12203-be19f03", "2026.12.14.48+1"] {
+            assert!(host_ok(v), "{v}");
+        }
+        for v in ["", "2026.12.1", "2026.12.140", "2026.12.14.4", "2026.12.14.49", "2026.12.24.51", "2026.12.08", "test-1"] {
+            assert!(!host_ok(v), "{v}");
+        }
+        assert!(other_carplay("x\nNOT STARTED: works only with 1, this is 2\n").unwrap().starts_with("NOT STARTED: works only with 1, this is 2. Click Install"));
+        assert!(other_carplay("wireless.sh start|stop|status|auto").is_none());
+    }
+
+    /// the real release zip, when it is on this PC (research copy): its sha256, its files and its CarPlay versions are what this code expects
+    #[test]
+    fn real_release_matches() {
+        let p = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../research/nbt-wireless").join(PACKAGE.file);
+        let Ok(data) = std::fs::read(&p) else { return };
+        assert_eq!(sha256_hex(&data), PACKAGE.sha256);
+        let files = crate::extras::zip_files(&data, PACKAGE.file).unwrap();
+        let text = |n: &str| String::from_utf8_lossy(&files.iter().find(|(f, _)| f == n).unwrap().1).into_owned();
+        for (from, ..) in FILES.iter().chain(&ANIM_FILES) {
+            assert!(files.iter().any(|(n, _)| n == from), "{from}");
+        }
+        assert!(text("src/controller/wireless.sh").contains(&format!("\nHOSTS=\"{}\"\n", HOSTS.join(" "))));
+        assert_eq!(text("src/controller/VERSION").trim().trim_start_matches('v'), VERSION);
+        assert!(text("src/controller/cluster-trace.sh").contains(MARK));
     }
 
     #[test]

@@ -47,20 +47,20 @@ pub static EN_APPS: [EnApp; 3] = [
     en_app!("engine-codes", "EngineCodes", "Engine Fault Codes", "ac4aae694b3aab983de040c106060de8e360acabe941580c102aee015b8c768a", "NBT_TEST_ENGINECODES_SHA256", "NBT_ENGINECODES_URL"),
 ];
 
-pub const ID6_VERSION: &str = "2.1.0";
+pub const ID6_VERSION: &str = "2.1.1";
 pub const ID6_PACKAGE: Package = Package {
     prefix: "id6-app-installer-windows", ext: ".zip", file: "ID6-App-Installer-Windows-x64.zip",
-    url: "https://github.com/CalgonDD/Custom-ID6-Apps/releases/download/v2.1.0/ID6-App-Installer-Windows-x64.zip",
-    sha256: "f3ca45dc924315bbf607910a0224c7122cffc31a5fee3b9f9169b3c8586f81f8",
+    url: "https://github.com/CalgonDD/Custom-ID6-Apps/releases/download/v2.1.1/ID6-App-Installer-Windows-x64.zip",
+    sha256: "d3d97bb93d7fc05bb0fb9cdbad973cd7a97ce225fb19f0716f253476a60fd157",
     sha_hook: "NBT_TEST_ID6_SHA256", url_hook: "NBT_ID6_URL", what: "ID6 App Installer (NBT EVO)",
 };
 const ID6_EXE: &str = "ID6 App Installer.exe";
 
-pub const MYNBT_VERSION: &str = "1.2.0";
+pub const MYNBT_VERSION: &str = "1.3.0";
 pub const MYNBT_PACKAGE: Package = Package {
-    prefix: "mynbt-apps-manager", ext: ".exe", file: "myNBT-Apps-Manager-1.2.0.exe",
-    url: "https://github.com/Kammelleon/myNBT-iD4-Apps/releases/download/v1.2.0/myNBT-Apps-Manager-1.2.0.exe",
-    sha256: "6e615a2c52822186f06a5af3f4d56ef019253598fb0b9d30e18cf804440de093",
+    prefix: "mynbt-apps-manager", ext: ".exe", file: "myNBT-Apps-Manager-1.3.0.exe",
+    url: "https://github.com/Kammelleon/myNBT-iD4-Apps/releases/download/v1.3.0/myNBT-Apps-Manager-1.3.0.exe",
+    sha256: "d571a884ef15f18e3d4b0ec2bfb1a23c587cf6a304e2eea07bd161da9c164de6",
     sha_hook: "NBT_TEST_MYNBT_SHA256", url_hook: "NBT_MYNBT_URL", what: "myNBT Apps Manager (NBT)",
 };
 
@@ -274,11 +274,13 @@ pub fn run(o: &Opts, nbt: &Nbt, on: Option<&str>, app: &str) -> Option<R<()>> {
 
 /// Unpacks the official installer next to this app (only the files of the checked release) and opens it.
 pub fn id6_open(o: &Opts) -> R<()> {
-    let zip = official_package(&o.exe_dir, &ID6_PACKAGE)?;
-    let files = zip_files_flat(&read_file(&zip)?, ID6_PACKAGE.file)?;
     let dir = o.exe_dir.join("packages").join(format!("ID6-App-Installer-{ID6_VERSION}"));
-    unpack(&dir, &files)?;
     let exe = dir.join(ID6_EXE);
+    if !exe.is_file() {
+        println!("The ID6 App Installer is about 760 MB (1.5 GB on this laptop): the first time this takes some minutes.");
+    }
+    let zip = official_package(&o.exe_dir, &ID6_PACKAGE)?;
+    unpack_zip(&zip, ID6_PACKAGE.file, &dir)?;
     if !exe.is_file() {
         return Err(format!("Payload damaged: {ID6_EXE} is not in {}.", ID6_PACKAGE.file));
     }
@@ -288,7 +290,8 @@ pub fn id6_open(o: &Opts) -> R<()> {
     }
     println!("Opened. In it: Find car (it fills in the usual password; yours is another one: For experts), add the apps you \
         want, Install. When it says the files are verified, restart iDrive with the volume knob.");
-    println!("Leave MStrobe and MApps off: they flash the car's outside lights.");
+    println!("Leave MStrobe and M Apps off: they flash the car's outside lights. MxDrive and MDPF are test versions that change \
+        things on the car (xDrive, particle filter): only if you want to test them.");
     Ok(())
 }
 
@@ -300,7 +303,7 @@ pub fn mynbt_open(o: &Opts) -> R<()> {
     if exe.is_file() {
         println!("myNBT Apps Manager by Kammelleon: the copy already here (it updates itself): {}", exe.display());
     } else {
-        println!("The myNBT Apps Manager is about 110 MB: the first time this takes a minute.");
+        println!("The myNBT Apps Manager is about 120 MB: the first time this takes a minute.");
         let from = official_package(&o.exe_dir, &MYNBT_PACKAGE)?;
         let tmp = dir.join("new.part"); // whole or not at all
         std::fs::create_dir_all(&dir).and_then(|_| std::fs::copy(&from, &tmp)).and_then(|_| std::fs::rename(&tmp, &exe))
@@ -310,7 +313,7 @@ pub fn mynbt_open(o: &Opts) -> R<()> {
     if crate::test_hook("NBT_TEST_NO_LAUNCH").is_none() {
         std::process::Command::new(&exe).current_dir(&dir).spawn().map_err(|e| format!("could not open {}: {e}", MYNBT_PACKAGE.file))?;
     }
-    println!("Opened (it can take some seconds). In it: the magnifier finds the head unit, type its root password (the NBT \
+    println!("Opened (it can take some seconds). In it: Auto-connect finds the head unit, type its root password (the NBT \
         default is {}), Connect, pick an app, Install, then Restart NBT. Keep the ignition on for 2 minutes after the restart.",
         crate::DEFAULT_PASSWORD);
     println!("Leave its \"Android Auto and CarPlay\" alone: that is another version and would replace the CarPlay installed here.");
@@ -321,9 +324,8 @@ pub fn mynbt_open(o: &Opts) -> R<()> {
 /// the ENET cable and opens SSH until the next restart (nothing kept on the head unit).
 pub fn bav_ssh_open(o: &Opts) -> R<()> {
     let zip = official_package(&o.exe_dir, &BAV_SSH_PACKAGE)?;
-    let files = zip_files_flat(&read_file(&zip)?, BAV_SSH_PACKAGE.file)?;
     let dir = o.exe_dir.join("packages").join(format!("Bavarian-SSH-Client-{BAV_SSH_VERSION}"));
-    unpack(&dir, &files)?;
+    unpack_zip(&zip, BAV_SSH_PACKAGE.file, &dir)?;
     let exe = dir.join(BAV_SSH_EXE);
     if !exe.is_file() {
         return Err(format!("Payload damaged: {BAV_SSH_EXE} is not in {}.", BAV_SSH_PACKAGE.file));
@@ -396,13 +398,12 @@ fn mgu_keys(o: &Opts) -> Vec<PathBuf> {
 
 pub fn mgu_ssh_open(o: &Opts) -> R<()> {
     let zip = official_package(&o.exe_dir, &MGU_SSH_PACKAGE)?;
-    let files = zip_files_flat(&read_file(&zip)?, MGU_SSH_PACKAGE.file)?;
     let dir = mgu_ssh_dir(o);
     let exe = dir.join("MGU-SSH").join("MGU-SSH.exe");
-    if !files.iter().any(|(n, _)| dir.join(n) == exe) {
+    unpack_zip(&zip, MGU_SSH_PACKAGE.file, &dir)?;
+    if !exe.is_file() {
         return Err(format!("Payload damaged: MGU-SSH/MGU-SSH.exe is not in {}.", MGU_SSH_PACKAGE.file));
     }
-    unpack(&dir, &files)?;
     let at = exe.parent().unwrap_or(&dir).to_path_buf();
     println!("MGU-SSH {MGU_SSH_VERSION} by cauliflowermossgrape: its own program, checked, in {}", at.display());
     if crate::test_hook("NBT_TEST_NO_LAUNCH").is_some() {
@@ -569,21 +570,51 @@ pub fn mgu_open(o: &Opts, cmd: &str) -> R<()> {
     Ok(())
 }
 
-/// a release zip's files by their own path; unsafe names refused
-fn zip_files_flat(data: &[u8], file: &str) -> R<Vec<(PathBuf, Vec<u8>)>> {
-    let mut z = zip::ZipArchive::new(Cursor::new(data)).map_err(|e| format!("Payload damaged: {file} ({e})"))?;
-    let mut out = Vec::new();
+/// Every file of a checked release zip into `dir`, piece by piece: the ID6 installer alone is 770 MB. One that is there
+/// already and the same is kept (a program keeps its own settings beside it, or is still open).
+fn unpack_zip(zip: &std::path::Path, file: &str, dir: &std::path::Path) -> R<()> {
+    let bad = |e: &dyn std::fmt::Display| format!("Payload damaged: {file} ({e})");
+    let data = std::fs::File::open(zip).map_err(|e| format!("cannot read {}: {e}", zip.display()))?;
+    let mut z = zip::ZipArchive::new(std::io::BufReader::new(data)).map_err(|e| bad(&e))?;
+    let mut names = Vec::new();
     for i in 0..z.len() {
-        let mut f = z.by_index(i).map_err(|e| format!("Payload damaged: {file} ({e})"))?;
-        if f.is_dir() {
-            continue;
+        let f = z.by_index(i).map_err(|e| bad(&e))?;
+        let name = f.enclosed_name().ok_or_else(|| bad(&"an unsafe file name"))?;
+        if !f.is_dir() {
+            names.push((i, dir.join(name), f.size()));
         }
-        let path = f.enclosed_name().ok_or_else(|| format!("Payload damaged: {file} (an unsafe file name)"))?;
-        let mut buf = Vec::new();
-        f.read_to_end(&mut buf).map_err(|e| format!("Payload damaged: {file} ({e})"))?;
-        out.push((path, buf));
     }
-    Ok(out)
+    for (i, path, size) in names {
+        let old = std::fs::File::open(&path).ok().filter(|o| o.metadata().is_ok_and(|m| m.len() == size));
+        if let Some(mut old) = old {
+            if same_bytes(&mut z.by_index(i).map_err(|e| bad(&e))?, &mut old).map_err(|e| bad(&e))? {
+                continue;
+            }
+        }
+        if let Some(p) = path.parent() {
+            std::fs::create_dir_all(p).map_err(|e| format!("cannot make {}: {e}", p.display()))?;
+        }
+        let part = PathBuf::from(format!("{}.part", path.display())); // whole or not at all
+        let done = std::fs::File::create(&part).and_then(|mut to| std::io::copy(&mut z.by_index(i)?, &mut to)).and_then(|_| std::fs::rename(&part, &path));
+        if let Err(e) = done {
+            let _ = std::fs::remove_file(&part);
+            return Err(format!("cannot save {}: {e}", path.display()));
+        }
+    }
+    Ok(())
+}
+
+fn same_bytes(a: &mut impl Read, b: &mut impl Read) -> std::io::Result<bool> {
+    let (mut x, mut y) = (vec![0u8; 1 << 16], vec![0u8; 1 << 16]);
+    loop {
+        let n = a.read(&mut x)?;
+        if n == 0 {
+            return Ok(b.read(&mut y)? == 0);
+        }
+        if b.read_exact(&mut y[..n]).is_err() || x[..n] != y[..n] {
+            return Ok(false);
+        }
+    }
 }
 
 #[cfg(test)]
@@ -606,6 +637,44 @@ mod tests {
             z.write_all(d).unwrap();
         }
         z.finish().unwrap().into_inner()
+    }
+
+    #[test]
+    fn a_zip_unpacks_piece_by_piece() {
+        let dir = std::env::temp_dir().join(format!("nbt-unpack-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let big: Vec<u8> = (0..200_000u32).map(|i| (i * 7 % 251) as u8).collect();
+        let make = |name: &str, files: &[(&str, &[u8])]| {
+            let mut z = zip::ZipWriter::new(Cursor::new(Vec::new()));
+            for (n, d) in files {
+                z.start_file(*n, zip::write::SimpleFileOptions::default()).unwrap();
+                z.write_all(d).unwrap();
+            }
+            let p = dir.join(name);
+            std::fs::write(&p, z.finish().unwrap().into_inner()).unwrap();
+            p
+        };
+        let (zip, to) = (make("a.zip", &[("app.exe", &big), ("sub/x.txt", b"new")]), dir.join("to"));
+        unpack_zip(&zip, "a.zip", &to).unwrap();
+        assert_eq!(std::fs::read(to.join("app.exe")).unwrap(), big);
+        // the same size but another last byte: written again; its own settings beside it stay
+        let mut other = big.clone();
+        *other.last_mut().unwrap() ^= 1;
+        std::fs::write(to.join("app.exe"), &other).unwrap();
+        std::fs::write(to.join("settings.json"), b"mine").unwrap();
+        // the same already: not written, so a program that is open is no error
+        let kept = std::fs::metadata(to.join("sub/x.txt")).unwrap().modified().unwrap();
+        unpack_zip(&zip, "a.zip", &to).unwrap();
+        assert_eq!(std::fs::read(to.join("app.exe")).unwrap(), big);
+        assert_eq!(std::fs::metadata(to.join("sub/x.txt")).unwrap().modified().unwrap(), kept);
+        assert_eq!(std::fs::read(to.join("settings.json")).unwrap(), b"mine");
+        assert_eq!(std::fs::read_dir(&to).unwrap().count(), 3); // no .part left
+        // a name that leaves the folder: refused before anything is written
+        let evil = make("b.zip", &[("ok.txt", b"1"), ("../out.txt", b"2")]);
+        assert!(unpack_zip(&evil, "b.zip", &dir.join("to2")).unwrap_err().contains("unsafe"));
+        assert!(!dir.join("to2").exists() && !dir.join("out.txt").exists());
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]

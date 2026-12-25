@@ -74,9 +74,9 @@ When Apple CarPlay is picked for an EntryNav2 head unit, the installer puts Entr
 (<https://github.com/oguzkarcan/EntryNav2-CarPlay>). It is not part of this program: the installer downloads the
 project's official release archive when it is not on the PC yet and refuses any other file.
 
-- release: <https://github.com/oguzkarcan/EntryNav2-CarPlay/releases/tag/v0.4.2>
-- file: `entrynav2-carplay-v0.4.2-armhf.tar.gz`
-- sha256: `c22a8905ce1ba46e983d211b6f8d1eedf1d7d93eb779f74c6d2e6318706bfcb8` (as published in the release's SHA256SUMS)
+- release: <https://github.com/oguzkarcan/EntryNav2-CarPlay/releases/tag/v0.4.3>
+- file: `entrynav2-carplay-v0.4.3-armhf.tar.gz`
+- sha256: `05efaa655ad3395f3c2eecff8ef98f27475a1a405b438a9a903c4e1cd0c5f36d` (as published in the release's SHA256SUMS)
 
 It is sent unchanged and its own installer and uninstaller do the work. It is licensed under the GNU General Public
 License v3.0 or later, except platform files derived from EntryNav2-Android-Auto, which stay under the PolyForm
@@ -167,14 +167,14 @@ Each is its project's official release, checked against its sha256 and never cha
 - BoostDeck, ShiftDeck and Engine Fault Codes from EntryNav-Apps by CallMeLewis
   (<https://github.com/CallMeLewis/EntryNav-Apps>), release v0.1.3, each its own `*-0.1.3-armhf.tar`, installed by its
   own `setup.sh`. MIT License (Copyright (c) 2026 ID6 Apps contributors; full text in `packages/README.txt`).
-- myNBT Apps Manager by Kammelleon (<https://github.com/Kammelleon/myNBT-iD4-Apps>), release v1.2.0,
-  `myNBT-Apps-Manager-1.2.0.exe`, sha256 `6e615a2c52822186f06a5af3f4d56ef019253598fb0b9d30e18cf804440de093`.
+- myNBT Apps Manager by Kammelleon (<https://github.com/Kammelleon/myNBT-iD4-Apps>), release v1.3.0,
+  `myNBT-Apps-Manager-1.3.0.exe`, sha256 `d571a884ef15f18e3d4b0ec2bfb1a23c587cf6a304e2eea07bd161da9c164de6`.
   Not in the release zip: downloaded when its button is clicked and opened unchanged; it installs the apps itself.
   GPL-3.0-only with an author attribution term; its readers contain a PolyForm Noncommercial 1.0.0 part, so a release
   as a whole is for noncommercial use only.
   Required Notice: Copyright (c) 2026 nanaisu - NBT-AAD (https://github.com/Sq00ky/Supra-iDrive6-Android-Auto).
-- ID6 Apps by CalgonDD (<https://github.com/CalgonDD/Custom-ID6-Apps>), release v2.1.0,
-  `ID6-App-Installer-Windows-x64.zip`, sha256 `f3ca45dc924315bbf607910a0224c7122cffc31a5fee3b9f9169b3c8586f81f8`.
+- ID6 Apps by CalgonDD (<https://github.com/CalgonDD/Custom-ID6-Apps>), release v2.1.1,
+  `ID6-App-Installer-Windows-x64.zip`, sha256 `d3d97bb93d7fc05bb0fb9cdbad973cd7a97ce225fb19f0716f253476a60fd157`.
   Not in the release zip: downloaded when its button is clicked, unpacked unchanged next to the app and opened; it
   installs the apps itself. PolyForm Strict License 1.0.0 (free for personal use; not sold, copied on or installed for
   payment); its third-party licences are in its folder.
