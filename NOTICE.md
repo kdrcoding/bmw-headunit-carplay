@@ -44,9 +44,9 @@ For wireless CarPlay and Android Auto on the original NBT the installer puts nbt
 (<https://github.com/aurimelisprojects/nbt-wireless>). It is not part of this program: the installer takes the
 project's official release zip (from its packages folder, or downloaded) and refuses any other file.
 
-- release: <https://github.com/aurimelisprojects/nbt-wireless/releases/tag/v2026.12.20.3>
-- file: `nbt-wireless-v2026.12.20.3.zip`
-- sha256: `8f33504e380f480ca00e93f622b2c9fd2c09808c669b6d3918cbcee98f852fab`
+- release: <https://github.com/aurimelisprojects/nbt-wireless/releases/tag/v2026.12.25>
+- file: `nbt-wireless-v2026.12.25.zip`
+- sha256: `54d71c44969eb1c65a31bf462a5a6c4a89fd1d69e4ad979a2ab0ad46037d6035`
 
 Its files are sent unchanged. `src/wireless.rs` puts them on the head unit: written in Rust for this program, with the same
 places, settings and safety order as the project's `install.py`, which is not included. nbt-wireless is licensed under the PolyForm Noncommercial License 1.0.0

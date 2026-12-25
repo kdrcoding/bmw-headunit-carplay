@@ -9,11 +9,11 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
-pub const VERSION: &str = "2026.12.20.3";
+pub const VERSION: &str = "2026.12.25";
 pub static PACKAGE: Package = Package {
-    prefix: "nbt-wireless-v", ext: ".zip", file: "nbt-wireless-v2026.12.20.3.zip",
-    url: "https://github.com/aurimelisprojects/nbt-wireless/releases/download/v2026.12.20.3/nbt-wireless-v2026.12.20.3.zip",
-    sha256: "8f33504e380f480ca00e93f622b2c9fd2c09808c669b6d3918cbcee98f852fab",
+    prefix: "nbt-wireless-v", ext: ".zip", file: "nbt-wireless-v2026.12.25.zip",
+    url: "https://github.com/aurimelisprojects/nbt-wireless/releases/download/v2026.12.25/nbt-wireless-v2026.12.25.zip",
+    sha256: "54d71c44969eb1c65a31bf462a5a6c4a89fd1d69e4ad979a2ab0ad46037d6035",
     sha_hook: "NBT_TEST_WIRELESS_SHA256", url_hook: "NBT_WIRELESS_URL", what: "nbt-wireless (wireless CarPlay for the NBT)",
 };
 
@@ -352,9 +352,10 @@ pub fn install(o: &Opts, nbt: &Nbt) -> R<()> {
         nbt.upload(&e.path, &e.data)?;
     }
     nbt.finalize(&all.iter().collect::<Vec<_>>())?;
-    // kept from an earlier version: the pairing, its logs, the phones that worked, the owner's two switches
+    // kept from an earlier version: the pairing, its logs, the phones that worked, what it learned about Android phones that
+    // do not ask by themselves (aa-nudge, since 2026.12.25), the owner's two switches
     nbt.run(&format!("if [ -d {h}/state ]; then cp -Rp {h}/state {new}/; else mkdir {new}/state; fi && chmod 700 {new}/state"), b"", true)?;
-    nbt.run(&format!("test -d {h}/logs && cp -Rp {h}/logs {new}/; for f in last-phone known-phones touchpad/on; do test -f {h}/$f && cp -p {h}/$f {new}/$f; done; \
+    nbt.run(&format!("test -d {h}/logs && cp -Rp {h}/logs {new}/; for f in last-phone known-phones aa-nudge touchpad/on; do test -f {h}/$f && cp -p {h}/$f {new}/$f; done; \
         test -f {a}/isjungta && : > {anew}/isjungta"), b"", false)?;
     // into place: the old folders move aside and only go once the new ones are there
     nbt.run(&format!("{{ test ! -d {h} || mv {h} {old}; }} && mv {new} {h} && {{ test ! -d {a} || mv {a} {aold}; }} && mv {anew} {a}"), b"", true)?;
@@ -383,7 +384,11 @@ pub fn start(nbt: &Nbt) -> R<()> {
     let (h, a) = (at(HOME)?, at(ANIM)?);
     // "if", not "test && langas &": there the head unit's shell (pdksh) keeps a waiting copy of itself on the SSH channel until langas ends
     nbt.run(&format!("trap '' 1; if test -x {a}/langas && test ! -f {a}/isjungta; then LD_LIBRARY_PATH=/lib:/usr/lib {a}/langas {a} </dev/null >/dev/null 2>&1 & fi; \
-        sh {h}/wireless.sh start"), b"", true)?;
+        sh {h}/wireless.sh start 2>&1"), b"", true).map_err(|e| match e.lines().find(|l| l.contains("NOT STARTED")) {
+        // since 2026.12.25 it starts only with the CarPlay versions it was made for (this app's one is among them), and says which
+        Some(l) => format!("{}. Click Install at \"CarPlay + Android Auto\" for the version this app brings, restart the head unit, then click Try it now again.", l.trim()),
+        None => e,
+    })?;
     std::thread::sleep(Duration::from_secs(3));
     let status = nbt.read(&format!("sh {h}/wireless.sh status 2>&1"))?;
     println!("{}", hide_macs(status.trim()));

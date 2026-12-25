@@ -90,9 +90,9 @@ PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/nonco
    SOFTWARE.
 
 7. nbt-wireless, wireless CarPlay and Android Auto (original NBT)
-   project: https://github.com/aurimelisprojects/nbt-wireless  (release v2026.12.20.3)
-   file:    nbt-wireless-v2026.12.20.3.zip
-   sha256:  8f33504e380f480ca00e93f622b2c9fd2c09808c669b6d3918cbcee98f852fab
+   project: https://github.com/aurimelisprojects/nbt-wireless  (release v2026.12.25)
+   file:    nbt-wireless-v2026.12.25.zip
+   sha256:  54d71c44969eb1c65a31bf462a5a6c4a89fd1d69e4ad979a2ab0ad46037d6035
    licence: PolyForm Noncommercial 1.0.0, some parts GPL-3.0-only, with rtw88 (BSD-3-Clause) and lwIP (BSD). See its
             LICENSE, NOTICE.md and licenses folder. Selling it needs its author's written permission.
    Required Notice: Copyright (c) 2026 the nbt-wireless contributors
