@@ -1,6 +1,6 @@
 # NOTICE
 
-**NBT CarPlay** is published by esysmax.com (<https://esysmax.com>) as a free installer. It is based on nbt-android-auto by JayJay3071, Valentin Radu, nanaisu: <https://github.com/JayJay3071/nbt-android-auto>.
+**NBT CarPlay** is made and published by kdrcoding (<https://github.com/kdrcoding>, <https://esysmax.com>) as a free installer. It is based on nbt-android-auto by JayJay3071, Valentin Radu, nanaisu: <https://github.com/JayJay3071/nbt-android-auto>.
 
 ## This installer
 
@@ -9,10 +9,10 @@
   [LICENSE](LICENSE). Its complete source is published with every copy of the program.
 - `radxa/` (embedded into the program for the wireless bridge set-up), except `nbt-light.sh`, is Valentin Radu's GPL-3.0-only code
   from nbt-android-auto. Each file keeps its own copyright and SPDX header.
-- `radxa/nbt-light.sh` is not Valentin Radu's: esysmax.com wrote it for this installer (GPL-3.0-only, see its header).
-- `car-link/` (`car-link.exe`, the customer's side of a remote install) is esysmax.com's own code for this installer,
+- `radxa/nbt-light.sh` is not Valentin Radu's: kdrcoding (esysmax.com) wrote it for this installer (GPL-3.0-only, see its header).
+- `car-link/` (`car-link.exe`, the customer's side of a remote install) is kdrcoding's (esysmax.com) own code for this installer,
   GPL-3.0-only, using only Rust's standard library.
-- The only mark of the publisher is the small esysmax.com link at the bottom of the window. The installer is free for
+- The window names its maker, kdrcoding, under its title and on About, and links to esysmax.com. The installer is free for
   everyone and has no licence check. Its icon (`icon/nbt-carplay.ico`, `icon/icon-64.rgba`) was drawn for it and is
   GPL-3.0-only like the rest.
 

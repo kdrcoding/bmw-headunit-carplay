@@ -15,6 +15,7 @@ const ORANGE: Color32 = Color32::from_rgb(235, 150, 60);
 
 const TITLE: &str = "NBT CarPlay";
 const ESYSMAX: &str = "https://esysmax.com";
+const KDRCODING: &str = "https://github.com/kdrcoding";
 const UPSTREAM: &str = "https://github.com/JayJay3071/nbt-android-auto";
 const BASED_ON: &str = "Based on nbt-android-auto by JayJay3071, Valentin Radu, nanaisu";
 /// The upstream notices, shown in full and unmodified on the About page (the permission's condition 3).
@@ -148,6 +149,9 @@ fn about(ui: &mut egui::Ui, update: &Arc<Mutex<Update>>) {
             ui.horizontal_wrapped(|ui| {
                 ui.label(RichText::new(format!("NBT CarPlay {}", env!("CARGO_PKG_VERSION"))).strong().size(16.0));
                 ui.label("free installer by");
+                if ui.link(RichText::new("kdrcoding").strong().size(16.0)).on_hover_text(KDRCODING).clicked() {
+                    let _ = crate::system_cmd("explorer.exe").arg(KDRCODING).spawn();
+                }
                 if ui.link(RichText::new("esysmax.com").size(16.0)).on_hover_text(ESYSMAX).clicked() {
                     let _ = crate::system_cmd("explorer.exe").arg(ESYSMAX).spawn();
                 }
@@ -173,9 +177,13 @@ fn about(ui: &mut egui::Ui, update: &Arc<Mutex<Update>>) {
                     link(ui, name, url);
                 }
             });
-            ui.label(RichText::new("Copyright (C) 2026 esysmax.com. Free for everyone, no licence or account needed. \
+            ui.label(RichText::new("Copyright (C) 2026 kdrcoding (esysmax.com). Free for everyone, no licence or account needed. \
                 GPL-3.0-only, NO WARRANTY; see LICENSE.").weak());
         });
+        ui.add_space(6.0);
+        ui.label(RichText::new("Fixes and tools by kdrcoding").strong());
+        ui.label("iDrive controller fix · BMW online services fix · Make SD card, Make it normal again · Wi-Fi list and one-click set-up for the Radxa · \
+            Install for someone · Check, with a code and the next step for every error");
         ui.add_space(6.0);
         ui.label(RichText::new("Credits: what runs in the car is their work").strong());
         ui.label(RichText::new("This app only installs it, unchanged. If it helps you, give their projects a star on GitHub.").weak());
@@ -1063,6 +1071,7 @@ impl App {
             // the version big: a phone photo of this window shows at once which one the user has
             ui.label(bold(concat!("v", env!("CARGO_PKG_VERSION")), 15.0).color(LIGHT_BLUE));
         });
+        link(ui, "by kdrcoding", KDRCODING);
         let item = |ui: &mut egui::Ui, on: bool, text: &str| {
             ui.add(egui::Button::selectable(on, RichText::new(text).size(14.0)).min_size(egui::vec2(ui.available_width(), 32.0)))
         };
@@ -1607,14 +1616,14 @@ impl eframe::App for App {
                         "mgu-uninstall" => "The mgu Store remover is open in its own window: it asks before it removes anything.",
                         "cic-remove" => "Remove stick ready. In the car: CIC fully started, stick into the glovebox USB, wait for the restart.",
                         "cic-result" => "The CIC's report is in the details below.",
-                        "knob-fix" if log.contains("fix added") => "Controller fix added. The head unit is restarting: then try the iDrive controller in CarPlay.",
+                        "knob-fix" if log.contains("fix added") => "Controller fix by kdrcoding added. The head unit is restarting: then try the iDrive controller in CarPlay.",
                         "knob-unfix" if log.contains("fix removed") => "Controller fix removed. The head unit is restarting.",
                         "wireless-install" => "Installed. Phone cable out, the USB Wi-Fi adapter in, then click Try it now.",
                         "wireless-start" => "Running. Phone unlocked and on the car's Bluetooth: it comes up by itself in a minute or two. It worked? Start with car.",
                         "wireless-enable" => "Done. Wireless starts with the car from now on.",
                         "wireless-remove" if log.contains("nothing to remove") => "Not installed: nothing to remove.",
                         "wireless-remove" => "Wireless removed. CarPlay with the cable stays.",
-                        "online-fix" if log.contains("online fix done") => "Fixed. The head unit is restarting: My BMW and remote lock should come back after a few minutes.",
+                        "online-fix" if log.contains("online fix done") => "Fixed, by kdrcoding. The head unit is restarting: My BMW and remote lock should come back after a few minutes.",
                         "online-undo" if log.contains("fix undone") => "Undone. The head unit is restarting.",
                         "online-fix" | "online-undo" | "knob-fix" | "knob-unfix" => UNCHANGED,
                         "ssh-open" => "SSH set for good. Install CarPlay now; later let the car sleep: SSH then answers on port 22.",
@@ -1916,12 +1925,12 @@ static APPS: [AppEntry; 26] = [
         after that. Apps come off in the same manager. Leave its \"Android Auto and CarPlay\" alone: it would replace the CarPlay \
         installed here. Not yet tried by us next to our CarPlay.",
         new: true, btn: Btn::Open("mynbt-apps", "Open app manager")),
-    app!("app-nbt-knob", Nbt, "iDrive controller fix", "NBT CarPlay", "",
+    app!("app-nbt-knob", Nbt, "iDrive controller fix", "kdrcoding", KDRCODING,
         "Only if CarPlay works but the iDrive controller does nothing in it (older NBT software).",
         "Fix adds one setting line for the controller and restarts the NBT: then try the controller in CarPlay. \
         Undo takes the line out again and restarts.",
         btn: Btn::Pair(("knob-fix", "Fix"), ("knob-unfix", "Undo"))),
-    app!("app-nbt-online", Nbt, "BMW online services", "NBT CarPlay", "",
+    app!("app-nbt-online", Nbt, "BMW online services", "kdrcoding", KDRCODING,
         "Only if My BMW, remote lock, BMW Online or the automatic clock stopped after you opened SSH with the USB stick.",
         "The stick's unlock file stays on the NBT and blocks BMW's online connection. Fix stops it from starting and restarts \
         the NBT; CarPlay stays. It needs SSH on port 22 (Make SSH permanent) and stops if that is missing. Undo puts it back. \

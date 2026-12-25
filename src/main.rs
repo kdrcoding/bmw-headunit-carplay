@@ -2489,7 +2489,7 @@ fn main() {
             2
         }
         Ok(o) => {
-            println!("NBT CarPlay {} (esysmax.com) - {}  (free; experimental, own risk; car parked, charger on)", env!("CARGO_PKG_VERSION"), o.action);
+            println!("NBT CarPlay {} by kdrcoding (esysmax.com) - {}  (free; experimental, own risk; car parked, charger on)", env!("CARGO_PKG_VERSION"), o.action);
             match run(&o) {
                 Ok(()) => {
                     if o.action == "logs" {
