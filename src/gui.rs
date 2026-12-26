@@ -1906,7 +1906,7 @@ const MGU_STORE: &str = "https://github.com/robertnisipeanu/mgu-store";
 static APPS: [AppEntry; 26] = [
     app!("app-nbt", Nbt, "CarPlay + Android Auto", "JayJay3071, valinet, nanaisu (nbt-android-auto)", UPSTREAM,
         "Wired Apple CarPlay and Android Auto on the NBT screen, with the iDrive knob and the steering-wheel buttons.",
-        "Coding: REMOTE_HMI on in HU_NBT (TERMINAL_UI too if your NBT has it, never forced). After Install the NBT restarts: keep the ignition on \
+        "Coding: REMOTE_HMI on in HU_NBT (TERMINAL_UI too if your NBT has it, never forced, not with BimmerCode). After Install the NBT restarts: keep the ignition on \
         2 minutes. Then plug the phone into the armrest USB port (iPhone unlocked, tap Trust); the first connection takes up \
         to 3 minutes. It adds its own program files; BMW's software stays as it is. Remove takes its files off and restarts the NBT."),
     app!("app-nbt-wireless", Nbt, "Wireless CarPlay + Android Auto", "aurimelisprojects (nbt-wireless)", WIRELESS,
@@ -2082,7 +2082,7 @@ impl Unit {
                 "1. Windows laptop on its charger, ENET cable from the laptop to the car's OBD port.",
                 "2. Car battery good (or a charger on it), ignition ON, iDrive fully started.",
                 "3. SSH open: the NBT Open SSH page (HU Tool unlock file on a USB stick in the NBT's USB port, armrest), or FeatureInstaller (FC).",
-                "4. Coding: REMOTE_HMI on in HU_NBT (E-Sys; save the old coding first). TERMINAL_UI too if your NBT has it: some work without it. Never force it.",
+                "4. Coding: REMOTE_HMI on in HU_NBT (E-Sys; save the old coding first). On already? Leave the coding alone. TERMINAL_UI too if your NBT has it: some work without it. Never force it, and not with BimmerCode: it left head units with a blank screen.",
                 "5. Click Check first, then Install on your app. Keep the ignition on 2 minutes after the restart.",
                 "6. Stick out, iPhone in (unlocked), tap Trust. First connection up to 3 minutes.",
             ],

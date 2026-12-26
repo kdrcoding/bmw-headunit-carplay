@@ -619,6 +619,42 @@ fn preflight(nbt: &Nbt, write: bool) -> R<Vec<String>> {
     Ok(warnings)
 }
 
+/// NBT software versions owners reported on, as of 2026-12-24 (valinet/nbt-aacp docs/COMPATIBILITY.md), without those
+/// software_note has its own words for
+const REPORTED: [&str; 18] = [
+    "NBT_O16255A", "NBT_N16094A", "NBT_M16044A", "NBT_M15392A", "NBT_L15325B", "NBT_L15184A", "NBT_L15181A", "NBT_K15072A", "NBT_L14472A",
+    "NBT_I14472A", "NBT_I14375A", "NBT_I14275A", "NBT_L14275A", "NBT_H14202A", "NBT_H14174A", "NBT_H14163B", "NBT_G14024I", "NBT_B13222A",
+];
+
+/// the version in the head unit's system log: "... NBT Application Version: NBT_O16255A" (letter, year, week, day, letter)
+fn nbt_software(log: &str) -> Option<String> {
+    log.lines().rev().find_map(|l| {
+        let v = l.split_once("NBT Application Version:")?.1.split_whitespace().next()?;
+        let b = v.strip_prefix("NBT_")?.as_bytes();
+        (b.len() == 7 && b[0].is_ascii_uppercase() && b[1..6].iter().all(u8::is_ascii_digit) && b[6].is_ascii_uppercase()).then(|| v.to_string())
+    })
+}
+
+/// what owners of this software reported, when it is not simply "works"
+fn software_note(v: &str) -> Option<String> {
+    if v.get(5..7) == Some("12") {
+        return Some(format!("software {v} is of 2012: owners got the picture and calls, but no music from the phone, and on one car CarPlay never started. \
+            The iDrive controller does nothing in CarPlay? Click Fix iDrive controller"));
+    }
+    match v {
+        "NBT_B13185A" | "NBT_B13322A" => Some(format!("software {v}: owners had no music from the phone until they set Audio source to F6 (CarPlay / Android Auto settings > Advanced) and restarted the head unit")),
+        _ if REPORTED.contains(&v) => None,
+        _ => Some(format!("software {v}: no owner's report known to this app yet. It may work all the same")),
+    }
+}
+
+/// Reads and prints the software version; a note about it, if there is one. It never stops a job.
+fn software_check(nbt: &Nbt) -> R<Option<String>> {
+    let v = nbt_software(&nbt.read("sloginfo 2>/dev/null | grep 'NBT Application Version' | tail -1")?);
+    println!("Software: {}", v.as_deref().unwrap_or("not in the head unit's log now (it is there after a restart)"));
+    Ok(v.and_then(|v| software_note(&v)))
+}
+
 fn slot_state(nbt: &Nbt) -> R<(Option<char>, char)> {
     let out = nbt.read(&format!("cat {} 2>/dev/null; echo ---; cat {} 2>/dev/null", qr(SLOT_INFO)?, q(&format!("{RT_DIR}/slot"))?))?;
     let (info, file) = out.split_once("---").unwrap_or((&out, ""));
@@ -641,7 +677,9 @@ fn install(nbt: &Nbt, version: &str, files: &[(String, String, Vec<u8>)], slot: 
 
 fn install_steps(nbt: &Nbt, version: &str, files: &[(String, String, Vec<u8>)], slot: Option<char>, force: bool) -> R<()> {
     println!("Package {version}, {} files", files.len());
-    for w in preflight(nbt, true)? {
+    let mut warnings = preflight(nbt, true)?;
+    warnings.extend(software_check(nbt)?);
+    for w in warnings {
         println!("  warning: {w}");
     }
     // a full HMI data partition is what could really upset iDrive: refuse before one byte is written
@@ -949,7 +987,8 @@ fn knob_fix(nbt: &Nbt, undo: bool) -> R<bool> {
 }
 
 fn check(nbt: &Nbt, on_stick: bool) -> R<()> {
-    let warnings = preflight(nbt, false)?;
+    let mut warnings = preflight(nbt, false)?;
+    warnings.extend(software_check(nbt)?);
     // the unlock file of the Open SSH step, still starting with the head unit: it takes BMW's online services down
     let online = sshopen::online_blocked(nbt)?.then_some(if on_stick {
         "My BMW, remote lock or the automatic clock not working? The SSH unlock file blocks BMW's online connection. Click Make SSH permanent (NBT Open SSH page), let the car sleep once, then click Fix at BMW online services"
@@ -980,8 +1019,10 @@ fn check(nbt: &Nbt, on_stick: bool) -> R<()> {
     println!();
     if !out.contains("HAS_RT") {
         println!("CarPlay is not installed: click Install.");
-        if let Some(t) = online {
-            println!("\nNotes:\n  - {t}");
+        warnings.extend(online.map(String::from));
+        if !warnings.is_empty() {
+            println!("\nNotes:");
+            warnings.iter().for_each(|w| println!("  - {w}"));
         }
         return Ok(());
     }
@@ -1027,7 +1068,7 @@ fn check(nbt: &Nbt, on_stick: bool) -> R<()> {
         println!("Restart guard: {g}");
     }
     match (running, line("BOOTED ")) {
-        (None, _) => todo.push("no slot started this boot: reboot the head unit once. Still this after a reboot? iDrive does not load CarPlay: code HU_NBT REMOTE_HMI = aktiv (E-Sys MAX or any coding tool; save the old coding first), reboot; TERMINAL_UI = aktiv too if your NBT has it, but never force it; still nothing: add 6NR to the FA and code HU_NBT again".into()),
+        (None, _) => todo.push("no slot started this boot: reboot the head unit once. Still this after a reboot? iDrive does not load CarPlay: code HU_NBT REMOTE_HMI = aktiv (E-Sys MAX or any coding tool; save the old coding first), reboot; TERMINAL_UI = aktiv too if your NBT has it, but never force it, and not with BimmerCode (it left head units with a blank screen); still nothing: add 6NR to the FA and code HU_NBT again".into()),
         (Some(r), Some(b)) => {
             let installed = line(&format!("SLOT_{r}")).unwrap_or("").split_whitespace().next().unwrap_or("");
             if r != selected || (!installed.is_empty() && !b.contains(installed)) {
@@ -2603,6 +2644,26 @@ mod tests {
         assert!(iphone_hint("usb: no CarPlay configuration (multiplexor + NCM) after the request", 0).unwrap().contains("Screen Time"));
         assert!(iphone_hint("Tap Trust on the iPhone", 0).unwrap().contains("Trust"));
         assert!(iphone_hint("Tap Trust on the iPhone\niap2: authentication succeeded", 0).is_none());
+    }
+
+    #[test]
+    fn software_version_and_its_note() {
+        // the line as an owner posted it (nbt-android-auto #63)
+        let log = "Jan 01 00:00:09    5 10000     0 pid 159789: NBT Application Version: NBT_L15184A\n";
+        assert_eq!(nbt_software(log).as_deref(), Some("NBT_L15184A"));
+        assert_eq!(nbt_software(&format!("{log}{}", log.replace("L15184A", "O16255A"))).as_deref(), Some("NBT_O16255A")); // the newest line
+        for bad in ["", "NBT Application Version:", "NBT Application Version: NBT_3D1407_Release", "HMI Version: NBT_L15184A", "NBT Application Version: NBT_L1518\u{e9}"] {
+            assert_eq!(nbt_software(bad), None, "{bad}");
+        }
+        for v in REPORTED {
+            assert_eq!(nbt_software(&format!("NBT Application Version: {v}")).as_deref(), Some(v));
+            assert!(software_note(v).is_none(), "{v}");
+        }
+        for v in ["NBT_A12201I", "NBT_C12341I", "NBT_D12505I"] {
+            assert!(software_note(v).unwrap().contains("no music"), "{v}");
+        }
+        assert!(software_note("NBT_B13185A").unwrap().contains("F6") && software_note("NBT_B13322A").unwrap().contains("F6"));
+        assert!(software_note("NBT_J14275A").unwrap().contains("no owner's report"));
     }
 
     #[test]
