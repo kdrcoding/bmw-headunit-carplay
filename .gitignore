@@ -7,3 +7,4 @@ nbt-aa-history.txt
 nbt-logs-*.zip
 NBT-AndroidAuto-*.zip
 packages/
+.idea/

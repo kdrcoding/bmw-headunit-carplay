@@ -235,7 +235,9 @@ NBT-CarPlay install|check|logs|reboot|uninstall|radxa-sd|radxa-setup|radxa-check
 2. Car battery good (or a charger on it), ignition ON, iDrive fully started.
 3. SSH open on the NBT. A stock NBT has it closed: open it once with the **NBT Open SSH** page (HU Tool unlock file on a USB stick in the NBT's USB port, armrest), or with FeatureInstaller and a feature code (FC). Not sure? Click **Save logs**: with no head unit it saves a connection report that says what is missing.
 4. Coding: REMOTE_HMI on in HU_NBT (E-Sys; save the old coding first). TERMINAL_UI too if your NBT has it: some don't, and CarPlay works there with REMOTE_HMI alone. If your tool refuses TERMINAL_UI, leave it: never force it.
-5. Click **Check** first, then **Install** on your app in the Apps list. Keep the ignition on 2 minutes after the restart.
+   - **REMOTE_HMI on already? Leave the coding alone.** Many NBTs have it from the factory.
+   - **Do not code TERMINAL_UI with BimmerCode.** Owners report that it failed and left the head unit with a blank screen or damaged coding until they restored BimmerCode's backup ([#129](https://github.com/JayJay3071/nbt-android-auto/issues/129), [#171](https://github.com/JayJay3071/nbt-android-auto/issues/171), [#279](https://github.com/JayJay3071/nbt-android-auto/issues/279)). Android Auto also ran without it ([#282](https://github.com/JayJay3071/nbt-android-auto/issues/282)). Coding only REMOTE_HMI with BimmerCode worked for others; keep its backup.
+5. Click **Check** first: it also shows the NBT's software version and says when owners of that version reported problems ([the list](https://github.com/valinet/nbt-aacp/blob/HEAD/docs/COMPATIBILITY.md)). Then **Install** on your app in the Apps list. Keep the ignition on 2 minutes after the restart.
 6. Stick out, iPhone in (unlocked), tap Trust. The first connection takes up to 3 minutes.
 
 ## Wireless on the original NBT (experimental)
