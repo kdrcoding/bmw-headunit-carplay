@@ -150,9 +150,9 @@ fn serve(mut c: TcpStream, code: &str, unit: SocketAddr, wrong: &Mutex<u32>) {
         Some(false) => {
             let _ = c.write_all(b"NBTLINK BADCODE\n");
             let n = *wrong.lock().unwrap_or_else(|e| e.into_inner());
-            println!("{} wrong code from {peer} ({n} of {MAX_WRONG})", now());
+            println!("{} неверный код от {peer} ({n} из {MAX_WRONG})", now());
             if n >= MAX_WRONG {
-                println!("Too many wrong codes: car link stopped. Start it again for a new code.");
+                println!("Слишком много неверных кодов. Для получения нового кода перезапустите car-link.");
                 wait_enter();
                 std::process::exit(3);
             }
@@ -165,10 +165,10 @@ fn serve(mut c: TcpStream, code: &str, unit: SocketAddr, wrong: &Mutex<u32>) {
     let alt = SocketAddr::new(unit.ip(), if unit.port() == 22 { 31 } else { 22 });
     let to = [unit, alt].into_iter().find_map(|a| TcpStream::connect_timeout(&a, Duration::from_secs(5)).ok().map(|s| (a, s)));
     let Some((a, hu)) = to else {
-        println!("{} the installer connected, but the head unit does not answer (ignition on, NBT started, cable in?)", now());
+        println!("{} специалист подключился, но ГУ не отвечает. Проверьте зажигание, запуск NBT и кабель.", now());
         return;
     };
-    println!("{} installer {peer} connected to the head unit ({a})", now());
+    println!("{} специалист {peer} подключился к ГУ ({a})", now());
     let _ = c.set_read_timeout(None);
     let _ = (c.set_nodelay(true), hu.set_nodelay(true));
     let (mut c2, mut hu2) = match (c.try_clone(), hu.try_clone()) {
@@ -187,18 +187,18 @@ fn serve(mut c: TcpStream, code: &str, unit: SocketAddr, wrong: &Mutex<u32>) {
 
 fn wait_enter() {
     if test_hook("CARLINK_TARGET").is_none() {
-        println!("Press Enter to close.");
+        println!("Для выхода нажмите Enter.");
         let _ = std::io::stdin().read_line(&mut String::new());
     }
 }
 
 fn main() {
-    println!("Car link - lets your installer reach the car's head unit through this laptop, for this session only.\n");
+    println!("car-link — доступ специалиста к ГУ автомобиля через этот ноутбук на время сеанса.\n");
     let unit = loop {
         if let Some(u) = find_unit() {
             break u;
         }
-        println!("Looking for the head unit on the ENET cable ... (cable in, ignition on, iDrive started)");
+        println!("Поиск ГУ по ENET… Подключите кабель, включите зажигание и дождитесь запуска iDrive.");
         std::thread::sleep(Duration::from_secs(3));
     };
     let port: u16 = test_hook("CARLINK_PORT").and_then(|p| p.parse().ok()).unwrap_or(2222);
@@ -206,32 +206,32 @@ fn main() {
     let listener = match TcpListener::bind(("0.0.0.0", port)) {
         Ok(l) => l,
         Err(e) => {
-            println!("Cannot open port {port} ({e}). Is car link already open in another window?");
+            println!("Не удалось открыть порт {port} ({e}). Возможно, car-link уже запущен в другом окне.");
             wait_enter();
             std::process::exit(2);
         }
     };
     let code = new_code();
-    println!("Head unit found ({unit}).\n");
-    println!("Tell your installer:");
-    println!("    Code:     {code}");
+    println!("ГУ найдено ({unit}).\n");
+    println!("Сообщите специалисту следующие данные");
+    println!("    Код:      {code}");
     let mine = my_addresses();
     match mine.len() {
-        0 => println!("    Address:  the address your VPN app shows for this laptop"),
-        _ => println!("    Address:  your VPN app's address for this laptop - one of: {}", mine.iter().map(|i| i.to_string()).collect::<Vec<_>>().join(", ")),
+        0 => println!("    Адрес:    адрес ноутбука в приложении VPN"),
+        _ => println!("    Адрес:    адрес ноутбука в приложении VPN, один из следующих — {}", mine.iter().map(|i| i.to_string()).collect::<Vec<_>>().join(", ")),
     }
     if port != 2222 {
-        println!("    Port:     {port}");
+        println!("    Порт:     {port}");
     }
-    println!("\nIf Windows asks about network access: click Allow. Keep this window open until the installer says done.");
-    println!("Closing it ends the link; it also ends by itself in {HOURS} hours.\n");
+    println!("\nЕсли Windows запросит сетевой доступ, нажмите «Разрешить». Держите окно открытым до подтверждения завершения специалистом.");
+    println!("При закрытии окна соединение завершится. Автоматическое завершение через {HOURS} ч.\n");
     // by the clock, checked twice a minute: a timer alone may not count the time the laptop slept
     let end = SystemTime::now() + Duration::from_secs(HOURS * 3600);
     std::thread::spawn(move || {
         while SystemTime::now() < end {
             std::thread::sleep(Duration::from_secs(30));
         }
-        println!("{HOURS} hours are up: car link closed.");
+        println!("Прошло {HOURS} ч. Соединение закрыто.");
         std::process::exit(0);
     });
     let code = Arc::new(code);

@@ -1,227 +1,140 @@
-# NBT CarPlay - free CarPlay installer for BMW NBT (iDrive 4)
+# NBT CarPlay — бесплатный установщик CarPlay для BMW NBT (iDrive 4)
 
-**By [esysmax](https://esysmax.com)**
+**Автор: [esysmax](https://esysmax.com)**
 
-A free one-click Windows installer that puts CarPlay / Android Auto on BMW NBT (iDrive 4) head units, CarPlay
-Advanced Settings on NBT EVO (iDrive 5 / 6: it improves CarPlay that already works, it does not activate it) and Android Auto or Apple CarPlay on EntryNav2 head units, from the ENET cable or remotely. **[Download the latest version](../../releases/latest)**
+Русская версия NBT CarPlay. Перевод сделан участником сообщества, доработан и собран esysmax. Оригинал: [README.en.md](README.en.md). Программа называется `NBT-CarPlay-RU.exe`, команды те же, что в английской версии. В руководстве рядом с переводом указаны английские названия кнопок, в окне программы они на русском.
 
-**New: Apple CarPlay on CIC (iDrive 3, BMW 2009-2013)**, from a USB stick, no cable and no SSH:
-[CIC steps and the 3 checks](#carplay-on-cic). **New: more apps** (myNBT Apps, HUD Plus, ID6 Apps, BoostDeck, ShiftDeck, Engine
-Fault Codes, and the mgu Store with every iDrive 7 / 8 app): [see the list](#more-apps-hud-plus-id6-apps-boostdeck-shiftdeck-engine-fault-codes-idrive-78).
+Бесплатный установщик для Windows в один клик: CarPlay / Android Auto на BMW NBT (iDrive 4), CarPlay Advanced Settings на NBT EVO (iDrive 5/6: улучшает уже работающий CarPlay, не активирует его), Android Auto или Apple CarPlay на EntryNav2, через ENET или удалённо. **[Скачать последнюю версию](../../releases/latest)**
 
-Free for everyone: no licence, no account.
+**Новинка: Apple CarPlay на CIC (iDrive 3, BMW 2009–2013)** с USB-накопителя без кабеля и SSH: [шаги и три проверки](#carplay-on-cic). **Другие приложения:** myNBT Apps, HUD Plus, ID6 Apps, BoostDeck, ShiftDeck, Engine Fault Codes и mgu Store со всеми приложениями iDrive 7/8: [список](#more-apps-hud-plus-id6-apps-boostdeck-shiftdeck-engine-fault-codes-idrive-78).
 
-> **New in 1.2.5** (fixes by esysmax):
-> - **Open SSH with the USB stick:** the steps now say 10 minutes and then a restart, with a **Reboot head unit** button right there.
-> - **No sound in CarPlay or Android Auto (NBT):** what to change in the car, [here](#no-sound-in-carplay-or-android-auto-nbt) and in the app under **Fixes**.
+Бесплатно для всех, без лицензии и учётной записи.
+
+> **Новое в 1.2.5 (исправления esysmax):**
+> - **Открытие SSH с флешки:** теперь в инструкции указаны 10 минут ожидания и перезапуск, есть кнопка **Reboot head unit** (Перезагрузить ГУ).
+> - **Нет звука CarPlay или Android Auto (NBT):** что изменить в автомобиле — [здесь](#no-sound-in-carplay-or-android-auto-nbt) и в разделе **Fixes**.
 >
-> **From 1.2.4:** four newer apps, and fixes.
-> - **Wireless on the original NBT, nbt-wireless 2026.12.25:** Android phones that were on the car's Bluetooth but never started
->   wireless Android Auto are now woken up by the NBT itself. Wireless CarPlay also works without the `BTAS_IAP` coding. It works
->   only with the CarPlay version this app installs, so the app now checks that first and changes nothing when it does not fit.
-> - **Apple CarPlay on EntryNav2 0.4.3:** no more head unit restart when CarPlay starts with *Car speakers* on while Bluetooth music
->   plays; the car's Bluetooth stays connected; the telephone key on the wheel hangs up.
-> - **myNBT Apps 1.3.0:** new Temperatures, Tuning Health, Fault Memory and xDrive apps, four dashboard styles, mph and °F.
-> - **ID6 Apps 2.1.1:** new MDrive app (power, G-force, tyres, drive recording) and 24 new looks.
-> - **Fixes by esysmax:** wireless reads the CarPlay version before it writes anything; Start with car refuses when it would stay
->   silent; big app downloads are unpacked piece by piece; a PC keeps its internet while the Radxa is plugged into it.
+> **С версии 1.2.4:** четыре обновлённых приложения и исправления.
+> - **Беспроводное подключение на классическом NBT, nbt-wireless 2026.12.25:** телефоны Android, подключавшиеся к Bluetooth автомобиля, но не запускавшие беспроводной Android Auto, теперь пробуждаются самим NBT. Беспроводной CarPlay работает без кодировки `BTAS_IAP`. Только с версией CarPlay этого установщика; программа проверяет её и ничего не меняет при несовместимости.
+> - **Apple CarPlay для EntryNav2 0.4.3:** устранён перезапуск ГУ при запуске CarPlay с включённым *Car speakers* и музыкой Bluetooth; Bluetooth автомобиля остаётся подключённым, кнопка телефона на руле завершает вызов.
+> - **myNBT Apps 1.3.0:** Temperatures, Tuning Health, Fault Memory и xDrive, четыре вида приборов, mph и °F.
+> - **ID6 Apps 2.1.1:** MDrive (мощность, перегрузки, шины, запись поездки) и 24 новых оформления.
+> - **Исправления esysmax:** проверка версии CarPlay до записи wireless; Start with car отказывает, если звук не заработает; большие пакеты распаковываются частями; компьютер сохраняет интернет при подключённой Radxa.
 >
-> **From 1.2.3:** wireless on the original NBT installs without the false "Read-back mismatch" error, and Android Auto on CIC can also be the newest AAPlugin 1.1.3, for many more CIC versions. From 1.2.2: on the Radxa page you pick your home Wi-Fi from a list, **Make it normal again** brings back a USB stick or SD card, and **Stop** ends the writing. From 1.2.1: **Make SD card** puts your Wi-Fi on the Radxa's card also when Windows shows no drive for it. From 1.2.0: a new window with a menu on the left (your car, then the tools), a link when a newer version is out, and **Save logs** says what is wrong and what to do.
+> **С 1.2.3:** беспроводное подключение на NBT без ложной ошибки «Read-back mismatch»; Android Auto на CIC также поддерживает AAPlugin 1.1.3 для большего числа версий CIC. С 1.2.2: выбор домашней Wi-Fi из списка на странице Radxa, **Make it normal again** восстанавливает флешку или SD, **Stop** прекращает запись. С 1.2.1: **Make SD card** записывает Wi-Fi на SD Radxa даже без отображаемого диска в Windows. С 1.2.0: новое окно с меню слева (автомобиль, инструменты), ссылка на новые версии, **Save logs** объясняет неисправность и дальнейшие действия.
 >
-> **Since 1.1.3:** every error has a [code](#error-codes) and says what to do, and the app finds out by itself why no head unit answers.
+> **С 1.1.3:** каждая ошибка имеет [код](#error-codes) и рекомендации, приложение самостоятельно выясняет причину отсутствия ответа ГУ.
 >
-> **Since 1.1.2:** copy and paste, a Show button for passwords, links that open, and the right SD card image for the Radxa.
+> **С 1.1.2:** копирование и вставка, кнопка Show для паролей, открываемые ссылки, правильный образ SD для Radxa.
 >
-> **Since 1.1.1: wireless CarPlay and Android Auto on the original NBT**, with one small USB Wi-Fi adapter
-> ([how](#wireless-on-the-original-nbt-experimental)). It is **experimental**: its author counts more than 10 cars where it works,
-> we have not tried it in ours yet. Get the cable CarPlay working first. Also new: myNBT Apps, CIC CarPlay 2026.12.16, ID6 Apps 2.1.0.
+> **С 1.1.1:** беспроводные CarPlay и Android Auto на классическом NBT через маленький USB Wi-Fi-адаптер ([как](#wireless-on-the-original-nbt-experimental)). Экспериментально: автор сообщает о более чем 10 автомобилях, разработчик установщика на своём ещё не проверял. Сначала наладьте проводной CarPlay. Также добавлены myNBT Apps, CIC CarPlay 2026.12.16 и ID6 Apps 2.1.0.
+>
+> **Ранний доступ. На iDrive 6/7 пока не проверено** (NBT EVO, EntryNav2, iDrive 7/8). Все приложения для этих ГУ — официальные релизы авторов, но порядок установки в этой программе ещё не проверен на реальном автомобиле соответствующего типа. Только классический NBT (iDrive 4) не относится к раннему доступу.
 
-> **Early access: not yet tested on iDrive 6/7** (NBT EVO, EntryNav2, iDrive 7 / 8). Every app for those head units is its author's
-> official release, but this app's steps for them were never proven on a real car of that kind. Only the original NBT
-> (iDrive 4) rows are not early access.
+### Быстрый старт
 
-### Quick start
+1. Один раз откройте SSH на ГУ (см. ниже), подключите ENET к автомобилю, включите зажигание, дождитесь запуска iDrive.
+2. Запустите `NBT-CarPlay-RU.exe`. При статусе **Head unit connected** (ГУ подключено) нажмите **Check** (Проверить). Пароль ГУ по умолчанию пробуется автоматически; если разблокировка задала другой root-пароль, введите его.
+3. В **Apps** (Приложения) дополнения сгруппированы по ГУ; после проверки ваше первое. Нажмите **Install** (Установить); **Remove** (Удалить) с повторным подтверждением удаляет приложение. Каждая ошибка объясняет, что делать.
 
-1. Open SSH on the head unit once (see the box below), plug the ENET cable into the car, ignition on, wait until iDrive
-   has started.
-2. Open `NBT-CarPlay.exe`. When it says **Head unit connected**, click **Check** (the head unit's default password is
-   tried by itself; if your unlock set another root password, type it).
-3. Under **Apps**, every add-on is listed under the head unit it is for (after Check, yours comes first). Click
-   **Install** on the one you want; **Remove** takes it off again (second click to confirm). Something wrong? Every
-   error says what to do.
+> **Нет интернета в машине?** В ZIP-релизе есть официальные пакеты в папке `packages`, неизменённые, с собственными лицензиями (см. `packages/README.txt`); приложение проверяет каждый пакет. Установка работает без интернета. Если папки нет, откройте программу один раз с интернетом — она получит пакеты. Когда всё есть, в списке появляется «Ready for the car without internet». Только HUD Plus, кнопки **Open** (отдельные программы авторов) и флешка CIC скачивают файлы при первом запуске: нажмите их дома. Командная строка: `NBT-CarPlay-RU.exe prefetch`.
+>
+> **Окно (1.2.0):** меню слева. **Your car**: NBT, NBT EVO, EntryNav2, iDrive 7/8, CIC, каждый со своими приложениями; зелёная точка отмечает подключённое ГУ. **Tools**: открытие SSH NBT, беспроводное подключение Radxa и удалённая установка. **Save logs** объясняет неисправность и дальнейшие действия.
+>
+> **Обновления:** приложение при запуске проверяет GitHub, показывает ссылку на новую версию (также **About > Check for updates**). Данные компьютера или автомобиля не отправляются, ничего не устанавливается автоматически.
+>
+> **SSH закрыт? Нажмите Install.** На штатном NBT SSH закрыт. На классическом NBT кнопка **Install** открывает страницу **NBT Open SSH**: встроенный файл HU Tool записывается на флешку, запустите Software update в iDrive, и после ответа ГУ приложение делает SSH постоянным и устанавливает пакет. Для NBT EVO/EntryNav2 — собственная разблокировка SSH или FeatureInstaller с feature code. **Save logs** создаёт отчёт о том, чего не хватает.
+>
+> **Другой бесплатный способ SSH для NBT EVO:** [Bavarian SSH Client](https://ssh.bavarian-aa.uk/) (Windows, macOS, Linux, Android) открывает SSH через ENET до следующей перезагрузки без Python. В NBT CarPlay: NBT EVO > **Turn SSH on (until restart)** > **Open SSH client** — скачивается с сайта автора, проверяется SHA-256 и запускается без изменений. Это отдельный бесплатный инструмент, не включённый в ZIP. Если его продают, это обман.
 
-> **No internet in the car? Fine.** The release zip carries the apps' official packages (folder `packages`, each
-> unchanged, under its own licence, see `packages/README.txt`), and the app checks each one: Install works in the
-> car without internet. Only the app without that folder? Open it once with internet: it gets them by itself. The Apps
-> list says "Ready for the car without internet" when all are there. Only HUD Plus, the **Open** buttons (other
-> authors' own programs) and the CIC stick download the first time: click them once at home. (Command line: `NBT-CarPlay.exe prefetch`.)
+### Открытие SSH (классический NBT)
 
-> **The window (1.2.0):** a menu on the left. Under **Your car**: NBT, NBT EVO, EntryNav2, iDrive 7 / 8 and CIC, each
-> with only its own apps; a green dot marks the one on the cable. Under **Tools**: NBT Open SSH, NBT Wireless (Radxa) and
-> Install for someone. **Save logs** now also says what is wrong and what to do.
+![Страница открытия SSH NBT](docs/screenshot-openssh.png)
 
-> **Updates:** the app looks on GitHub at start and shows a link when a newer version is out (also **About** >
-> **Check for updates**). Nothing about your PC or car is sent, and nothing is installed by itself.
+Общедоступный способ на странице **NBT Open SSH**. Используются штатные команды NBT для SSH и Telnet (`sysetshell` > `connect` > `login Diagnose` > `setk SYS_DEBUG=0x01` > `store`), те же, что через отладочный последовательный порт, но через SSH, открытый флешкой HU Tool; разборка ГУ и последовательный адаптер не требуются.
 
-> **SSH closed? Just click Install.** A stock NBT has SSH closed. On an original NBT, **Install** then opens the
-> **NBT Open SSH** page with the steps: the app puts the built-in HU Tool unlock file on a USB stick, you start Software update
-> in iDrive with the stick in, and as soon as the head unit answers the app makes SSH permanent and installs by itself.
-> (NBT EVO / EntryNav2: their own SSH unlock, or FeatureInstaller with a feature code.) Not sure what is missing? Click
-> **Save logs**: it saves a report that says so.
+1. Файл разблокировки **встроен**: NBT-SSH от HU Tool с разрешения автора ([notices/PERMISSION-hutool-nbt-ssh.txt](notices/PERMISSION-hutool-nbt-ssh.txt)). Можно перетащить в окно свой файл.
+2. **Prepare USB stick**: вставьте одну флешку, подтвердите её стирание, приложение форматирует FAT32, копирует `UPD12345.bin` и проверяет чтением. Других флешек не должно быть. Только съёмные USB, не диски ноутбука. Пустая флешка FAT32 не переформатируется.
+3. В авто: зажигание включено, ENET подключён, флешка в USB NBT, iDrive > Settings > Software update > Update software. «Operation currently not available» или другая ошибка — нормально. Ждите 10 минут с флешкой и зажиганием. Нажмите **Reboot head unit** или удерживайте регулятор громкости около 30 секунд; флешку не вынимайте. Через ~2 минуты SSH отвечает на порту 31. Нет зелёного статуса через 5 минут — повторите; если нет ответа, оставьте флешку на 30 минут с зажиганием без перезапуска (это понадобилось одному владельцу).
+4. **Make SSH permanent**: команды `sysetshell` (`connect`, `login Diagnose`, `setk SYS_DEBUG=0x01`, `store`), проверка значения; сохранение только при успешных ответах. Затем Install. После этого выньте флешку, закройте машину, дайте ей уснуть; SSH будет отвечать на порту 22 без флешки.
 
-> **NBT EVO, another free way to open SSH:** [Bavarian SSH Client](https://ssh.bavarian-aa.uk/) (Windows, macOS,
-> Linux, Android) opens SSH over the ENET cable until the next restart, no Python needed. In NBT CarPlay: NBT EVO >
-> **Turn SSH on (until restart)** > **Open SSH client** downloads it from its author's page, checks it against the
-> SHA-256 shown there and opens it unchanged. It is a separate free tool by its own author, not in our zip. If anyone
-> sells it to you, it is a scam.
+**Кто что делает.** Разблокировку выполняет само ГУ, не эта программа.
 
-### Open SSH (original NBT)
-
-![The NBT Open SSH page](docs/screenshot-openssh.png)
-
-This is the known, public way, in the **NBT Open SSH** page. The commands it sends are the standard NBT ones that enable SSH
-and Telnet (`sysetshell` > `connect` > `login Diagnose` > `setk SYS_DEBUG=0x01` > `store`) — the same ones used over the
-debug serial port; here they run over the SSH the HU Tool stick opens, so no serial adapter and no opening the unit:
-
-1. The unlock file is **built in**: HU Tool's NBT-SSH file, shared with its author's permission
-   ([notices/PERMISSION-hutool-nbt-ssh.txt](notices/PERMISSION-hutool-nbt-ssh.txt)). Nothing to download. To use your
-   own file instead, drop it on the window.
-2. **Prepare USB stick**: put one USB stick in. The button asks once more (it erases the stick), then formats it FAT32,
-   copies the file onto it as `UPD12345.bin` and reads it back. Leave only that one stick in. It only ever touches a
-   removable USB drive, never a disk in the laptop. A stick already empty and FAT32 is not reformatted.
-3. In the car: ignition on, ENET cable in, stick into the NBT's USB port, iDrive > Settings > Software update >
-   Update software. iDrive then says "Operation currently not available" (or another error): normal. Leave the stick
-   in for 10 minutes, ignition on. Then click **Reboot head unit** (same page; or hold the volume knob about 30 seconds), stick still in. About 2 minutes later
-   SSH answers on port 31 and the app finds it. No green light after 5 minutes: do this step again. Still nothing: leave the stick in with the ignition on for 30 minutes, no restart (one
-   owner's NBT needed that).
-4. **Make SSH permanent**: the app types the guide's lines in `sysetshell` (`connect`, `login Diagnose`,
-   `setk SYS_DEBUG=0x01`, `store`), reads the value back and stores only if every answer was clean. Then Install.
-   Afterwards: stick out, lock the car and let it sleep; from then on SSH answers on port 22 without the stick.
-
-**Who does what.** The unlock itself is done by the head unit, not by this app:
-
-| Step | Who | What happens |
+| Этап | Кто | Что происходит |
 |---|---|---|
-| Unlock file | HU Tool (built in, with its author's permission) | A small update file for the NBT. |
-| USB stick | This app | Formats the stick FAT32 (after a second click; removable USB only), copies the file as `UPD12345.bin`, reads it back. |
-| Software update | The head unit | iDrive reads the stick, the file starts SSH on port 31 (and turns the head unit's firewall off). The file stays on the head unit after the stick is out: see *BMW online services* below. iDrive shows "Operation currently not available" or another error: normal, nothing was flashed. |
-| Connect | This app | Finds the head unit on port 31 and logs in with the head unit's default password by itself. Check and Install already work now, while the stick is in ("USB mode"). |
-| Make permanent | This app | Sets `SYS_DEBUG` to 1 so SSH stays on port 22 after the car sleeps, without the stick. A refused step stops before anything is saved ("Nothing was written"): you stay in USB mode and can still install. |
+| Файл разблокировки | HU Tool (встроен с разрешения автора) | Небольшой файл обновления NBT. |
+| Флешка | Программа | FAT32 после подтверждения, только съёмный USB, копирование и проверка `UPD12345.bin`. |
+| Software update | ГУ | Читает флешку, файл запускает SSH на порту 31 и отключает firewall ГУ; остаётся на ГУ после извлечения. Ошибка iDrive нормальна, прошивка не записывалась. См. BMW online services ниже. |
+| Подключение | Программа | Находит порт 31, пробует стандартный пароль ГУ. Check и Install уже работают с флешкой (USB mode). |
+| Постоянный SSH | Программа | `SYS_DEBUG` = 1, порт 22 после сна без флешки. Отказ останавливает сохранение (Nothing was written), остаётся USB mode, установка возможна. |
 
-**Which head units:** the original NBT (iDrive 4). Not NBT EVO (iDrive 5 / 6) and not EntryNav2: their SSH is opened
-another way (their rows in the Apps list say how). If the head unit gives no port 31 after the update, the stick or the file is
-the problem: the stick must hold only that one file, FAT32, and the update must be started from iDrive's menu.
+**Для каких ГУ:** классический NBT (iDrive 4), не NBT EVO и не EntryNav2 — у них другие способы SSH. Нет порта 31 после обновления: проверьте флешку или файл. На FAT32 только один файл, запуск обновления из меню iDrive.
 
-**My BMW, remote lock, BMW Online or the automatic clock stopped after the unlock?** The unlock file keeps starting with the
-head unit and switches off the filter BMW's own online connection runs through. Apps > NBT > **BMW online services** >
-**Fix** moves the file's start entry (`/var/opt/sys/srm.cfg`) aside and restarts the head unit; CarPlay stays. It needs SSH
-on port 22 (step 4 done, car slept once) and changes nothing without it. **Undo** puts the entry back. Found by owners of
-the [nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto/issues/195) project, who got their services back this
-way; not tried on a car by us. SSH gone afterwards? The stick opens it again. Command line: `online-fix`, `online-undo`.
+**После разблокировки перестали работать My BMW, дистанционное запирание, BMW Online или автоматические часы?** Файл запускается вместе с ГУ и отключает фильтр штатного онлайн-соединения BMW. Apps > NBT > **BMW online services > Fix** перемещает запись запуска файла (`/var/opt/sys/srm.cfg`) и перезагружает ГУ; CarPlay остаётся. Нужен SSH на порту 22 (шаг 4, машина уснула), без него ничего не меняется. **Undo** возвращает запись. Способ найден владельцами [nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto/issues/195), у автора установщика на автомобиле не проверен. Если SSH пропал, флешка вновь его откроет. CLI: `online-fix`, `online-undo`.
 
-At your own risk. BMW's dealer diagnostic may then list a fault that the head unit was accessed. Command line:
-`NBT-CarPlay ssh-stick [--file X.bin] [--drive E:]` and `NBT-CarPlay ssh-open`.
+На свой риск. Дилерская диагностика BMW может показать ошибку доступа к ГУ. CLI: `NBT-CarPlay ssh-stick [--file X.bin] [--drive E:]` и `NBT-CarPlay ssh-open`.
 
-It finds the car on any ENET setup: a plain ENET cable (169.254 addresses) or an adapter or router that hands out other
-addresses. It asks the same way E-Sys does (BMW's vehicle discovery) and only ever looks at a network where a BMW
-gateway answered, never at your home network. Every error comes with a plain "What to do" line.
+Автомобиль определяется с любым ENET: обычный кабель (169.254) или адаптер/маршрутизатор с другими адресами. Поиск как в E-Sys, только в сети, где ответил шлюз BMW, не в домашней сети. Каждая ошибка содержит строку «Что делать».
 
-### iDrive controller does nothing in CarPlay (NBT)
+### Контроллер iDrive не работает в CarPlay (NBT)
 
-CarPlay starts and the phone connects, but the iDrive controller does nothing in it, and CarPlay is missing from the
-audio sources? On older NBT software the CarPlay package cannot reach the controller (the head unit's control link is an
-older version than the package asks for; nbt-android-auto issues
-[#93](https://github.com/JayJay3071/nbt-android-auto/issues/93) and
-[#203](https://github.com/JayJay3071/nbt-android-auto/issues/203)). **Check** says so; then click **Fix iDrive
-controller**: it adds one setting line (`NBT_MOST_MINOR=3`) to the package's start file, only when the head unit's
-controller log shows exactly this problem, and restarts the head unit. **Undo controller fix** takes the line out again.
-After a CarPlay update, click it again. This fixes the controller; media audio on those head units is not solved yet.
+CarPlay запускается, телефон подключается, но контроллер не работает и CarPlay отсутствует среди источников звука? На старом ПО NBT пакет не может обратиться к контроллеру (версия канала управления старее требуемой; nbt-android-auto [#93](https://github.com/JayJay3071/nbt-android-auto/issues/93), [#203](https://github.com/JayJay3071/nbt-android-auto/issues/203)). **Check** определяет это. **Fix iDrive controller** добавляет единственную строку `NBT_MOST_MINOR=3` в файл запуска пакета, только если лог контроллера подтверждает именно эту проблему, затем перезапускает ГУ. **Undo controller fix** удаляет строку. После обновления CarPlay повторите. Контроллер исправляется; медиа-звук на этих ГУ пока нет.
 
-### No sound in CarPlay or Android Auto (NBT)
+<a id="no-sound-in-carplay-or-android-auto-nbt"></a>
+### Нет звука в CarPlay или Android Auto (NBT)
 
-On the car's screen, open CarPlay's settings, change the audio source from F3 to F6, then **Reboot head unit**. This
-helped owners in [#44](../../issues/44) and [#43](../../issues/43). On some older NBT software it does not
-([#21](../../issues/21)), and there is no fix for that yet.
+На экране автомобиля в настройках CarPlay смените источник звука с F3 на F6, затем **Reboot head unit**. Помогло владельцам в [#44](../../issues/44) и [#43](../../issues/43). На части старых NBT не помогает ([#21](../../issues/21)); исправления пока нет.
 
-### Side view or top view camera restarts the NBT
+### Камера Side View или Top View перезапускает NBT
 
-Known problem in the NBT CarPlay / Android Auto package, not yet fixed in a release (nbt-android-auto issues
-[#168](https://github.com/JayJay3071/nbt-android-auto/issues/168) and
-[#204](https://github.com/JayJay3071/nbt-android-auto/issues/204)). With the package installed, pressing the side view
-camera button (front bumper cameras, next to the PDC button) shows "Camera system" in the cluster and the head unit
-restarts. The reverse camera usually works. A fix is tested in a car
-([valinet/nbt-aacp discussion #120](https://github.com/valinet/nbt-aacp/discussions/120)); NBT CarPlay will install it
-once it is in a release. Until then, leave the side view button alone while CarPlay is installed, or **Uninstall** if
-you need those cameras. Nothing is damaged: the head unit comes back by itself after the restart.
+Известная проблема пакета NBT CarPlay / Android Auto, пока не исправлена в релизе ([#168](https://github.com/JayJay3071/nbt-android-auto/issues/168), [#204](https://github.com/JayJay3071/nbt-android-auto/issues/204)). При нажатии боковых камер (в переднем бампере, кнопка рядом с PDC) приборка показывает «Camera system», ГУ перезапускается. Задняя камера обычно работает. Исправление проверяется на автомобиле ([valinet/nbt-aacp discussion #120](https://github.com/valinet/nbt-aacp/discussions/120)); установщик включит его после релиза. До этого не используйте кнопку боковой камеры с установленным CarPlay либо нажмите **Uninstall**, если нужны эти камеры. По словам автора, повреждения нет, ГУ восстанавливается после перезапуска.
 
-▶ **[Watch the video on YouTube](https://youtu.be/piITFvpaNPk)** · Follow on [Instagram @esysmax](https://www.instagram.com/esysmax/)
+▶ **[Видео на YouTube](https://youtu.be/piITFvpaNPk)** · [Instagram @esysmax](https://www.instagram.com/esysmax/)
 
-**Thanks to the people who made this possible.** NBT CarPlay only installs their work, unchanged; all the credit for
-what runs in the car goes to them:
+**Благодарность авторам.** NBT CarPlay лишь устанавливает их неизменённые работы; заслуга за ПО на автомобиле принадлежит им:
 
-- **JayJay3071, Valentin Radu (valinet) and nanaisu**: [nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto),
-  CarPlay and Android Auto on NBT
-- **Jiraiya43**: [EntryNav2-Android-Auto](https://github.com/Jiraiya43/EntryNav2-Android-Auto), Android Auto on EntryNav2
-- **Oğuz Karcan (oguzkarcan)**: [EntryNav2-CarPlay](https://github.com/oguzkarcan/EntryNav2-CarPlay), Apple CarPlay
-  on EntryNav2
-- **st1ng**: [CarPlay Advanced Settings](https://github.com/st1ng/nbtevo-carplay-advanced), full-screen CarPlay, knob
-  and HUD directions on NBT EVO
-- **nanaisu**: [NBT-AAD](https://github.com/Sq00ky/Supra-iDrive6-Android-Auto), Android Auto on NBT EVO
-- **josemalm32**: [AAPlugin](https://github.com/josemalm32/bmw-cic-androidauto), Android Auto on CIC HIGH
-- **bmw-cic-mmi contributors**: [CPPlugin](https://github.com/wdijahah/bmw-cic-mmi), Apple CarPlay on CIC HIGH
-- **HU Tool's author**: the NBT-SSH unlock file built into the NBT Open SSH page, shared with permission
+- **JayJay3071, Valentin Radu (valinet) и nanaisu:** [nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto), CarPlay и Android Auto на NBT.
+- **Jiraiya43:** [EntryNav2-Android-Auto](https://github.com/Jiraiya43/EntryNav2-Android-Auto).
+- **Oğuz Karcan (oguzkarcan):** [EntryNav2-CarPlay](https://github.com/oguzkarcan/EntryNav2-CarPlay).
+- **st1ng:** [CarPlay Advanced Settings](https://github.com/st1ng/nbtevo-carplay-advanced), полноэкранный CarPlay, контроллер и подсказки HUD на NBT EVO.
+- **nanaisu:** [NBT-AAD](https://github.com/Sq00ky/Supra-iDrive6-Android-Auto).
+- **josemalm32:** [AAPlugin](https://github.com/josemalm32/bmw-cic-androidauto), Android Auto для CIC HIGH.
+- **Участники bmw-cic-mmi:** [CPPlugin](https://github.com/wdijahah/bmw-cic-mmi), Apple CarPlay для CIC HIGH.
+- **Автор HU Tool:** встроенный файл разблокировки NBT-SSH, предоставленный с разрешения.
 
-If it helps you, give their projects a star on GitHub.
+Если проекты помогли, поставьте им звёздочку на GitHub.
 
 | | |
 |---|---|
-| ![The window](docs/screenshot.png) | ![An install in progress](docs/screenshot-install.png) |
-| ![Remote install with the car link code](docs/screenshot-remote.png) | ![Check telling what to fix](docs/screenshot-check.png) |
+| ![Окно](docs/screenshot.png) | ![Процесс установки](docs/screenshot-install.png) |
+| ![Удалённая установка по коду](docs/screenshot-remote.png) | ![Рекомендации Check](docs/screenshot-check.png) |
 
-## Why NBT CarPlay
+## Почему NBT CarPlay
 
-- One Rust exe: nothing else to install, and it opens at once.
-- It finds the head unit on the cable by itself and shows a progress bar while it installs.
-- Every file is checked on the head unit as it is written, and files already there are not sent again: an install
-  that was cut off carries on where it stopped.
-- It installs into the free A/B slot, so the running system is never touched.
-- **Check** says what to fix: the cable, the 500 mA setting, tapping Trust, Screen Time.
-- Remote install with car-link, when the car is somewhere else.
-- Free.
+- Один Rust EXE, ничего дополнительно не устанавливать, запускается сразу.
+- Сам находит ГУ по кабелю и отображает ход установки.
+- Каждый записанный файл проверяется на ГУ, уже существующие не отправляются повторно: прерванная установка продолжается.
+- Установка в свободный слот A/B, работающая система не затрагивается.
+- **Check** объясняет, что исправить: кабель, настройку 500 mA, подтверждение доверия, Screen Time.
+- Удалённая установка через car-link.
+- Бесплатно.
 
-## What it does
+## Что делает программа
 
-- It finds the head unit on the ENET cable by itself (ports 22 and 31).
-- It logs in as root. It tries the password you type, then `password.txt` / `known-passwords.txt` next to
-  the exe, then the public defaults (NBT's, then EntryNav2's).
-- It shows the head unit's SSH key (SHA256) in every job. Give it back with `--host-key SHA256:...` (or in the Remote
-  install section of the window) and the app logs in only to that head unit: a different one is refused before the
-  password is sent. A restart through the gateway is only done for a car on this laptop's own cable, never over a
-  remote link.
-- It gets the official release zip of the open-source nbt-android-auto CarPlay package
-  ([release](https://github.com/JayJay3071/nbt-android-auto/releases/tag/v2026.12.14)):
-  - It uses a copy already on this PC (next to the exe or in Downloads) when that copy's sha256 matches the
-    release.
-  - Otherwise it downloads the zip from the project's GitHub release and checks the sha256.
-  - It installs it exactly as released into the free A/B slot. Nothing else is written to the car.
-- **Apps**: each add-on has its own row with **Install** and **Remove**, grouped by head unit (NBT, NBT EVO,
-  EntryNav2, iDrive 7 / 8). An app only installs on the head unit it is listed under: on another kind the job stops before
-  anything is sent (command line: `--for nbt|evo|entrynav2`). Every app is its author's official release,
-  downloaded on click and checked by sha256; nothing is copied into this app.
-- **Check** says what to fix. **Save logs** collects the head unit's logs into a zip. **Reboot** and **Remove**
-  each need a second click.
-- **Wireless CarPlay + Android Auto** (experimental) needs no extra board, only one USB Wi-Fi adapter: see
-  [Wireless on the original NBT](#wireless-on-the-original-nbt-experimental).
-- **Wireless (Radxa)** prepares and sets up a Radxa ZERO 3W bridge for wireless CarPlay. Flash exactly
-  [radxa-zero3_bookworm_kde_b1](https://github.com/radxa-build/radxa-zero3/releases/download/rsdk-b1/radxa-zero3_bookworm_kde_b1.output_512.img.xz)
-  onto the SD card (the older bullseye images cannot work), then **Prepare SD card** before the Radxa's first start:
-  [every step](#wireless-with-a-radxa-zero-3w-step-by-step).
+- Автоматически находит ГУ по ENET (порты 22 и 31).
+- Входит под root: сначала введённый пароль, затем `password.txt` / `known-passwords.txt` рядом с EXE, затем публичные стандартные пароли NBT и EntryNav2.
+- Показывает SSH-ключ ГУ (SHA256) при каждой операции. Передайте его через `--host-key SHA256:...` или раздел удалённой установки: приложение подключается только к этому ГУ, отказывая другому до передачи пароля. Перезагрузка через шлюз только для автомобиля на кабеле данного ноутбука, не удалённо.
+- Получает официальный ZIP nbt-android-auto ([релиз](https://github.com/JayJay3071/nbt-android-auto/releases/tag/v2026.12.14)): локальную копию рядом с EXE или в Downloads при совпадении SHA256, иначе скачивает и проверяет SHA256. Устанавливает неизменённым в свободный слот A/B; больше ничего не записывается.
+- **Apps:** отдельные строки Install/Remove по ГУ (NBT, NBT EVO, EntryNav2, iDrive 7/8). Для другого типа установка прекращается до передачи данных (`--for nbt|evo|entrynav2`). Официальный релиз автора скачивается и проверяется по SHA256, ничего не встраивается в программу.
+- **Check** объясняет исправления, **Save logs** сохраняет логи ГУ в ZIP, **Reboot** и **Remove** требуют подтверждения.
+- **Wireless CarPlay + Android Auto**: экспериментально, один USB Wi-Fi-адаптер, без платы. [Беспроводное подключение NBT](#wireless-on-the-original-nbt-experimental).
+- **Wireless (Radxa)**: подготовка моста Radxa ZERO 3W. Запишите именно [radxa-zero3_bookworm_kde_b1](https://github.com/radxa-build/radxa-zero3/releases/download/rsdk-b1/radxa-zero3_bookworm_kde_b1.output_512.img.xz) (старые bullseye не подходят), затем **Prepare SD card** до первого запуска Radxa: [все шаги](#wireless-with-a-radxa-zero-3w-step-by-step).
 
-Experimental: use at your own risk. Keep the car parked and a charger on the battery.
+Экспериментально, на свой риск. Машина неподвижна, АКБ подключена к источнику питания.
 
-## Use
+## Использование
 
-Double-click `NBT-CarPlay.exe`. The same actions work from a command prompt:
+Дважды щёлкните `NBT-CarPlay-RU.exe`. Команды оригинальной программы:
 
 ```
 NBT-CarPlay install|check|logs|reboot|uninstall|radxa-sd|radxa-setup|radxa-check
@@ -229,448 +142,342 @@ NBT-CarPlay install|check|logs|reboot|uninstall|radxa-sd|radxa-setup|radxa-check
     [--host IP] [--port N] [--user U] [--host-key SHA256:FINGERPRINT] [--password PW] [--slot a|b] [--force] [--payload DIR] [--gateway IP] [--wifi SSID] [--code CARLINK-CODE] [--yes]
 ```
 
-### Before you start
+### Перед началом
 
-1. Windows laptop on its charger, ENET cable from the laptop to the car's OBD port.
-2. Car battery good (or a charger on it), ignition ON, iDrive fully started.
-3. SSH open on the NBT. A stock NBT has it closed: open it once with the **NBT Open SSH** page (HU Tool unlock file on a USB stick in the NBT's USB port, armrest), or with FeatureInstaller and a feature code (FC). Not sure? Click **Save logs**: with no head unit it saves a connection report that says what is missing.
-4. Coding: REMOTE_HMI on in HU_NBT (E-Sys; save the old coding first). TERMINAL_UI too if your NBT has it: some don't, and CarPlay works there with REMOTE_HMI alone. If your tool refuses TERMINAL_UI, leave it: never force it.
-5. Click **Check** first, then **Install** on your app in the Apps list. Keep the ignition on 2 minutes after the restart.
-6. Stick out, iPhone in (unlocked), tap Trust. The first connection takes up to 3 minutes.
+1. Ноутбук Windows с зарядкой, ENET от ноутбука к OBD.
+2. Исправная АКБ или подключённый источник питания, зажигание ON, iDrive полностью запущен.
+3. SSH открыт на NBT. На штатном закрыт: откройте один раз через **NBT Open SSH** (файл HU Tool на USB NBT в подлокотнике) либо FeatureInstaller с FC. **Save logs** без ГУ создаст отчёт о подключении.
+4. Кодировка REMOTE_HMI в HU_NBT (E-Sys, сначала сохранить исходную кодировку). TERMINAL_UI тоже, если есть; на некоторых NBT отсутствует и CarPlay работает с REMOTE_HMI. Если инструмент отказывает в TERMINAL_UI, не форсируйте.
+5. Сначала **Check**, затем **Install** выбранного приложения. После перезапуска держите зажигание включённым 2 минуты.
+6. Флешку вынуть, разблокированный iPhone подключить и разрешить доверие. Первое подключение до 3 минут.
 
-## Wireless on the original NBT (experimental)
+<a id="wireless-on-the-original-nbt-experimental"></a>
+## Беспроводное подключение на классическом NBT (экспериментально)
 
-> **Experimental.** Its author counts more than 10 cars where it works; we have not tried it in ours yet. A fault can restart the
-> head unit, also while driving, and in the worst case leave it unusable. No warranty, own risk. Car parked, charger on.
+> **Экспериментально.** Автор сообщает о более чем 10 автомобилях; на своём автор установщика не проверял. Ошибка может вызвать перезапуск ГУ, в том числе в движении, в худшем случае вывести его из строя. Без гарантий, на свой риск. Машина неподвижна, питание подключено.
 
-[nbt-wireless](https://github.com/aurimelisprojects/nbt-wireless) by aurimelisprojects replaces the phone cable: the phone
-finds the car over the NBT's own Bluetooth, then picture and sound go over a small USB Wi-Fi adapter. Its files are the
-author's official release, included in our download, checked by sha256 and installed unchanged. No Python is needed.
+[nbt-wireless](https://github.com/aurimelisprojects/nbt-wireless) от aurimelisprojects заменяет кабель телефона: телефон находит автомобиль через собственный Bluetooth NBT, затем видео и звук идут через небольшой USB Wi-Fi-адаптер. Официальный релиз автора включён в загрузку, SHA256 проверяется, файлы не изменяются. Python не нужен.
 
-You need:
+Необходимо:
 
-- **CarPlay + Android Auto** from this app, already working with the cable. nbt-wireless starts only with CarPlay 2026.12.14 (the one
-  this app installs), 2026.12.14.44 and 2026.12.14.48. With any other version the app says so and changes nothing.
-- SSH that works **without the unlock stick** (NBT Open SSH page > **Make SSH permanent**, stick out, let the car sleep): the
-  adapter needs the USB port the stick is in.
-- The USB Wi-Fi adapter [**TP-Link Archer T2U Nano (AC600)**](https://www.tp-link.com/us/home-networking/usb-adapter/archer-t2u-nano/), straight into the USB port, no hub. The only one its
-  author tried. Not the look-alikes with Bluetooth (T2UB Nano, AX900): they have another chip. (A CIC is
-  the other way round: it needs the T2UB Nano.)
-- iDrive > CarPlay / Android Auto settings > **Maintain Bluetooth** off, then a restart and one minute of waiting.
+- Уже работающий по кабелю **CarPlay + Android Auto** из этой программы. nbt-wireless поддерживает только CarPlay 2026.12.14 (устанавливаемый здесь), 2026.12.14.44 и 2026.12.14.48. При другой версии ничего не меняется.
+- SSH без флешки разблокировки (NBT Open SSH > **Make SSH permanent**, вынуть флешку, дать машине уснуть); адаптеру нужен этот USB.
+- [**TP-Link Archer T2U Nano (AC600)**](https://www.tp-link.com/us/home-networking/usb-adapter/archer-t2u-nano/) прямо в USB, без хаба. Только этот адаптер проверен автором. Похожие с Bluetooth (T2UB Nano, AX900) имеют другой чип. Для CIC наоборот нужен T2UB Nano.
+- iDrive > настройки CarPlay / Android Auto > **Maintain Bluetooth** выключить, перезапустить, подождать минуту.
 
-Steps:
+Шаги:
 
-1. **Install** on the row *Wireless CarPlay + Android Auto*. A copy of the CarPlay folder is saved on your laptop first
-   (`wireless-backups`; it holds your phone's pairing, so keep it to yourself).
-2. Pair the phone with the car's Bluetooth, take the phone cable out and put the adapter into that USB port.
-3. **Try it now**, phone unlocked. The first time takes a minute or two. An Android phone that stays
-   silent: wait a minute, the NBT connects its Bluetooth anew by itself. If the car's screen asks for coding, set `BTAS_IAP` = aktiv
-   in HU_NBT.
-4. It worked? **Start with car**. The button refuses until a phone has connected once. If the head unit restarts twice
-   within 3 minutes of a start, wireless switches itself off.
+1. **Install** на строке Wireless CarPlay + Android Auto. Сначала на ноутбук сохраняется копия папки CarPlay (`wireless-backups`, содержит данные сопряжения телефона, не публикуйте).
+2. Сопрягите телефон с Bluetooth машины, выньте кабель телефона, вставьте адаптер в тот же USB.
+3. **Try it now**, телефон разблокирован. Первое подключение 1–2 минуты. Android не отвечает — ждите минуту, NBT сам переподключает Bluetooth. Если экран требует кодировку, установите `BTAS_IAP` = aktiv в HU_NBT.
+4. Заработало? **Start with car**. Кнопка не работает до первого соединения телефона. При двух перезапусках ГУ в первые 3 минуты wireless отключается автоматически.
 
-The cable still works when it is plugged in instead of the adapter. **Remove** takes wireless off and compares the CarPlay
-files with the copy. Removing CarPlay takes wireless off too. After an update of CarPlay, click Install on this row again.
+Кабель по-прежнему работает вместо адаптера. **Remove** удаляет wireless и сравнивает файлы CarPlay с копией. Удаление CarPlay также удаляет wireless. После обновления CarPlay снова нажмите Install этой строки.
 
-| | This (USB adapter) | Radxa board |
+| | USB-адаптер | Radxa |
 |---|---|---|
-| Extra parts | one small Wi-Fi adapter | Radxa ZERO 3W, SD card, cable |
-| Android Auto | yes | no, CarPlay only |
-| Runs on | the NBT itself | its own board, so the NBT has less to do |
-| Setting up | 3 clicks | SD card, then setup over Wi-Fi |
+| Дополнительно | маленький Wi-Fi-адаптер | Radxa ZERO 3W, SD, кабель |
+| Android Auto | да | нет, только CarPlay |
+| Выполнение | сам NBT | отдельная плата, меньшая нагрузка NBT |
+| Настройка | 3 нажатия | SD, затем настройка по Wi-Fi |
 
-nbt-wireless is free under the PolyForm Noncommercial License 1.0.0. Selling it, or a paid service that installs it, needs
-its author's written permission.
+nbt-wireless бесплатен по PolyForm Noncommercial License 1.0.0. Продажа или платная услуга установки требуют письменного разрешения автора.
 
-## Wireless with a Radxa ZERO 3W, step by step
+<a id="wireless-with-a-radxa-zero-3w-step-by-step"></a>
+## Беспроводное подключение с Radxa ZERO 3W: пошагово
 
-A small board in the car's USB port takes the place of the iPhone's cable. **It works in our own car (original NBT, iPhone, first test December 2026).** Still new: one car is not every car, so keep the cable at hand.
+Маленькая плата в USB машины заменяет кабель iPhone. **Работает на автомобиле автора (классический NBT, iPhone, первое испытание — декабрь 2026).** Один автомобиль не гарантирует работу на всех, держите кабель под рукой.
 
-**You need**
-- a Radxa ZERO **3W** (the one with Wi-Fi), an SD card (microSD, 16 GB or more), an SD card reader and a USB-C **data** cable
-- a Windows laptop with this app, and your home Wi-Fi: name and password without spaces
-- CarPlay already working in the car **with the iPhone's cable** (Install at CarPlay + Android Auto). Do that first.
+**Необходимо:**
+- Radxa ZERO **3W** с Wi-Fi, microSD от 16 ГБ, картридер и USB-C **кабель данных**.
+- Ноутбук Windows с программой, имя и пароль домашней Wi-Fi без пробелов.
+- Уже работающий проводной CarPlay (Install в CarPlay + Android Auto). Сначала наладьте его.
 
-**At home, once** (app: the **NBT Wireless (Radxa)** page)
-1. Put the SD card into the **laptop**, not into the Radxa. Other USB sticks out. An empty card in the Radxa does nothing.
-2. **Use this laptop's Wi-Fi** is ticked: the app fills in your home Wi-Fi. On a network cable, or another Wi-Fi wanted? Pick it from **Saved on this laptop**: the password comes with it (from 1.2.2). It must be your real home Wi-Fi: with a made-up one the Radxa is not found in step 5.
-3. Click **Make SD card**. The button then shows the card it found: click again to erase it. Windows asks to allow the app: **Yes**.
-   The app downloads Radxa's own system (1.4 GB, once), checks it, writes it, reads it all back and puts your Wi-Fi on it.
-   Only memory cards and USB sticks are ever offered, never the laptop's own disk. Windows asks to format the card? Click **Cancel**.
-   Writing worked on a real USB stick; the Wi-Fi step is not yet tried by us on a real card: check the name on the button before the second click.
-4. Card into the Radxa. Cable into its USB-C port marked **OTG**, the other end into the laptop or a phone charger. Wait 3 minutes.
-5. Click **Set up Radxa** and wait until the app says it is set up. It then restarts by itself: wait 2 minutes.
-6. Radxa on the laptop's USB (OTG port), click **Check Radxa**. It must say **All good**.
+**Дома, один раз (NBT Wireless (Radxa)):**
 
-Flashed the card yourself ([this image](https://github.com/radxa-build/radxa-zero3/releases/download/rsdk-b1/radxa-zero3_bookworm_kde_b1.output_512.img.xz),
-with any flashing program)? Before its first start click **Only add the Wi-Fi** in place of Make SD card.
-Want the card or a USB stick back for normal files, or Windows does not show it any more? **Make it normal again**, next to Make SD card (from 1.2.2; erases it).
-Version 1.1.4 and 1.2.0 write the card but cannot put the Wi-Fi on it (Windows shows no drive for it): fixed in 1.2.1.
-Version 1.1.3 and older have no Make SD card yet: flash the image yourself, then **Prepare SD card**.
+1. SD в ноутбук, не Radxa. Другие USB-накопители извлечь. Пустая карта в Radxa бесполезна.
+2. **Use this laptop's Wi-Fi** заполняет домашнюю сеть. При кабельном интернете или другой сети выберите её из **Saved on this laptop**, пароль подставляется (с 1.2.2). Сеть должна быть реальной, иначе Radxa не найдётся на шаге 5.
+3. **Make SD card**, затем нажмите повторно после проверки найденной карты для стирания, Windows — **Yes**. Программа скачивает систему Radxa (1,4 ГБ один раз), проверяет, записывает, проверяет чтением и добавляет Wi-Fi. Предлагаются только карты памяти и USB-накопители, не диск ноутбука. Если Windows предлагает форматировать — **Cancel**. Запись проверена на реальной флешке, запись Wi-Fi на настоящую SD автором пока не проверена; внимательно смотрите имя карты перед подтверждением.
+4. Карту в Radxa; кабель в порт USB-C **OTG**, другой конец в ноутбук или зарядное устройство телефона. Ждите 3 минуты.
+5. **Set up Radxa**, дождитесь завершения, затем автоматического перезапуска, ждите 2 минуты.
+6. Radxa подключена к ноутбуку через OTG: **Check Radxa** должна показать **All good**.
 
-**In the car**
-1. Unplug the iPhone's cable. Radxa into the **same USB port**, cable into its OTG port. Ignition on, wait 1 minute.
-2. iPhone: **Settings > Bluetooth > BMW-CarPlay > Pair**, allow CarPlay if it asks, leave Wi-Fi on. Once only.
-3. CarPlay opens on the BMW's screen. Leave the Radxa plugged in: next time the iPhone connects by itself.
+Если записали карту самостоятельно ([этот образ](https://github.com/radxa-build/radxa-zero3/releases/download/rsdk-b1/radxa-zero3_bookworm_kde_b1.output_512.img.xz)), до первого запуска нажмите **Only add the Wi-Fi** вместо Make SD card.
 
-**It does not work?**
-- "No Radxa found" (E60): the Wi-Fi was not on the card before the first start, or the laptop is on another network. Do it again from step 1.
-- "Wrong Radxa OS image" (E61): another system is on the card. Do it again from step 1.
-- No BMW-CarPlay in the iPhone's Bluetooth list: check the OTG port and the cable, then Check Radxa on the laptop.
-- Paired, but no CarPlay: test with the iPhone's cable. If that does not work either, the problem is the CarPlay on the head unit, not the Radxa.
+Нужно вернуть накопитель к обычному виду или Windows его не показывает? **Make it normal again** рядом с Make SD card (с 1.2.2, стирает данные). Версии 1.1.4 и 1.2.0 записывали карту, но не могли записать Wi-Fi при отсутствии диска в Windows; исправлено в 1.2.1. В 1.1.3 и старше Make SD card нет: запишите образ самостоятельно, затем **Prepare SD card**.
 
-## EntryNav2 head units: Android Auto
+**В автомобиле:**
+1. Отключите кабель iPhone, Radxa в тот же USB, кабель в OTG. Зажигание, ожидание минуты.
+2. iPhone: **Settings > Bluetooth > BMW-CarPlay > Pair**, разрешите CarPlay при запросе, Wi-Fi оставьте включённым. Один раз.
+3. CarPlay открывается на BMW. Оставьте Radxa подключённой: дальше iPhone подключается сам.
 
-> **Early access: not yet tested on iDrive 6/7**.
+**Не работает?**
+- No Radxa found (E60): Wi-Fi не была записана до первого запуска либо ноутбук в другой сети. Повторите с шага 1.
+- Wrong Radxa OS image (E61): другой образ, повторите с шага 1.
+- Нет BMW-CarPlay в Bluetooth iPhone: проверьте OTG и кабель, затем Check Radxa на ноутбуке.
+- Сопряжение есть, CarPlay нет: проверьте кабель iPhone. Если и он не работает, проблема в CarPlay ГУ, не Radxa.
 
-Cars with the **EntryNav2** head unit (iDrive 6 "Entry", called EntryEvo inside; many F and G series BMW and MINI)
-get Android Auto, wireless or over USB, from the open-source
-[EntryNav2-Android-Auto](https://github.com/Jiraiya43/EntryNav2-Android-Auto) project by Jiraiya43. The same buttons
-do it: **Install** on **Android Auto** in the EntryNav2 group of the Apps list. **Apple CarPlay** (next section) is its
-own app there; both can be on the same car.
-- Its SSH must already be open. The app logs in by itself with EntryNav2's public default password; if your head unit has another one (from BMW or your SSH unlock), type it in the app.
-- Install follows the project's own guide, step by step: the official release archive (version 1.1.0, sha256
-  checked) is copied to the head unit's memory, every file is checked with its MD5SUMS, the car's loader checks every
-  library, and the package's own compatibility check runs. One blocking point and nothing is installed. Only then are
-  its two folders copied (the system is writable only for that copy), read back, and the head unit restarts.
-- If Android Auto is running, stop it first in iDrive (Media > Android Auto > Stop Android Auto).
-- After the restart: iDrive > Media > Android Auto > Start Android Auto. A car without the Wi-Fi it needs: tick
-  "USB cable instead of wireless" in that menu (the app says so when the check finds it).
-- **Check**, **Save logs**, **Reboot** and **Uninstall** work there too.
-- [Compatibility list](https://github.com/Jiraiya43/EntryNav2-Android-Auto/blob/v1.1.0/docs/COMPATIBILITY.md)
-  (cars where it was tried).
+## EntryNav2: Android Auto
 
-## EntryNav2 head units: Apple CarPlay
+> **Ранний доступ. На iDrive 6/7 пока не проверено.**
 
-> **Early access: not yet tested on iDrive 6/7**.
+EntryNav2 (iDrive 6 Entry, внутреннее название EntryEvo, многие BMW F/G и MINI) получает проводной или беспроводной Android Auto из [EntryNav2-Android-Auto](https://github.com/Jiraiya43/EntryNav2-Android-Auto) от Jiraiya43. **Install** в строке Android Auto группы EntryNav2. Apple CarPlay — отдельное приложение (следующий раздел), оба могут стоять на одном автомобиле.
 
-Click **Install** on **Apple CarPlay** in the EntryNav2 group of the Apps list (command line: `--carplay`) and an EntryNav2 gets Apple CarPlay, over
-USB (wireless is still being tested), from the open-source
-[EntryNav2-CarPlay](https://github.com/oguzkarcan/EntryNav2-CarPlay) project by Oğuz Karcan. It opens from iDrive
-Media > Apple CarPlay and sits next to Android Auto. **New and still being tested:** some cars restarted by themselves
-with it ([issue #11](https://github.com/oguzkarcan/EntryNav2-CarPlay/issues/11)); if yours keeps restarting, click
-Uninstall.
-- Its SSH must already be open. The app logs in by itself with EntryNav2's public default password; if your head unit has another one (from BMW or your SSH unlock), type it in the app.
-- Install runs the project's own steps, the ones its README and its own iPhone installer use: the official release
-  archive (version 0.4.3, sha256 checked) goes to the head unit's memory and is unpacked there, the package's
-  compatibility check runs (one blocking point and nothing is installed), its installer rehearses, then installs in
-  safe mode. That installer backs up every file it changes. The files are read back and the head unit restarts (the
-  screen can stay black about 3 minutes).
-- After the restart: pair the iPhone with the car by Bluetooth (for sound), iDrive > Media > Apple CarPlay, turn on
-  "USB cable instead of wireless", plug in the iPhone, choose Start Apple CarPlay.
-- **Uninstall** runs the package's own uninstaller: every file it changed is put back, then the head unit restarts.
-  Another version already on the car: Uninstall first, then Install.
-- **Check**, **Save logs** (its logs only, not its settings) and **Reboot** work there too.
-- Its author's page: [EntryNav2-CarPlay](https://github.com/oguzkarcan/EntryNav2-CarPlay).
+- SSH уже должен быть открыт. Вход по публичному стандартному паролю EntryNav2; если другой (BMW или разблокировка), введите его.
+- Установка по инструкции проекта: официальный архив 1.1.0, проверенный SHA256, передаётся в память ГУ, файлы проверяются MD5SUMS, загрузчик проверяет библиотеки, выполняется собственная проверка совместимости. При блокирующей ошибке ничего не устанавливается. Затем копируются две папки (система доступна для записи только тогда), проверяются чтением, ГУ перезапускается.
+- Если Android Auto запущен, сначала остановите: Media > Android Auto > Stop Android Auto.
+- После перезапуска: Media > Android Auto > Start Android Auto; без нужного Wi-Fi включите USB cable instead of wireless, о чём программа сообщает при проверке.
+- Check, Save logs, Reboot и Uninstall также работают.
+- [Список совместимости](https://github.com/Jiraiya43/EntryNav2-Android-Auto/blob/v1.1.0/docs/COMPATIBILITY.md) (проверенные автомобили).
 
-## NBT EVO head units (iDrive 5 / 6): CarPlay Advanced Settings
+## EntryNav2: Apple CarPlay
 
-> **Early access: not yet tested on iDrive 6/7**.
+> **Ранний доступ. На iDrive 6/7 пока не проверено.**
 
-**This does not activate CarPlay.** It is only for NBT EVO cars where CarPlay already works (activated by BMW or a
-dealer); it adds to it. The open-source
-[CarPlay Advanced Settings](https://github.com/st1ng/nbtevo-carplay-advanced) project by st1ng adds to it: full-screen
-CarPlay, the iDrive knob and touchpad in CarPlay, and CarPlay's turn-by-turn directions in the cluster and the HUD.
-The same buttons do it; the app sees which head unit is on the cable.
+**Install** в строке Apple CarPlay группы EntryNav2 (CLI: `--carplay`) устанавливает USB CarPlay из [EntryNav2-CarPlay](https://github.com/oguzkarcan/EntryNav2-CarPlay) от Oğuz Karcan, беспроводное подключение ещё проверяется. Открывается Media > Apple CarPlay рядом с Android Auto. **Новое и тестируемое:** некоторые машины перезапускались ([issue #11](https://github.com/oguzkarcan/EntryNav2-CarPlay/issues/11)); при циклических перезапусках нажмите Uninstall.
 
-![The NBT EVO page](docs/screenshot-nbtevo.png)
+- SSH открыт, вход по публичному стандартному паролю EntryNav2 либо введённому собственному.
+- Выполняются шаги проекта из README и собственного iPhone-установщика: официальный архив 0.4.3 с проверкой SHA256 распаковывается в памяти ГУ, проверяется совместимость (блокирующая ошибка останавливает установку), проводится пробный прогон, затем безопасная установка. Собственный установщик сохраняет все меняемые файлы. Проверка чтением, перезапуск (чёрный экран около 3 минут).
+- После перезапуска: сопрягите iPhone с Bluetooth для звука, Media > Apple CarPlay, включите USB cable instead of wireless, подключите iPhone, выберите Start Apple CarPlay.
+- **Uninstall** запускает собственный деинсталлятор, возвращает изменённые файлы и перезапускает ГУ. Если есть другая версия, сначала Uninstall, затем Install.
+- Check, Save logs (только логи, не настройки), Reboot работают.
+- [Страница автора](https://github.com/oguzkarcan/EntryNav2-CarPlay).
 
-- **iDrive 5 or 6 software only.** An NBT EVO with iDrive 4 (software 001.xxx) is recognised, and the app says that nothing
-  here is for it yet. **Save logs** works there and says which software it has.
-- Its SSH must already be open, and CarPlay must already work (and the car be coded for apps for its menu). Type the root
-  password of your SSH access when asked (none is built in).
-- The app reads the head unit's software and finds it by hash in the project's own list, as the project's installer
-  does on a computer. A listed iDrive 5 software gets the full install; iDrive 6, and iDrive 5 software not on the
-  list yet, get the directions only, which change nothing in the HMI program (the project's installer from a Mac or
-  Linux computer can scan an unlisted software for the full install).
-- The official release (version 1.5.3, sha256 checked) is sent to the head unit and read back, then the project's own
-  installer runs there: it checks everything again, backs up every file it replaces, and puts all back if a step
-  fails. A copy of the one system file it changes (`/bin/start_screen.sh`, one line) is also kept on the laptop.
-- After the restart: Media/Radio > CarPlay Advanced Settings (every option starts off).
-- **Check**, **Save logs**, **Reboot** and **Uninstall** work there too; Uninstall puts the head unit back as it was.
+## NBT EVO (iDrive 5/6): CarPlay Advanced Settings
 
-## NBT EVO head units (iDrive 5 / 6): Android Auto
+> **Ранний доступ. На iDrive 6/7 пока не проверено.**
 
-> **Early access: not yet tested on iDrive 6/7**.
+**Это не активация CarPlay.** Только NBT EVO с уже работающим CarPlay (активирован BMW или дилером). Проект [CarPlay Advanced Settings](https://github.com/st1ng/nbtevo-carplay-advanced) от st1ng добавляет полный экран, контроллер и тачпад iDrive в CarPlay, навигационные подсказки на приборке и HUD. Те же кнопки; тип ГУ определяется автоматически.
 
-New in 1.0.6. Click **Install** on **Android Auto** in the NBT EVO group of the Apps list. It installs
-[NBT-AAD](https://github.com/Sq00ky/Supra-iDrive6-Android-Auto) by nanaisu: Android Auto in iDrive (Media/Radio >
-Android Auto), with directions in the cluster and the HUD.
+![Страница NBT EVO](docs/screenshot-nbtevo.png)
 
-- **CarPlay must already work in the car**: Android Auto uses CarPlay's Wi-Fi. This does not activate CarPlay; on a
-  head unit whose software has no CarPlay part it refuses. Its SSH must already be open.
-- **One of the two at a time.** CarPlay Advanced Settings and Android Auto both use the cluster and the HUD and were
-  never tested together, so each install refuses while the other is on the head unit. To change, pick the one that is on,
-  click Uninstall, then install the other. Check shows both.
-- The official release package (1.9.133, sha256 checked, and every file against the package's own list) is sent and
-  read back. Then, with the author's install steps: Android Auto is stopped, the system partition is writable only
-  during the install, the old files are moved aside (never overwritten while in use) and kept as the undo, and the
-  daemon's own firewall tool adds the Android Auto rules (without them it switches the firewall off while it runs).
-  A step that fails puts the old files back.
-- After the restart: Media/Radio > Android Auto > Start. On the phone: Bluetooth Audio on, Apps off; pair it again if
-  it does not connect.
-- **Uninstall** puts the firewall back as it was and removes it. NBT-AAD is free of charge and under the PolyForm
-  Noncommercial License 1.0.0: never sold or bundled with anything sold.
+- **Только iDrive 5/6.** NBT EVO iDrive 4 (001.xxx) распознаётся, но приложений для него здесь пока нет. Save logs покажет его ПО.
+- SSH открыт, CarPlay уже работает, автомобиль закодирован для Apps в меню. Введите root-пароль доступа SSH (встроенного нет).
+- Программа читает ПО ГУ и сверяет хеш с таблицей проекта как его установщик. iDrive 5 из списка получает полный пакет; iDrive 6 и iDrive 5 вне списка — только подсказки без изменений HMI (собственный установщик на Mac/Linux способен сканировать неподдерживаемые версии для полной установки).
+- Официальный релиз 1.5.3 (проверка SHA256) передаётся и проверяется чтением; собственный установщик перепроверяет всё, резервирует заменяемые файлы и возвращает их при ошибке. Копия единственного изменяемого системного файла (`/bin/start_screen.sh`, одна строка) также на ноутбуке.
+- После перезапуска: Media/Radio > CarPlay Advanced Settings (изначально все опции выключены).
+- Check, Save logs, Reboot, Uninstall работают; Uninstall возвращает ГУ в исходное состояние.
 
-## More apps: HUD Plus, ID6 Apps, BoostDeck, ShiftDeck, Engine Fault Codes, iDrive 7/8
+## NBT EVO (iDrive 5/6): Android Auto
 
-> **Early access: not yet tested on iDrive 6/7**.
+> **Ранний доступ. На iDrive 6/7 пока не проверено.**
 
-Apps by other authors, in the Apps list: pick your head unit at the top of the list (after a **Check** the app picks
-it for you). Every row says in one line what the app does; **In the car** under it says where it shows up, what it
-changes on the head unit and how it comes off. Same rules as the rest: each is the author's official
-release, checked and never changed; **Install** puts it on, **Remove** takes it off (second click to confirm).
+С 1.0.6. Install в строке Android Auto группы NBT EVO устанавливает [NBT-AAD](https://github.com/Sq00ky/Supra-iDrive6-Android-Auto) от nanaisu: Android Auto в Media/Radio > Android Auto, подсказки в приборке и HUD.
 
-| App | Head unit | What it does | After install |
+- **CarPlay должен уже работать:** используется его Wi-Fi. Это не активация CarPlay; без соответствующей части ПО установка отвергается. SSH открыт.
+- **Только одно из двух одновременно.** CarPlay Advanced Settings и Android Auto используют приборку и HUD, совместно не проверялись. Установщик отказывает, если на ГУ есть другое; удалите его (Uninstall), затем установите нужное. Check показывает оба.
+- Официальный пакет 1.9.133 проверяется SHA256 и по внутреннему перечню файлов, передаётся и перепроверяется. По шагам автора: остановка Android Auto; системный раздел доступен для записи лишь на время установки; старые файлы перемещаются и сохраняются для отката (не перезаписываются во время работы), firewall-инструмент демона добавляет правила Android Auto (без них он отключает firewall на время работы). При сбое старые файлы возвращаются.
+- После перезапуска Media/Radio > Android Auto > Start. На телефоне Bluetooth Audio включить, Apps выключить; при необходимости повторить сопряжение.
+- Uninstall возвращает firewall и удаляет пакет. NBT-AAD бесплатен по PolyForm Noncommercial License 1.0.0, продажа или включение в продаваемый комплект запрещены.
+
+<a id="more-apps-hud-plus-id6-apps-boostdeck-shiftdeck-engine-fault-codes-idrive-78"></a>
+## Другие приложения: HUD Plus, ID6 Apps, BoostDeck, ShiftDeck, Engine Fault Codes, iDrive 7/8
+
+> **Ранний доступ. На iDrive 6/7 пока не проверено.**
+
+Приложения сторонних авторов: выберите ГУ вверху списка (Check определяет автоматически). Строка объясняет назначение, **In the car** — расположение, изменения и удаление. Официальные релизы, проверяются, не меняются. Install устанавливает, Remove удаляет, второе нажатие подтверждает.
+
+| Приложение | ГУ | Назначение | После установки |
 |---|---|---|---|
-| [myNBT Apps](https://github.com/Kammelleon/myNBT-iD4-Apps) by Kammelleon | NBT (iDrive 4) | Performance dashboard, acceleration timer, trip and fuel, G-Force, temperatures, boost and torque, tuning health, fault codes (read and clear), xDrive on / off (parked, in P). Needs `REMOTE_HMI` and `TERMINAL_UI` coded. | **Open app manager** opens its author's own manager (checked, unchanged): Auto-connect, root password, Connect, pick an app, Install, Restart NBT, ignition on for 2 minutes. Then **Vehicle information** in iDrive. Leave its **Android Auto and CarPlay** alone: it would replace the CarPlay installed here. |
-| [HUD Plus](https://github.com/LeongKY/HUD-Plus) by LeongKY | NBT EVO with the factory HUD | More head-up display pages: shift light, navigation, driving data. The HUD layout (wide F15 or F30) is found by itself. Tested on X5 F15 and 3 Series F30. | My Vehicle > HUD Plus > tick **HUD+ Enable**. Untick it before you update or remove. |
-| [ID6 Apps](https://github.com/CalgonDD/Custom-ID6-Apps) by CalgonDD | NBT EVO, iDrive 6 | 18 apps in 36 looks: boost, shift light, temperatures, tyres, fault codes, service history, 0-100 timer and more. | **Open installer** opens its author's own installer (checked, unchanged): Find car, add your apps, Install, restart iDrive with the volume knob. About 760 MB the first time: click it once at home. Leave **MStrobe** and **M Apps** off: they flash the car's outside lights. **MxDrive** and **MDPF** are test versions that change things on the car (xDrive, particle filter) and were never tried on a car they are made for. |
-| [BoostDeck](https://github.com/CallMeLewis/EntryNav-Apps) by CallMeLewis | EntryNav2 | Eight live engine readings (boost, air-fuel ratio, temperatures). Made on a B58. | My Vehicle > BoostDeck |
-| [ShiftDeck](https://github.com/CallMeLewis/EntryNav-Apps) | EntryNav2 | Rev bar with shift lights, and road speed. | My Vehicle > ShiftDeck |
-| [Engine Fault Codes](https://github.com/CallMeLewis/EntryNav-Apps) | EntryNav2 | Read and clear the engine's fault codes. | My Vehicle > Engine Fault Codes |
+| [myNBT Apps](https://github.com/Kammelleon/myNBT-iD4-Apps) от Kammelleon | NBT iDrive 4 | Спортивные приборы, таймер разгона, поездка и топливо, перегрузки, температуры, наддув и момент, состояние тюнинга, чтение/сброс ошибок, xDrive вкл/выкл (на парковке, в P). Нужны `REMOTE_HMI` и `TERMINAL_UI`. | **Open app manager** открывает проверенный оригинальный менеджер: Auto-connect, root-пароль, Connect, выбор приложения, Install, Restart NBT, зажигание 2 мин. Затем Vehicle information в iDrive. Не используйте его Android Auto and CarPlay: заменит установленный здесь CarPlay. |
+| [HUD Plus](https://github.com/LeongKY/HUD-Plus) от LeongKY | NBT EVO со штатным HUD | Страницы HUD: переключение передач, навигация, данные движения. Формат HUD (широкий F15 или F30) определяется автоматически. Проверено на X5 F15 и F30. | My Vehicle > HUD Plus > HUD+ Enable. Перед обновлением или удалением снять галочку. |
+| [ID6 Apps](https://github.com/CalgonDD/Custom-ID6-Apps) от CalgonDD | NBT EVO iDrive 6 | 18 приложений, 36 оформлений: наддув, shift light, температуры, шины, ошибки, история обслуживания, 0–100 и другое. | **Open installer** запускает неизменённый установщик автора: Find car, добавить приложения, Install, перезапустить iDrive регулятором громкости. ~760 МБ впервые, нажмите дома. MStrobe и M Apps оставьте выключенными (мигают внешними огнями). MxDrive и MDPF — тестовые версии, меняют параметры автомобиля (xDrive, сажевый фильтр), не проверены на целевых машинах. |
+| [BoostDeck](https://github.com/CallMeLewis/EntryNav-Apps) от CallMeLewis | EntryNav2 | 8 показаний двигателя (наддув, AFR, температуры). Сделано на B58. | My Vehicle > BoostDeck |
+| [ShiftDeck](https://github.com/CallMeLewis/EntryNav-Apps) | EntryNav2 | Шкала оборотов, лампы переключения, скорость. | My Vehicle > ShiftDeck |
+| [Engine Fault Codes](https://github.com/CallMeLewis/EntryNav-Apps) | EntryNav2 | Чтение и очистка ошибок двигателя. | My Vehicle > Engine Fault Codes |
 
-- **SSH closed on an NBT EVO?** The first NBT EVO row, **Turn SSH on**, opens
-  [NBT-Evo SSH Unlocker](https://github.com/Xayanix/nbt-evo-ssh-unlocker) by Xayanix (used with his permission). The
-  app first reads the head unit's software version (read only) and opens it only on **007.xxx**: on other software its
-  file would stop the head unit from starting. It needs Python 3 (the app says how to get it). A battery charger on the
-  car; afterwards leave Root password empty and click Check. Its **Restore factory (revert)** closes SSH again.
-- EntryNav2: SSH must already be open (its own SSH unlock).
-- The EntryNav2 apps run their own check first: if it says no (for example "restart the unit first"), nothing is
-  installed and the app shows its reason. Remove keeps their settings.
-- Not working? Click **Check**, or **Save logs**: the app says what is wrong and what to do.
+- **SSH закрыт на NBT EVO?** Первая строка **Turn SSH on** открывает [NBT-Evo SSH Unlocker](https://github.com/Xayanix/nbt-evo-ssh-unlocker) от Xayanix с его разрешения. Сначала считывается версия ПО без записи, открывается только на 007.xxx; на другом ПО файл приведёт к невозможности запуска ГУ. Нужен Python 3 (программа объяснит). Подключите питание АКБ, оставьте Root password пустым, нажмите Check. **Restore factory (revert)** закрывает SSH.
+- EntryNav2: SSH уже должен быть открыт своим способом.
+- Приложения EntryNav2 сначала выполняют собственную проверку; при отказе (например, требуется перезапуск) ничего не устанавливается, отображается причина. Remove сохраняет настройки.
+- Не работает? Check или Save logs объяснят причину и действия.
 
-### iDrive 7 / 8 (MGU head unit, most G series from 2019): the mgu Store
+### iDrive 7/8 (MGU, большинство G-серий с 2019): mgu Store
 
-> **Early access: not yet tested on iDrive 6/7**.
+> **Ранний доступ. На iDrive 6/7 пока не проверено.**
 
-| App | What it does |
+| Приложение | Назначение |
 |---|---|
-| 1. Turn SSH on: [MGU-SSH](https://github.com/cauliflowermossgrape/idrive7-8-ssh-root) by cauliflowermossgrape | Turns root SSH on for good over the ENET cable, once per head unit, and saves root's key. |
-| 2. [mgu Store](https://github.com/robertnisipeanu/mgu-store) by Robert Nisipeanu and IterioDev | An app store on the car's screen. Every app below is installed, updated and removed there. |
-| Redline, G-Force, timers, dyno ([idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps)) | Rev bar and shift lights (also on the HUD), G-meter, 0-100 and drag timers, virtual dyno, brake test, oil warm-up. |
-| M Vitals, Live Data, Service | Sport gauges, your own gauge screens and trips, the service items, ZF 8HP gearbox data. Read only. |
-| eDrive | Plug-in hybrids: real electric range, battery health, charge log. |
-| Fault Scanner, Engine Config, Ambient | Fault codes of every control unit (and clearing them), the exhaust flap and the ambient light colour by driving mode. These send commands to the car: read the codes before you clear them; the exhaust flap comes switched off until you arm it. |
-| Doom | Freedoom, for when you are parked. |
-| Maps on cluster ([idrive-apps](https://github.com/robertnisipeanu/idrive-apps)) | Your phone's CarPlay or Android Auto map on the instrument cluster, and on the HUD (experimental). |
-| car-apps, System Monitor | More apps and tools (car-apps mostly iDrive 8). |
+| 1. Открыть SSH: [MGU-SSH](https://github.com/cauliflowermossgrape/idrive7-8-ssh-root) от cauliflowermossgrape | Постоянный root SSH по ENET, один раз на ГУ, сохраняет root-ключ. |
+| 2. [mgu Store](https://github.com/robertnisipeanu/mgu-store) от Robert Nisipeanu и IterioDev | Магазин приложений на экране авто: установка, обновления, удаление приложений ниже. |
+| Redline, G-Force, timers, dyno ([idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps)) | Обороты, shift lights в том числе HUD, G-метр, 0–100, дрэг, виртуальный диностенд, тормозной тест, прогрев масла. |
+| M Vitals, Live Data, Service | Спортивные приборы, свои экраны и поездки, обслуживание, данные ZF 8HP. Только чтение. |
+| eDrive | PHEV: реальный электрический запас хода, состояние АКБ, журнал зарядки. |
+| Fault Scanner, Engine Config, Ambient | Ошибки всех блоков и очистка, заслонка выхлопа, цвет подсветки по режиму движения. Команды авто: прочитайте ошибки перед очисткой; управление заслонкой выключено до активации. |
+| Doom | Freedoom, только на парковке. |
+| Maps on cluster ([idrive-apps](https://github.com/robertnisipeanu/idrive-apps)) | Карта CarPlay/Android Auto на приборке и HUD (экспериментально). |
+| car-apps, System Monitor | Прочие приложения, car-apps преимущественно iDrive 8. |
 
-1. **Turn SSH on (once per car):** Apps list > **iDrive 7/8** > **Open SSH tool**. Its author's MGU-SSH (checked,
-   unchanged) opens as administrator: Windows asks, answer Yes.
-   - **Back up the coding first** (its preflight, or E-Sys): the flash clears the head unit's coding and its Digital
-     Key pairings. A battery charger on the car, ignition on, ENET cable in. Then its one-click flow.
-   - Settings reset afterwards? Recode the head unit from your backup (E-Sys).
-   - **Never run the flash again** on that car. SSH stopped answering: its **Enable** (no flash). Stuck on the
-     programming screen: its **Recovery > exit-prog**. Never on a head unit that keeps restarting.
-2. Laptop with internet, on the car's Wi-Fi hotspot or the ENET cable. Car parked, on a charger or engine running.
-3. **mgu Store > Open installer**. Its author's installer (checked, unchanged) opens in a window of its own: it finds
-   the head unit, signs in with the key step 1 saved (SSH turned on another way: it asks for your key file), installs
-   the Store, and asks to restart the head unit: answer `y`.
-4. On the car: **Apps > Store**: tick what you want. **Remove** in our list takes everything the Store put on the
-   head unit off again (it asks first).
+1. **Открыть SSH один раз на автомобиль:** Apps > iDrive 7/8 > Open SSH tool. Оригинальный проверенный MGU-SSH открывается от администратора: Windows — Yes.
+   - **Сначала резервная копия кодировки** (его preflight или E-Sys): прошивка стирает кодировку ГУ и сопряжения Digital Key. Источник питания, зажигание, ENET, затем его процедура.
+   - Сброс настроек? Восстановите кодировку ГУ из копии (E-Sys).
+   - **Никогда не прошивайте повторно** на этой машине. SSH пропал: Enable без прошивки. Экран программирования завис: Recovery > exit-prog. Никогда на циклически перезапускающемся ГУ.
+2. Ноутбук с интернетом через Wi-Fi авто или ENET. Машина неподвижна, питание подключено; если двигатель работает, только в безопасном проветриваемом месте.
+3. **mgu Store > Open installer:** оригинальный проверенный установщик в отдельном окне находит ГУ, входит с ключом шага 1 (если SSH открыт иначе, просит путь к ключу), ставит Store и просит перезагрузку: `y`.
+4. В авто Apps > Store, отметьте нужные приложения. Remove в списке установщика удаляет всё, что Store поставил на ГУ, после подтверждения.
 
-The Store sends an anonymous usage count once a day; Store > Settings > **Share usage statistics** turns it off.
+Store отправляет анонимную статистику раз в день; отключение Store > Settings > Share usage statistics.
 
-## CIC head units (iDrive 3): CarPlay and Android Auto
+## Головные устройства CIC (iDrive 3): CarPlay и Android Auto
 
-BMW 2009-2013 with **CIC**. No cable to the car and no SSH: the app makes one USB stick and the CIC installs from it
-(CarPlay: from a menu on its screen). Open the **CIC** page (or, in the Apps list, **Make USB stick** under CIC) and pick **Apple CarPlay** or
-**Android Auto** at the top.
+BMW 2009–2013 с CIC. ENET и SSH не нужны: программа делает USB-накопитель, CIC устанавливает с него (CarPlay — через меню на экране). Откройте **CIC** (или Make USB stick в группе CIC списка приложений) и выберите Apple CarPlay или Android Auto.
 
-### CarPlay on CIC
+<a id="carplay-on-cic"></a>
+### CarPlay на CIC
 
-[CarPlay](https://github.com/wdijahah/bmw-cic-mmi) from bmw-cic-mmi (release 2026.12.16): CarPlay on the CIC screen
-with the car's speakers, the iDrive controller and the steering-wheel buttons. Wireless too, with an RTL8821CU USB
-Wi-Fi + Bluetooth stick ([TP-Link Archer T2UB Nano](https://www.tp-link.com/us/home-networking/usb-adapter/archer-t2ub-nano/)); get wired working first. The T2U Nano
-without the B has no Bluetooth and does not work on a CIC.
+[CarPlay](https://github.com/wdijahah/bmw-cic-mmi) из bmw-cic-mmi (релиз 2026.12.16): на экране CIC, со штатными динамиками, контроллером iDrive и кнопками руля. Также беспроводное подключение через USB Wi-Fi + Bluetooth RTL8821CU ([TP-Link Archer T2UB Nano](https://www.tp-link.com/us/home-networking/usb-adapter/archer-t2ub-nano/)); сначала добейтесь работы по кабелю. T2U Nano без B не имеет Bluetooth и на CIC не работает.
 
-**Before you start: 3 checks**
+**Перед началом — три проверки**
 
-| | Check | Without it |
+| | Проверка | Без неё |
 |---|---|---|
-| 1 | **CIC HIGH**: the wide 8.8" screen with navigation. The small 6.5" screen (CIC Business) does not work. | Nothing can be installed |
-| 2 | **Coding, once** (E-Sys on F-series, NCS Expert on E-series, module CIC / HU_CIC): `REMOTE_HMI = aktiv`, `SVS = aktiv`. Save the old coding first. | No CarPlay in the menu; no call or Siri sound |
-| 3 | **Your own MFi files**: `certificate.p7b` and `identity.pk8`. Not included in this app, and we can't get them for you. | CarPlay installs, but the iPhone never connects |
+| 1 | **CIC HIGH**: широкий дисплей 8,8 дюйма с навигацией. CIC Business с маленьким 6,5-дюймовым дисплеем не подходит. | Ничего не установится |
+| 2 | **Кодировка один раз** (E-Sys для F, NCS Expert для E, блок CIC / HU_CIC): `REMOTE_HMI = aktiv`, `SVS = aktiv`. Сначала сохранить старую кодировку. | Нет CarPlay в меню; нет звука звонков или Siri |
+| 3 | **Собственные MFi-файлы:** `certificate.p7b` и `identity.pk8`. Не включены в программу, мы не можем их предоставить. | CarPlay устанавливается, iPhone не подключается |
 
-**CarPlay is on your CIC already? Update it**
+**CarPlay на CIC уже есть? Обновление**
 
-1. CIC page > **Update: CarPlay is on this CIC already**. You need no files: your MFi files and your settings (right-hand
-   drive, name, buttons) stay in the car.
-2. One USB stick in the laptop (32 GB or less), click **Make update stick**, a second click erases the stick.
-3. Car: ignition on, wait 2 minutes. Stick into the **glovebox** USB port, turn the iDrive knob to **Update CarPlay**, press.
-   It restarts by itself. Don't pull the stick before. Then stick out, iPhone in as before.
+1. CIC > **Update: CarPlay is on this CIC already**. Файлы не нужны: MFi и настройки (правый руль, название, кнопки) остаются в авто.
+2. Одна USB-флешка в ноутбуке (до 32 ГБ), **Make update stick**, повторное нажатие стирает накопитель.
+3. В авто: зажигание, подождать 2 минуты. Флешку в USB **бардачка**, ручкой iDrive выбрать **Update CarPlay**, нажать. ГУ само перезапустится. До этого не вынимать флешку. Затем извлечь, подключить iPhone как раньше.
 
-**First install**
+**Первая установка**
 
-1. Drop your `certificate.p7b` and `identity.pk8` on the CIC page. Right-hand drive car? Tick **Right-hand drive car**.
-2. One USB stick in the laptop (32 GB or less), click **Prepare CIC stick** (it erases the stick, then copies the
-   official release, sha256 checked, every file unchanged, plus your files). Before that the app checks that your two
-   files belong together: a mixed-up pair would never connect.
-3. In the car: ignition on, wait 2 minutes until the CIC has fully started. Stick into the **glovebox** USB port.
-   A menu comes up on the CIC: turn the iDrive knob to **Install CarPlay** (or **Update CarPlay**) and press it. It
-   installs and restarts by itself. Don't pull the stick or switch off before.
-4. Stick out. **CD/Multimedia > CarPlay > Connect**, iPhone into the glovebox port with a good data cable, unlocked,
-   allow CarPlay. The first time takes 1-2 minutes.
-5. Not working? Stick back in the laptop, **Read CIC result**: the app reads the CIC's own report and says in one line
-   what happened and what to do.
+1. Перетащите `certificate.p7b` и `identity.pk8` на страницу CIC. Для праворульного авто — Right-hand drive car.
+2. Одна флешка до 32 ГБ, **Prepare CIC stick**: стирает и копирует оригинальный релиз с проверкой SHA256, неизменённые файлы и ваши данные. Сначала проверяется соответствие двух MFi-файлов, несовпадающая пара не подключится.
+3. В авто: зажигание, 2 минуты до полного запуска CIC, флешку в USB **бардачка**. В меню CIC ручкой выбрать **Install CarPlay** (или Update CarPlay) и нажать. Автоматическая установка и перезапуск. Не отключать флешку или питание до завершения.
+4. Вынуть флешку. **CD/Multimedia > CarPlay > Connect**, разблокированный iPhone подключить в USB бардачка качественным кабелем данных, разрешить CarPlay. Первое подключение 1–2 минуты.
+5. Не работает? Флешку обратно в ноутбук, **Read CIC result**: отчёт CIC объяснит результат и дальнейшие действия.
 
-**Common problems**
+**Частые проблемы**
 
-| Problem | Answer |
+| Проблема | Решение |
 |---|---|
-| Nothing happens with the stick in | Wait until the CIC has fully started, then plug in. Glovebox port. Make the stick again; try another stick (USB 2, 32 GB or less). |
-| The menu says "CIC Unsupported" | With Install CarPlay in the menu: the coding is missing (`REMOTE_HMI = aktiv`). With only Extract FS0 and Close: your CIC software is not known to CarPlay yet. Nothing is changed. |
-| CarPlay opens by itself | Stick in again: menu > Config > **Auto-open: OFF**. |
-| No CarPlay in CD/Multimedia | Check the coding: `REMOTE_HMI = aktiv`. **Read CIC result** says if the install itself worked. Both fine? On CIC software B1003-500-0947B it is a [known bug of the CarPlay project](https://github.com/wdijahah/bmw-cic-mmi/issues/33), not your car: wait for its next version. |
-| CarPlay in the menu, the iPhone does not connect | MFi files missing (Read CIC result says so), iPhone not in the glovebox port, or a charge-only cable. iPhone: Settings > General > CarPlay must be allowed. |
-| No sound in calls or Siri | Code `SVS = aktiv`. |
-| "This CIC's software is not supported" | CarPlay knows most 2009-2012 CIC software, not all ([list](https://github.com/wdijahah/bmw-cic-mmi/blob/main/cpl/README.md)). Nothing is broken; a newer version of this app may bring yours. |
-| Take CarPlay off again | **Remove CarPlay** on the CIC page makes the project's remove stick: it needs no menu and removes by itself. Or choose Uninstall CarPlay in the install stick's menu. Your coding stays. |
+| Ничего не происходит после вставки флешки | Дождаться полного запуска CIC, подключить в бардачке. Сделать флешку заново или взять другую (USB 2, до 32 ГБ). |
+| «CIC Unsupported» | Если меню содержит Install CarPlay, отсутствует `REMOTE_HMI = aktiv`. Если только Extract FS0 и Close — ПО CIC ещё неизвестно CarPlay, ничего не меняется. |
+| CarPlay открывается сам | Снова флешка, меню > Config > Auto-open: OFF. |
+| Нет CarPlay в CD/Multimedia | Проверить `REMOTE_HMI = aktiv`, Read CIC result покажет успешность установки. Если всё верно: B1003-500-0947B имеет [известную ошибку проекта CarPlay](https://github.com/wdijahah/bmw-cic-mmi/issues/33), ждите новой версии. |
+| CarPlay есть в меню, iPhone не подключается | Нет MFi (покажет Read CIC result), неверный USB (нужен бардачок) или кабель только зарядки. iPhone: Settings > General > CarPlay должен быть разрешён. |
+| Нет звука звонков или Siri | `SVS = aktiv`. |
+| «This CIC's software is not supported» | CarPlay знает большинство ПО CIC 2009–2012, но не все ([список](https://github.com/wdijahah/bmw-cic-mmi/blob/main/cpl/README.md)); ничего не сломано, возможно в следующей версии будет поддержка. |
+| Удаление CarPlay | Remove CarPlay на странице CIC создаёт флешку удаления проекта, меню не нужно, удаление автоматическое. Либо Uninstall CarPlay в меню флешки установки. Кодировка остаётся. |
 
-The stick's `fs0.img` holds your car's and your own data: never post it.
-CPPlugin is GPL-3.0; its `cicaalive` and `dspload` come from AAPlugin, and the install menu is by jmalm and
-scrypt_tokens (both PolyForm Noncommercial 1.0.0).
+`fs0.img` на флешке содержит данные машины и ваши данные: никогда не публикуйте его.
+CPPlugin — GPL-3.0; `cicaalive` и `dspload` из AAPlugin, меню установки от jmalm и scrypt_tokens (оба PolyForm Noncommercial 1.0.0).
 
-### Android Auto on CIC
+### Android Auto на CIC
 
-[AAPlugin](https://github.com/josemalm32/bmw-cic-androidauto) by josemalm32: wired Android Auto on CIC HIGH with
-CIC software **C1A or C16A** (1.1.3: [many more](https://github.com/josemalm32/bmw-cic-androidauto#compatibility)), with the car's speakers and the iDrive controller. Code `REMOTE_HMI = aktiv` first.
+[AAPlugin](https://github.com/josemalm32/bmw-cic-androidauto) от josemalm32: проводной Android Auto на CIC HIGH, ПО CIC **C1A или C16A** (1.1.3: [многие другие](https://github.com/josemalm32/bmw-cic-androidauto#compatibility)), штатные динамики и iDrive. Сначала кодировка `REMOTE_HMI = aktiv`.
 
-- **You need your own Android Auto head-unit certificate** (two PEM files: the certificate and its private key).
-  Without it the phone refuses the connection. This app has none and never gives one. The project's release zip
-  holds a certificate and key of another company: the app never copies, keeps or uses them, and refuses that
-  certificate if it is chosen.
-- Drop your two files on the CIC page, put one USB stick in, click **Prepare CIC stick** (it formats the stick FAT32).
-  The official release (sha256 checked) is downloaded and every other file copied unchanged, read back.
-- **Two versions to choose from:** 1.1.2 (C1A and C16A only), or **Newest: 1.1.3**, which knows many more CIC versions and
-  shows 720p, but has known bugs: the picture can stop updating (its author says the next version fixes it), and some owners report
-  no Android Auto menu, no sound or no iDrive knob in Android Auto. 1.1.2 works on your CIC? Stay on it.
-  To go back, use the project's own `AAPlugin-Uninstaller` stick first.
-- In the car: wait until the CIC has fully started, put the stick in, and leave it until the CIC restarts by itself.
-  Then: stick out, phone in with a data cable, Multimedia > Android Auto > Conectar Android Auto (1.1.3: Connect).
-- Not working? Put the stick back in the laptop and click **Read CIC result**: it shows the CIC's own install report.
-  On a CIC software the plugin does not know, it changes nothing and leaves what the project needs in `AADUMP`.
-- AAPlugin is free and under the PolyForm Noncommercial License 1.0.0: never sold or bundled with anything sold.
-  Help and issues: on [its project page](https://github.com/josemalm32/bmw-cic-androidauto/issues).
+- **Нужен собственный сертификат ГУ Android Auto** (два PEM-файла: сертификат и приватный ключ). Без него телефон откажется подключаться. Программа не имеет и не предоставляет сертификатов. ZIP проекта содержит сертификат и ключ другой компании: программа никогда не копирует, не сохраняет и не использует их и отвергает такой сертификат при выборе.
+- Перетащите свои два файла на страницу CIC, вставьте одну флешку, **Prepare CIC stick** (форматирование FAT32). Скачивается оригинальный релиз с проверкой SHA256, остальные файлы копируются без изменений и проверяются чтением.
+- **Две версии:** 1.1.2 (только C1A и C16A) либо **Newest: 1.1.3**, больше версий CIC и 720p, но известны ошибки: изображение может перестать обновляться (автор обещает исправление), некоторые владельцы сообщают об отсутствии меню Android Auto, звука или работы ручки iDrive. Если 1.1.2 работает, оставайтесь на ней. Для возврата сначала используйте оригинальную флешку `AAPlugin-Uninstaller`.
+- В автомобиле: дождитесь запуска CIC, вставьте флешку до самостоятельного перезапуска. Выньте, подключите телефон кабелем данных, Multimedia > Android Auto > Conectar Android Auto (в 1.1.3: Connect).
+- Не работает? Флешка в ноутбук, **Read CIC result** покажет отчёт. При неизвестном ПО CIC изменений нет, материалы для проекта в `AADUMP`.
+- AAPlugin бесплатен по PolyForm Noncommercial License 1.0.0, не продаётся и не включается в продаваемые комплекты. Помощь и ошибки: [страница проекта](https://github.com/josemalm32/bmw-cic-androidauto/issues).
 
-## Questions
+## Вопросы
 
-Ask in our [Telegram group](https://t.me/Esysmaxchat). Say which car and head unit you have, and the error code (**E..**) if there is one.
-Never post passwords, your MFi files or a copy of the head unit's software there.
+Задавайте в [Telegram-группе автора](https://t.me/Esysmaxchat). Укажите машину, ГУ и код ошибки (**E..**). Не публикуйте пароли, MFi или копию ПО ГУ.
 
-## Error codes
+<a id="error-codes"></a>
+## Коды ошибок
 
-Something went wrong? The window shows a code, what happened and what to do. No head unit found? The app looks at the cable, the
-car and SSH by itself and says which one it is (E11 to E15).
+При сбое окно показывает код, причину и действие. Если ГУ не найдено, программа сама проверяет кабель, автомобиль и SSH (E11–E15).
 
-| Code | What it means | What to do |
+| Код | Причина | Что делать |
 |---|---|---|
-| E10 | No head unit answered | ENET cable in, ignition on, wait until iDrive has started |
-| E11 | The laptop has no ENET connection | Plug the ENET cable in at both ends, ignition on; try another cable or USB port |
-| E12 | Cable is in, the car does not answer | Ignition on; try another ENET cable or USB port |
-| E13 | Connected through a Wi-Fi adapter or router | Use a plain ENET cable |
-| E14 | The car answers, the head unit does not | Ignition off, wait until the screen is dark, on again, then Check |
-| E15 | The head unit is there, SSH is closed | NBT: the NBT Open SSH page. Other head units: their own SSH unlock |
-| E16 | Wrong root password | Type the password that came with your SSH unlock |
-| E17 | Another head unit than the SSH key given | Clear the SSH key field if the head unit was changed |
-| E18 | The connection dropped, or is only now ready | Ignition on, wait until iDrive has started, same button again |
-| E19 | The restart did not go through | Hold the head unit's power button about 30 seconds |
-| E20 | This head unit cannot run the NBT package | Click Check and use the apps for your head unit |
-| E21 | NBT EVO without iDrive 5 / 6 software | No app here for it |
-| E22 | A head unit this app does not know | Wait 2 minutes, Check again; otherwise no app here for it |
-| E23 | Too early to tell NBT from NBT EVO | Wait 2 minutes, try again |
-| E24 | The app is for another head unit | Click Check, take one from your head unit's list |
-| E25 | No working CarPlay in this NBT EVO | Get the car's own CarPlay working first |
-| E26 | The app does not fit this software | Pick another app; trying again will not help |
-| E27 | The head unit gave no answer to a check | Reboot head unit, then again |
-| E28 | The cable dropped, the head unit still installs by itself | **Do not restart it.** Ignition on, wait 2 minutes, click Check |
-| E29 | The app did not arrive whole | Do what the message says, mostly: same button again |
-| E30 | The head unit did not take a write | Same button again; then Reboot head unit and once more |
-| E31 | No room on the head unit | Reboot head unit; remove an add-on you do not use |
-| E32 | The app's installer stopped | Reboot head unit, Check, then Install only if it is not installed |
-| E33 | The package is missing or damaged | Laptop on the internet, same button again |
-| E34 | A step of permanent SSH was refused | Stick in, Reboot head unit, Make SSH permanent again |
-| E35 | Permanent SSH does not work here | Install with the stick in: it works on port 31 |
-| E36 | The BMW online fix was not taken | Make SSH permanent first; otherwise leave it |
-| E37 | Wireless needs CarPlay by cable first | Do the five steps the window shows |
-| E38 | Wireless needs one more step in the car | Do what the message says |
-| E39 | The button does not fit what is wrong | Click Check and follow its To do list |
-| E40 | USB stick problem | Do what the message says (FAT32, 32 GB or less, only one stick) |
-| E41 | The laptop did not let the app use a file or drive | Stick or card out and in again; unzip the whole download into a normal folder |
-| E42 | Windows did not start a program | Unzip the whole download, answer Yes when Windows asks |
-| E43 | A tool needs Python on this laptop | Do what the message says |
-| E50 | CIC stick or certificate | Do what the message says; CIC page > Common problems and answers |
-| E60 | The Radxa was not found | Wi-Fi onto the card before its first start |
-| E61 | Wrong system on the Radxa's card | Make SD card again |
-| E62 | Radxa card or setup | Do what the message says |
-| E70 | Remote install | Do what the message says |
-| E99 | Not known to this app | Same button again; Reboot head unit; newest version of this app |
+| E10 | Нет ответа ГУ | ENET, зажигание, дождаться запуска iDrive |
+| E11 | Ноутбук не подключён к ENET | Подключить оба конца, зажигание; другой кабель или USB |
+| E12 | Кабель подключён, машина не отвечает | Зажигание, другой ENET или USB |
+| E13 | Подключено через Wi-Fi-адаптер/маршрутизатор | Обычный ENET |
+| E14 | Авто отвечает, ГУ нет | Зажигание выключить, дождаться чёрного экрана, включить, Check |
+| E15 | ГУ найдено, SSH закрыт | NBT: NBT Open SSH; другие ГУ: их собственный способ |
+| E16 | Неверный root-пароль | Ввести пароль от разблокировки SSH |
+| E17 | Другое ГУ, не соответствующее SSH-ключу | Очистить поле SSH-ключа, если ГУ заменено |
+| E18 | Соединение прервано или только готово | Зажигание, запуск iDrive, та же кнопка повторно |
+| E19 | Перезапуск не выполнен | Удерживать кнопку питания ГУ ~30 секунд |
+| E20 | ГУ не поддерживает пакет NBT | Check, приложения для своего ГУ |
+| E21 | NBT EVO без iDrive 5/6 | Здесь приложений нет |
+| E22 | Неизвестный тип ГУ | 2 минуты, повторить Check; иначе приложений нет |
+| E23 | Рано различать NBT и NBT EVO | 2 минуты, повторить |
+| E24 | Приложение для другого ГУ | Check, выбор из группы своего ГУ |
+| E25 | На NBT EVO не работает CarPlay | Сначала наладить штатный CarPlay |
+| E26 | Приложение не подходит ПО | Выбрать другое; повтор не поможет |
+| E27 | ГУ не ответило на проверку | Перезапуск ГУ, повторить |
+| E28 | Кабель потерян, ГУ продолжает установку | **Не перезапускать.** Зажигание, ждать 2 минуты, Check |
+| E29 | Пакет получен не полностью | Следовать сообщению, обычно повторить нажатие |
+| E30 | ГУ не приняло запись | Повторить кнопку; затем Reboot head unit и ещё раз |
+| E31 | Нет места на ГУ | Перезапустить ГУ, удалить ненужное дополнение |
+| E32 | Установщик приложения остановлен | Reboot head unit, Check, Install только если не установлено |
+| E33 | Пакет отсутствует или повреждён | Интернет на ноутбуке, повторить кнопку |
+| E34 | Этап постоянного SSH отклонён | Флешка в ГУ, Reboot head unit, Make SSH permanent повторно |
+| E35 | Постоянный SSH здесь не работает | Устанавливать с флешкой: порт 31 |
+| E36 | BMW online fix не принят | Сначала Make SSH permanent, иначе оставить |
+| E37 | Wireless требует проводного CarPlay | Выполнить пять шагов из окна |
+| E38 | Wireless требует ещё шага в авто | Следовать сообщению |
+| E39 | Кнопка не соответствует неисправности | Check и список To do |
+| E40 | Проблема USB | Следовать сообщению (FAT32, до 32 ГБ, одна флешка) |
+| E41 | Windows не разрешила доступ к файлу/диску | Переподключить накопитель; полностью распаковать архив в обычную папку |
+| E42 | Windows не запустила программу | Распаковать весь архив, Yes при запросе Windows |
+| E43 | Требуется Python | Следовать сообщению |
+| E50 | Флешка или сертификат CIC | Следовать сообщению, CIC > Common problems and answers |
+| E60 | Radxa не обнаружена | Wi-Fi на SD до первого запуска |
+| E61 | Неверная система на карте Radxa | Make SD card повторно |
+| E62 | Карта или настройка Radxa | Следовать сообщению |
+| E70 | Удалённая установка | Следовать сообщению |
+| E99 | Неизвестная ошибка | Повторить кнопку, перезапуск ГУ, последняя версия программы |
 
-**The head unit restarts again and again? Install nothing more.** Click Remove on what you installed last.
+**ГУ постоянно перезапускается? Больше ничего не устанавливайте.** Нажмите Remove для последнего установленного приложения.
 
-## Remote install
+<a id="remote-install"></a>
+## Удалённая установка
 
-You are at home; the customer is at the car with their own laptop.
+Вы дома, клиент рядом с машиной со своим ноутбуком.
 
-- The customer needs: a Windows laptop on its charger, an ENET cable (OBD to laptop), a good car battery, the ignition
-  on, SSH open (FeatureInstaller, or the HU Tool SSH stick in the NBT's USB port), and REMOTE_HMI coded on, TERMINAL_UI too if the NBT has it (you can code that remotely).
+- Клиенту нужны: ноутбук Windows с зарядкой, ENET OBD–ноутбук, исправная АКБ, зажигание, открытый SSH (FeatureInstaller или флешка HU Tool в USB NBT), REMOTE_HMI включён, TERMINAL_UI тоже при наличии (можно закодировать удалённо).
 
-### Way A: the installer stays on your PC
+### Способ A: установщик остаётся на вашем ПК
 
-The customer gets only `car-link.exe`, a small link program (about 280 KB) with no installer inside.
+Клиент получает только `car-link.exe` — небольшой клиент (~280 КБ), без установщика.
 
-1. Both laptops on the same VPN (any VPN app; free ones are fine). The customer: ENET cable in, ignition on.
-2. Send the customer `car-link.exe`. They run it: it finds the head unit and shows a 6-digit code and the laptop's
-   addresses. They read you the code and their VPN address. (Windows may ask about network access: Allow.)
-3. On your PC: open **Install for someone** in the menu, type the address and the code. The status turns green ->
-   **Check** -> **Install** on your app. The package (about 10 MB) goes over the internet.
-4. The code works only for that session: closing car-link ends it, 10 wrong codes stop it, and it ends by itself
-   after 3 hours. If the link drops mid-install, click **Install** again: it carries on.
+1. Оба ноутбука в одной VPN (любой подходящий сервис, бесплатные тоже). Клиент подключает ENET и зажигание.
+2. Отправьте `car-link.exe`. Клиент запускает: программа находит ГУ, показывает шестизначный код и адреса ноутбука. Клиент сообщает код и адрес VPN. Разрешить доступ к сети при запросе Windows.
+3. На вашем ПК: **Install for someone**, адрес и код. Зелёный статус → Check → Install. Пакет (~10 МБ) передаётся по интернету.
+4. Код только для данной сессии: закрытие car-link завершает её, 10 неверных кодов прекращают сессию, автоматически завершается через 3 часа. Если связь прервалась на установке, Install продолжит.
 
-### Way B: remote desktop
+### Способ B: удалённый рабочий стол
 
-Use any remote-desktop app the customer already has or likes: they share the code, you connect. The customer accepts
-only the session you arranged, and closes the app when the install is done.
+Любое приложение удалённого рабочего стола, удобное клиенту. Клиент сообщает код, принимает только согласованную сессию и закрывает приложение после завершения.
 
-1. Copy `NBT-CarPlay.exe` to the customer's laptop.
-2. Open it: green "Head unit connected" -> **Check** -> **Install** on your app. Nothing to type. Read the "Before you
-   start" list above to the customer first.
-3. The laptop does not sleep or lock during a job. If your remote link drops, the job keeps running on their laptop:
-   reconnect and look at the result, or click "Open history" (every job is in `nbt-aa-history.txt`).
-4. If the ENET link drops mid-install, click **Install** again: it carries on. The running system is never
-   touched.
+1. Скопируйте `NBT-CarPlay-RU.exe` на ноутбук клиента.
+2. Запустите: зелёный статус Head unit connected → Check → Install. Ничего не вводить. Сначала прочтите клиенту список «Перед началом».
+3. Ноутбук не засыпает и не блокируется во время операции. Если удалённая связь пропала, операция продолжается на ноутбуке клиента. Подключитесь снова, проверьте результат или Open history (операции в `nbt-aa-history.txt`).
+4. Если ENET оборвался во время установки, Install продолжает её, работающая система не затрагивается.
 
-After the restart (both ways): ignition on 2 minutes, stick out, iPhone in, Trust. A problem: **Check**, then
-**Save logs**.
+После перезапуска в обоих случаях: зажигание 2 минуты, флешку извлечь, подключить iPhone, Trust. Проблема: Check, затем Save logs.
 
-## Build
+## Сборка
 
-Rust stable (MSVC). From this folder: `cargo build --release`, and for the link program
-`cargo build --release --manifest-path car-link/Cargo.toml` (standard library only). The exe icon and version details need the
-Windows SDK's rc.exe; without it, the exe builds without them.
+Rust stable (MSVC). Из этой папки: `cargo build --release`, для клиента `cargo build --release --manifest-path car-link/Cargo.toml` (только стандартная библиотека). Значок и сведения о версии EXE требуют rc.exe из Windows SDK; без него EXE собирается без них.
 
-## Fixes and tools by esysmax
+## Исправления и инструменты esysmax
 
-| What | Where |
+| Что | Где |
 |---|---|
-| iDrive controller fix, for older NBT software | NBT > Fixes |
-| BMW online services fix (My BMW, remote lock) after opening SSH with the stick | NBT > Fixes |
-| Make SD card, Make it normal again, the list of your home Wi-Fis | NBT Wireless (Radxa) |
-| A PC keeps its internet while the Radxa is plugged into it | NBT Wireless (Radxa) |
-| Wireless checks the CarPlay version before it writes anything | NBT > Wireless CarPlay + Android Auto |
-| Check, and a [code](#error-codes) with the next step for every error | every page |
-| Install on a car that is somewhere else | [Install for someone](#remote-install) |
+| Исправление контроллера iDrive для старых NBT | NBT > Fixes |
+| Исправление онлайн-сервисов BMW (My BMW, дистанционное запирание) после разблокировки SSH флешкой | NBT > Fixes |
+| Make SD card, Make it normal again, список домашних Wi-Fi | NBT Wireless (Radxa) |
+| Интернет ПК сохраняется при подключённой Radxa | NBT Wireless (Radxa) |
+| Wireless проверяет версию CarPlay до записи | NBT > Wireless CarPlay + Android Auto |
+| Check и [код](#error-codes) с дальнейшим действием | каждая страница |
+| Установка на удалённом автомобиле | [Install for someone](#remote-install) |
 
-Fixes from other people, with thanks: Robert Brown ([#29](../../pull/29)), aurimelisprojects ([#45](../../pull/45),
-[#56](../../pull/56)), Oğuz Karcan ([#14](../../pull/14)). The apps themselves are their authors' work: see each table above.
+Благодарность за исправления: Robert Brown ([#29](../../pull/29)), aurimelisprojects ([#45](../../pull/45), [#56](../../pull/56)), Oğuz Karcan ([#14](../../pull/14)). Приложения — работа их авторов, см. таблицы выше.
 
-## Credits and licences
+## Авторы и лицензии
 
-This installer is GPL-3.0-only ([LICENSE](LICENSE)), based on the open-source nbt-android-auto project. The CarPlay
-package is not part of this program and stays under its own licences. The upstream notices, the licences and how the
-package is checked are in [NOTICE.md](NOTICE.md) and on the app's About page.
+Установщик — GPL-3.0-only ([LICENSE](LICENSE)), основан на открытом nbt-android-auto. Пакет CarPlay не является его частью, распространяется по собственным лицензиям. Уведомления авторов, лицензии и проверка пакетов описаны в [NOTICE.md](NOTICE.md) и разделе About.
 
 ---
 
-Made by [esysmax](https://esysmax.com)
+Разработано [esysmax](https://esysmax.com)

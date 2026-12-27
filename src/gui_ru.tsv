@@ -1,0 +1,710 @@
+Login failed: the head unit did not accept this root password. The app also tried the public NBT default (ts&SK412): this unit uses its own password - the one that came with its SSH unlock (NBT: HU Tool / FeatureInstaller; EntryNav2: the unlock service). Saved a wrong one? Delete password.txt next to the exe. No password? Do NBT Open SSH's steps 1-3 and leave the stick in: the app then uses the stick's SSH.	ГУ отклонило пароль root и стандартный пароль NBT (ts&SK412). Введите пароль, полученный при разблокировке SSH. Сохранён неверный пароль? Удалите password.txt рядом с программой. Нет пароля? Для NBT выполните шаги 1–3 на странице «NBT — открыть SSH» и оставьте флешку подключённой.
+no slot started this boot: reboot the head unit once. Still this after a reboot? iDrive does not load CarPlay: code HU_NBT REMOTE_HMI = aktiv (E-Sys MAX or any coding tool; save the old coding first), reboot; TERMINAL_UI = aktiv too if your NBT has it, but never force it; still nothing: add 6NR to the FA and code HU_NBT again	Не запустился ни один слот. Перезагрузите ГУ один раз. Если не помогло, iDrive не загружает CarPlay. Сохраните старую кодировку и задайте HU_NBT REMOTE_HMI = aktiv, затем перезагрузите ГУ. Если в вашем NBT есть TERMINAL_UI, включите и его, но не принудительно. Если и это не помогло, добавьте 6NR в FA и снова закодируйте HU_NBT.
+Do this in order, and stop when it works. 1. Click the same button again. 2. Click Reboot head unit, wait until iDrive has started, try again. 3. Restart this laptop, get the newest version of this app, try again. The head unit restarts again and again? Install nothing more: click Remove on what you installed last.	Повторите попытку. Если не помогло, перезагрузите ГУ и дождитесь запуска iDrive. Перезапустите ноутбук и проверьте обновления. При циклической перезагрузке ГУ прекратите установку и удалите последнее приложение.
+Android Auto (NBT-AAD) is installed on this head unit. It and CarPlay Advanced Settings both use the cluster and the HUD and were never tested together, so only one of them at a time. To change: click Remove on Android Auto, then come back. Nothing was installed.	Установлен Android Auto (NBT-AAD). Совместное использование панели приборов и HUD с расширенными настройками CarPlay не проверено. Сначала удалите Android Auto. Изменений нет.
+Android Auto is running without the cable: stopped now, the car's Bluetooth may take no phone until a restart. Switch Bluetooth off on the Android phone, wait until Android Auto has gone from the car's screen, then click Install again. Nothing was changed.	Беспроводной Android Auto был запущен и остановлен. До перезапуска Bluetooth автомобиля может не принимать телефоны. Выключите Bluetooth на телефоне Android, дождитесь исчезновения Android Auto с экрана автомобиля и снова нажмите «Установить». Изменений нет.
+CarPlay Advanced Settings is installed on this head unit. It and Android Auto both use the cluster and the HUD and were never tested together, so only one of them at a time. To change: click Remove on CarPlay Advanced Settings, then come back.	Установлены расширенные настройки CarPlay. Совместное использование панели приборов и HUD с Android Auto не проверено. Сначала удалите расширенные настройки.
+CarPlay does not know the car's own Bluetooth address yet. In the car: iDrive > CarPlay / Android Auto settings > switch "Maintain Bluetooth" off, restart the head unit, wait 1 minute, then click Install here again. Nothing was changed.	CarPlay ещё не определил адрес Bluetooth автомобиля. Отключите Maintain Bluetooth в настройках CarPlay / Android Auto, перезапустите ГУ, подождите минуту и повторите установку. Изменений нет.
+This head unit has parts of an NBT EVO (iDrive 5 / 6), so the NBT package is not for it. Nothing was written. If iDrive just started: wait 2 minutes, then try again. Still this? Click Check and use the apps listed under NBT EVO.	Обнаружены компоненты NBT EVO (iDrive 5/6), пакет для NBT не подходит. Записи не было. Если iDrive только что запустился, подождите 2 минуты и повторите попытку. Если не помогло, нажмите «Проверить» и выберите приложение в разделе NBT EVO.
+Opened. If Windows warns: More info, Run anyway (the author does not sign it). In it: leave Car IP blank, Enable SSH. SSH stays on until the head unit restarts. Then leave Root password empty here and click Check.	Клиент открыт. При предупреждении Windows нажмите «Подробнее» → «Выполнить в любом случае» (автор не подписывает программу). Оставьте Car IP пустым и нажмите Enable SSH. SSH работает до перезапуска ГУ. Затем оставьте пароль root пустым и нажмите «Проверить» в этой программе.
+No iDrive controller log yet: CarPlay has not started since the head unit started. Wait until iDrive has started, plug the phone in, wait 1 minute, then click Fix iDrive controller again. Nothing was changed.	Журнала контроллера iDrive пока нет, потому что CarPlay не запускался после включения ГУ. Дождитесь запуска iDrive, подключите телефон, подождите минуту и снова нажмите «Исправить» у контроллера iDrive. Изменений нет.
+It worked? Then click Start with car. An Android phone that stays silent: wait a minute, the NBT connects its Bluetooth anew by itself. The car's screen asks for coding? Set BTAS_IAP = aktiv in HU_NBT.	Если подключение работает, нажмите «Автозапуск». Телефон Android не отвечает? Подождите минуту, NBT сам переподключит Bluetooth. Если экран автомобиля требует кодирования, задайте BTAS_IAP = aktiv в HU_NBT.
+Opened. In it: Find car (it fills in the usual password; yours is another one: For experts), add the apps you want, Install. When it says the files are verified, restart iDrive with the volume knob.	В установщике нажмите Find car для определения пароля и размера экрана, добавьте приложения, нажмите Install и перезапустите iDrive регулятором громкости.
+The head unit restarted, but the stick's SSH (port 31) did not come back. Nothing was written. Leave the stick in, lock the car and let it sleep 15 minutes, then click Make SSH permanent again.	После перезапуска SSH с флешки на порту 31 не появился. Записи не было. Оставьте флешку, закройте автомобиль, подождите 15 минут и повторите попытку.
+Leave MStrobe and M Apps off: they flash the car's outside lights. MxDrive and MDPF are test versions that change things on the car (xDrive, particle filter): only if you want to test them.	Не включайте MStrobe и M Apps, они вызывают мигание внешних огней. MxDrive и MDPF — тестовые версии, которые меняют работу автомобиля (xDrive, сажевый фильтр). Включайте их, только если хотите их испытать.
+This tool needs Python 3 on this laptop (its author's choice). Install it: open PowerShell and type  winget install --id Python.Python.3.12 -e  then close and click Open SSH tool again.	Требуется Python 3. Команда для PowerShell — winget install --id Python.Python.3.12 -e. После установки снова откройте утилиту SSH.
+Then: pair the iPhone with the car by Bluetooth (for sound), iDrive > Media > Apple CarPlay, turn on 'USB cable instead of wireless', plug in the iPhone and choose Start Apple CarPlay.	Подключите iPhone по Bluetooth для звука. В iDrive выберите «Медиа» → Apple CarPlay → USB cable instead of wireless, подключите iPhone и нажмите Start Apple CarPlay.
+There is no CarPlay row in iDrive's menus on purpose: hold BACK on any screen. In MEDIA most cars show no row of its own: the sound switches to the phone by itself when it plays.	Отдельного пункта CarPlay в iDrive нет. Удерживайте BACK на любом экране. Звук переключается на телефон автоматически при воспроизведении.
+Wireless CarPlay did not start. Take the adapter out, click Reboot head unit, wait 3 minutes, adapter in, then click Try it now. Again? Use the cable and click Remove on its row.	Беспроводной CarPlay не запустился. Извлеките адаптер, нажмите «Перезагрузить ГУ», подождите 3 минуты, вставьте адаптер и нажмите «Пробный запуск». Если не помогло, используйте кабель и удалите беспроводной режим.
+Another Apple CarPlay version is on this head unit. Click Uninstall (it puts back every file it changed; its CarPlay settings go back to default), then click Install again.	На ГУ другая версия Apple CarPlay. Удалите её для восстановления файлов и сброса настроек CarPlay, затем повторите установку.
+That certificate is the one inside the project's download: it belongs to another company, not to you. Use your own Android Auto head-unit certificate. Nothing was copied.	Этот сертификат из архива принадлежит другой компании. Используйте свой сертификат ГУ Android Auto. Ничего не скопировано.
+USB stick: it is not a normal empty stick yet. Take it out, look for a little lock switch on it (off), put it in again, then click again. The same again: it is worn out.	Флешка ещё не восстановлена. Извлеките её, проверьте переключатель защиты от записи (должен быть выключен), вставьте снова и нажмите ещё раз. Если не помогло, флешка изношена.
+This CarPlay cannot start wireless CarPlay (an older version, or switched off): click Install at "CarPlay + Android Auto" once more, then try again. Nothing was changed.	Эта версия CarPlay не может запустить беспроводной режим (старая или отключена). Ещё раз нажмите «Установить» у CarPlay + Android Auto и повторите попытку. Изменений нет.
+note    The Android Auto firewall rules were not confirmed: Android Auto then switches the head unit's firewall off while it runs (how the project works without them).	Правила брандмауэра Android Auto не подтверждены. В таком случае Android Auto отключает брандмауэр ГУ на время работы.
+Another add-on already uses the place wireless CarPlay starts from (cluster-trace.sh). Nothing was changed. Remove that add-on first, or use CarPlay with the cable.	Место запуска беспроводного CarPlay (cluster-trace.sh) занято другим дополнением. Изменений нет. Сначала удалите то дополнение или используйте CarPlay с кабелем.
+The link dropped while the installer ran on the head unit. It finishes, or puts everything back, by itself: wait 2 minutes, then click Check (nothing is half-done)	Связь прервалась, пока установщик работал на ГУ. Он сам завершит работу или вернёт всё как было. Не выключайте ГУ, подождите 2 минуты и нажмите «Проверить». Частичной установки не будет.
+Done. CarPlay directions start with the next CarPlay connection; the menu (Media/Radio > CarPlay Advanced Settings) shows after the restart on cars coded for apps.	Подсказки появятся при следующем подключении CarPlay. После перезапуска на автомобилях с кодировкой приложений откройте «Медиа/Радио» → CarPlay Advanced Settings.
+Experimental: its author counts more than 10 cars where it works. It runs its own programs on the head unit; a fault can restart the head unit, also while driving,	Экспериментальная функция. По данным автора, работает более чем на 10 автомобилях. Сбой программы способен перезапустить ГУ даже в движении,
+Home Wi-Fi name: needed, and without spaces or special letters (the Radxa's first-boot file cannot take them). Use the phone hotspot with a simple name if needed.	Укажите имя домашней сети Wi-Fi без пробелов и специальных символов. При необходимости используйте точку доступа телефона с простым именем.
+CarPlay was not fully removed. Plug the same stick in once more. Still like this? Click Remove CarPlay here again with another USB stick (USB 2, 32 GB or less).	CarPlay удалён не полностью. Ещё раз подключите ту же флешку. Если не помогло, снова нажмите «Удалить CarPlay» с другой флешкой (USB 2.0, до 32 ГБ).
+This head unit's software has no CarPlay part, and CarPlay Advanced Settings improves CarPlay that already works: it cannot work here. Nothing was installed.	В ПО ГУ нет CarPlay, а расширенные настройки только улучшают уже работающий CarPlay. На этом ГУ они работать не могут. Установка не выполнена.
+Note: this file does not mention sshd. If SSH does not open on port 31 after the update step, make it again with HU Tool (Patching > NBT-SSH > Generate).	В файле нет упоминания sshd. Если порт 31 не откроется после обновления, создайте файл в HU Tool через Patching → NBT-SSH → Generate.
+The controller log shows another problem than the one this fix is for. Nothing was changed. Click Check: its To do list says what this head unit needs.	Журнал контроллера указывает на другую причину, это исправление не поможет. Изменений нет. Нажмите «Проверить», чтобы увидеть, что нужно этому ГУ.
+Payload missing: the Radxa system could not be downloaded (internet on? 1.4 GB free?). Click again: it goes on where it stopped. Nothing was erased.	Не удалось загрузить систему Radxa. Проверьте интернет и свободное место (1,4 ГБ). Нажмите ещё раз, загрузка продолжится с места остановки. Данные не стёрты.
+Installed. After the restart: Media/Radio > Android Auto > Start. On the phone: Bluetooth Audio on, Apps off; pair it again if it does not connect.	Установлено. После перезапуска выберите «Медиа/Радио» → Android Auto → Start. В телефоне включите Bluetooth Audio и выключите Apps. При ошибке создайте пару заново.
+wireless started. Phone unlocked and on the car's Bluetooth: CarPlay comes up by itself, the first time in a minute or two (allow it on the phone).	Беспроводной режим запущен. Разблокируйте телефон и подключите его к Bluetooth автомобиля. Через 1–2 минуты подтвердите запуск CarPlay на телефоне.
+3. Never run the flash again on that car. SSH stopped answering? Its Enable (no flash). Stuck on the programming screen? Its Recovery > exit-prog.	3. Не повторяйте прошивку. Если SSH не отвечает, используйте Enable (no flash), при зависании на экране программирования — Recovery → exit-prog.
+No Radxa found. Same Wi-Fi as this laptop (the one put on the SD card), or its OTG port on this laptop's USB? Give it 3 minutes after power-on.	Radxa не найдена. Она должна быть в той же сети Wi-Fi, что и ноутбук (в сети, записанной на SD-карту), или подключена портом OTG к USB ноутбука. После включения питания подождите 3 минуты.
+This head unit's software has no CarPlay part, and Android Auto (NBT-AAD) runs on CarPlay's Wi-Fi: it cannot work here. Nothing was installed.	В ПО ГУ отсутствует CarPlay. Без его Wi-Fi Android Auto (NBT-AAD) работать не сможет. Установка не выполнена.
+2. A battery charger on the car, ignition on, ENET cable in. Then its one-click flow: it flashes, turns SSH on for good and saves root's key.	2. Подключите зарядное устройство к АКБ, включите зажигание и подключите ENET. Затем запустите автоматическую процедуру. Она прошивает ГУ, включает постоянный SSH и сохраняет ключ root.
+No USB stick in this laptop that Windows can read. One is in? Menu on the left > NBT Wireless (Radxa) > Make it normal again, then try again.	Windows не видит флешку. Если она вставлена, откройте «NBT без кабеля (Radxa)» → «Восстановить носитель», затем повторите попытку.
+The car's compatibility check gave no answer. Nothing was installed. Click Reboot head unit, wait until iDrive has started, then try again.	Нет ответа при проверке совместимости автомобиля. Установка не выполнена. Нажмите «Перезагрузить ГУ», дождитесь запуска iDrive и повторите попытку.
+Wireless CarPlay does not stop. It no longer starts with the car: restart the head unit, wait 3 minutes, then click the same button again.	Не удалось остановить беспроводной CarPlay. Автозапуск отключён. Перезагрузите ГУ, подождите 3 минуты и повторите попытку.
+ok      iDrive 6: CarPlay directions in the cluster and HUD (full screen, knob tilts and touchpad come from iDrive 6 itself, by coding)	iDrive 6 — указания CarPlay на панели приборов и HUD. Полный экран, наклоны контроллера и сенсорная панель задаются кодированием iDrive 6.
+iPhone: never seen on USB since the last start (CarPlay here works by USB cable only, not through iDrive's Bluetooth / Mobile devices)	iPhone после последнего запуска не обнаружен на USB. CarPlay здесь работает только по USB-кабелю, а не через Bluetooth и меню мобильных устройств iDrive.
+No phone has connected without a cable on this head unit yet. Click Try it now first, and this when it worked. Nothing was changed.	Беспроводного подключения телефона ещё не было. Сначала нажмите «Пробный запуск», а после успешного подключения — «Автозапуск». Изменений нет.
+note    This does NOT activate CarPlay: CarPlay must already work in this car. It adds full screen, knob and HUD directions to it.	Функция не активирует CarPlay. CarPlay должен уже работать.
+wireless removed. CarPlay with the cable stays. If the phone has trouble with the car's Bluetooth now, restart the head unit once.	Беспроводной режим удалён. Проводной CarPlay сохранён. Если у телефона возникли проблемы с Bluetooth автомобиля, один раз перезагрузите ГУ.
+Next: SD card into the Radxa, power it (laptop USB or a phone charger, USB-C port marked OTG), wait 3 minutes, then Set up Radxa.	Вставьте SD-карту в Radxa, подключите питание и через 3 минуты нажмите «Настроить Radxa».
+Android Auto: Not installed: nothing to remove. (Apple CarPlay is removed with Apple CarPlay picked under the Install button.)	Android Auto не установлен. Удалять нечего. Apple CarPlay удаляется отдельно, кнопкой «Удалить» в его строке.
+wireless starts with the car from now on. If the head unit restarts twice within 3 minutes of a start, it switches itself off.	Теперь беспроводной режим запускается вместе с автомобилем. Если ГУ дважды перезапустится в течение 3 минут после запуска, режим отключится сам.
+SD card: none found. Put the card (16 GB or more) into this laptop with a card reader, then click again. Nothing was erased.	SD-карта не найдена. Вставьте карту от 16 ГБ в картридер ноутбука и нажмите ещё раз. Данные не стёрты.
+CarPlay is not installed yet. Install "CarPlay + Android Auto" first and get it working with the cable. Nothing was changed.	Сначала установите CarPlay + Android Auto и проверьте проводное подключение.
+4. Settings reset? Recode the head unit from your backup. Then mgu Store > Open installer here: it uses that key by itself.	4. При сбросе настроек восстановите кодировку ГУ из копии. Затем откройте установщик mgu Store в этой программе, он сам использует сохранённый ключ.
+Next: phone paired with the car's Bluetooth, phone cable out, the USB Wi-Fi adapter into that port, then click Try it now.	Свяжите телефон с Bluetooth автомобиля, отключите кабель, вставьте USB-адаптер Wi-Fi в тот же порт и нажмите «Пробный запуск».
+Done. After the restart: iDrive > Media > Android Auto > Start Android Auto (pair the phone by Bluetooth the first time).	Готово. После перезапуска выберите iDrive → «Медиа» → Android Auto → Start Android Auto.
+Nothing is half-done: what it changed it put back; its backups stay on the head unit (/var/opt/carplay-advanced-backups).	Частичной установки нет, все изменения отменены. Резервные копии остаются на ГУ (/var/opt/carplay-advanced-backups).
+SSH: USB stick mode (port 31). Keep the stick in the NBT for every job, or click Make SSH permanent (NBT Open SSH page).	SSH работает с флешки (порт 31). Не извлекайте флешку из NBT во время работы или нажмите «Постоянный SSH» на странице «NBT — открыть SSH».
+pick the key file (id_rsa) or the folder of the tool you opened SSH with. At the end answer y to restart the head unit.	Выберите файл ключа (id_rsa) или папку утилиты, которой открывали SSH. В конце ответьте y для перезапуска ГУ.
+Then give the car a few minutes with the ignition on: My BMW, remote lock and the clock should come back by themselves.	Оставьте зажигание включённым на несколько минут для восстановления My BMW, дистанционной блокировки и часов.
+CarPlay is not installed on this head unit (no start file in slot A or B). Click Install first. Nothing was changed.	CarPlay не установлен. Нет файла запуска в слотах A и B. Сначала нажмите «Установить». Изменений нет.
+SSH is not permanent yet (USB stick mode): click Make SSH permanent on the NBT Open SSH page NOW, with the stick in.	SSH пока работает с флешки. Не извлекая её, нажмите «Постоянный SSH» на странице «NBT — открыть SSH».
+Done. After the restart: Media/Radio > CarPlay Advanced Settings (new options start off; earlier settings are kept).	Готово. После перезапуска откройте «Медиа/Радио» → CarPlay Advanced Settings. Новые функции выключены, прежние настройки сохранены.
+The head unit is rebooting (if the screen did not restart within a minute: hold iDrive's on/off button about 30 s).	ГУ перезагружается. Если экран не перезапустился за минуту, удерживайте кнопку включения iDrive около 30 секунд.
+warning CarPlay's Wi-Fi settings were not found: if CarPlay never worked in this car, Android Auto will not either.	Настройки Wi-Fi CarPlay не найдены. Без работающего CarPlay Android Auto недоступен.
+note    Android Auto uses CarPlay's Wi-Fi: CarPlay must already work in this car (this does NOT activate CarPlay).	Android Auto использует Wi-Fi CarPlay. CarPlay должен уже работать.
+Restarting the head unit by itself (leave the stick in): after a restart the stick's SSH starts the normal way ...	Автоматический перезапуск ГУ. Не извлекайте флешку, после перезапуска SSH с неё запустится обычным способом…
+Leave its "Android Auto and CarPlay" alone: that is another version and would replace the CarPlay installed here.	Не выбирайте Android Auto and CarPlay в менеджере. Он заменит установленный CarPlay.
+Android Auto is running: on iDrive choose Media > Android Auto > Stop Android Auto, then click the button again.	Android Auto запущен. В iDrive выберите «Медиа» → Android Auto → Stop Android Auto и снова нажмите кнопку.
+Opened in its own window: it lists what the Store put on the head unit and asks before it removes it (answer y).	Открыто в отдельном окне. Там показан список того, что магазин установил на ГУ. Удаление начнётся только после подтверждения (ответьте y).
+Opened in its own window. It finds the head unit (car Wi-Fi hotspot or ENET cable) and asks for root's SSH key:	В отдельном окне установщик найдёт ГУ через Wi-Fi автомобиля или ENET и запросит ключ SSH пользователя root.
+Payload damaged: the downloaded Radxa system is not the official release (sha256 differs). Nothing was erased.	SHA256 загруженного образа Radxa отличается от официального. Данные не стёрты.
+Next: Install now if you like (the stick stays in). Afterwards: stick out, cables off, lock the car and let it	Можно начать установку с подключённой флешкой. Затем извлеките её, закройте автомобиль и дождитесь
+In the car: ignition on, wait until the CIC has fully started, then put the stick into the GLOVEBOX USB port.	Включите зажигание, дождитесь запуска CIC и вставьте флешку в USB бардачка.
+Needs CIC HIGH (Professional) and REMOTE_HMI = aktiv (SVS = aktiv for calls and Siri) in CIC / HU_CIC coding.	Нужны CIC HIGH (Professional) и REMOTE_HMI = aktiv в CIC / HU_CIC. Для Siri и звонков требуется SVS = aktiv.
+Only CIC HIGH. The installer checks the CIC software first and puts everything back when it does not know it.	Только CIC HIGH. Установщик сначала проверит ПО CIC и вернёт всё как было, если версия ему неизвестна.
+CarPlay directions in the cluster and HUD only, no change to the HMI program. Nothing for you to do: when the	Только указания CarPlay на панели приборов и HUD, без изменения HMI. Когда
+Give both files of your Android Auto head-unit certificate: the certificate and its key. Nothing was copied.	Укажите оба файла сертификата ГУ Android Auto в формате PEM.
+Update: your MFi files and settings (right-hand drive, name, buttons) are in the CIC already and stay there.	Обновление сохраняет файлы MFi и настройки, включая расположение руля.
+The head unit's system could not be made writable. Nothing was written. Restart the head unit and try again.	Запись в систему ГУ недоступна. Изменений нет. Перезагрузите ГУ и повторите попытку.
+The link dropped while the head unit was installing. It finishes by itself: wait 2 minutes, then click Check	Связь прервалась во время установки. ГУ завершит её самостоятельно. Не выключайте ГУ, подождите 2 минуты и нажмите «Проверить».
+Opened. In it: Offline self-test (ALL PASS), Detect, Test (shows the car's VIN), tick I understand the risk,	В утилите выберите Offline self-test (ALL PASS), Detect, Test, проверьте VIN и подтвердите понимание риска.
+In the car: ignition on, ENET cable in, stick into the NBT's USB port, iDrive > Settings > Software update >	Включите зажигание, подключите ENET, вставьте флешку в USB NBT и откройте iDrive → «Настройки» → «Обновление ПО» →
+This car cannot do it wirelessly: in that menu tick 'USB cable instead of wireless' before the first Start.	Беспроводной режим недоступен. Перед первым запуском выберите USB cable instead of wireless.
+The head unit is restarting (if the screen did not restart within 2 minutes: turn the ignition off and on).	ГУ перезагружается. Если через 2 минуты экран не перезапустился, выключите и включите зажигание.
+Only CIC HIGH with CIC software C1A or C16A: on any other the plugin changes nothing ("HmiMain distinto").	Только CIC HIGH с ПО C1A или C16A. При другой версии изменений не будет («HmiMain distinto»).
+The iDrive controller fix is already on. Still not working? Restart the head unit once (Reboot head unit).	Исправление контроллера iDrive уже установлено. Если контроллер не работает, один раз нажмите «Перезагрузить ГУ».
+USB stick: Windows made it empty but does not show it yet. Take it out, put it in again, then click again.	Windows очистила флешку, но ещё не показывает её. Извлеките флешку, вставьте снова и нажмите ещё раз.
+MFI/identity.pk8). This app has none and never gives one. Choose your two files on the CIC page and click	MFI/identity.pk8). Программа их не предоставляет. Выберите свои файлы и нажмите
+The CarPlay folder is not on this head unit's own disk as wireless CarPlay needs it. Nothing was changed.	Папка CarPlay находится не на собственном диске этого ГУ, как требует беспроводной режим. Изменений нет.
+Then: stick out, CD/Multimedia > CarPlay > Connect, iPhone into the GLOVEBOX USB port with a data cable,	Извлеките флешку, выберите CD/Мультимедиа → CarPlay → Connect, подключите iPhone кабелем передачи данных к USB бардачка,
+note    For cars with the factory head-up display. The HUD layout is found by itself (wide F15 or F30).	Для автомобилей со штатным проекционным дисплеем. Тип HUD (широкий F15 или F30) определяется автоматически.
+Could not make the upload folder on the head unit (storage full or read-only?). Nothing was installed.	Не удалось создать папку загрузки на ГУ. Проверьте свободное место и доступ для записи. Установка не выполнена.
+note    The system partition stayed writable for now: the restart puts it back to read-only by itself.	Системный раздел доступен для записи до перезапуска, затем снова будет доступен только для чтения.
+The ID6 App Installer is about 760 MB (1.5 GB on this laptop): the first time this takes some minutes.	Загрузка ID6 App Installer (около 760 МБ, на диске 1,5 ГБ) при первом запуске займёт несколько минут.
+Update software. It ends with an error: that is normal. Leave the stick in: SSH then opens on port 31.	«Обновить ПО». Ошибка в конце ожидаема. Не извлекайте флешку, SSH откроется на порту 31.
+sleep (about 15 minutes). From the next start SSH answers on port 22 without the stick, same password.	перехода в спящий режим (около 15 минут). При следующем запуске SSH доступен на порту 22 без флешки, с тем же паролем.
+and in the worst case leave it unusable. No warranty, own risk. Never install or try it while driving.	а в худшем случае вывести его из строя. Без гарантий, на свой риск. Не устанавливайте и не проверяйте во время движения.
+No MFi identity on the stick: CarPlay will NOT connect until your own is on it (MFI/certificate.p7b +	На флешке нет MFi. CarPlay не подключится без ваших файлов (MFI/certificate.p7b +
+Then here: Root password empty, click Check. To close SSH again: the tool's Restore factory (revert).	Затем оставьте здесь пароль root пустым и нажмите «Проверить». Чтобы снова закрыть SSH, используйте в утилите Restore factory (revert).
+Could not read the head unit's HMI program. Nothing was written. Restart the head unit and try again.	Не удалось прочитать HMI. Записи не было. Перезапустите ГУ и повторите попытку.
+iDrive is restarting (if the screen did not restart within 2 minutes: turn the ignition off and on).	iDrive перезапускается. Если экран не перезапустился за 2 минуты, выключите и снова включите зажигание.
+MGU-SSH was not opened: Windows asked to let it make changes and got No. Click again and answer Yes.	MGU-SSH не открыт, потому что запрос Windows на внесение изменений был отклонён. Нажмите ещё раз и ответьте «Да».
+The head unit gave no status. Click Reboot head unit, wait until iDrive has started, then try again.	ГУ не сообщило состояние. Нажмите «Перезагрузить ГУ», дождитесь запуска iDrive и повторите попытку.
+Making SSH permanent (the guide's sysetshell lines; nothing is stored unless every answer is clean):	Настройка постоянного SSH. Сохранение выполняется, только если все ответы без ошибок…
+SD card: this is not a card with the Radxa's system. Click Make SD card first. Nothing was changed.	На SD-карте нет системы Radxa. Сначала нажмите «Создать SD-карту». Изменений нет.
+It takes CarPlay off the CIC and restarts it by itself: do not pull the stick before that restart.	CarPlay будет удалён с CIC. Дождитесь автоматического перезапуска, не извлекая флешку.
+SD card: another program uses it. Close its Explorer window, then click again. Nothing was erased.	SD-карта занята другой программой. Закройте Проводник и повторите попытку. Данные не стёрты.
+No certificate on the stick: Android Auto will NOT connect until your own Android Auto head-unit	На флешке нет сертификата. Android Auto не подключится без вашего
+The CIC shows the installer, then restarts by itself: do not pull the stick before that restart.	Дождитесь установки и автоматической перезагрузки CIC. Не извлекайте флешку раньше времени.
+This CIC's software is not C1A or C16A: Android Auto cannot work on it, and nothing was changed.	Версия ПО CIC отличается от C1A и C16A. Android Auto на ней работать не может. Изменений нет.
+Some cars restarted by themselves with this release: if yours keeps restarting, click Uninstall.	На некоторых автомобилях эта версия вызывает перезапуски. При повторении удалите приложение.
+Then the Store tile is under Apps on the car's screen: pick, install and remove every app there.	Магазин появится в разделе приложений на экране автомобиля.
+The iDrive controller link works on this head unit: this fix is not needed. Nothing was changed.	Связь контроллера iDrive на этом ГУ работает, исправление не требуется. Изменений нет.
+update  another Android Auto release is on it: the old files are moved aside (kept as the undo)	Обновление другой версии Android Auto. Старые файлы сохраняются для отката.
+Then: My Vehicle > HUD Plus > tick HUD+ Enable. Untick it before you update or remove HUD Plus.	Выберите «Мой автомобиль» → HUD Plus и включите HUD+ Enable. Перед обновлением или удалением снимите флажок.
+1. Back up the coding first (its preflight, or E-Sys): the flash clears the head unit's coding.	1. Сохраните кодировку через preflight или E-Sys. Прошивка стирает кодировку ГУ и привязки Digital Key.
+Unlock SSH and type UNLOCK. A battery charger on the car. The head unit restarts in about 50 s.	Выберите Unlock SSH и введите UNLOCK. Подключите зарядное устройство к АКБ. Дождитесь перезапуска ГУ.
+Some wireless CarPlay files could not be removed: restart the head unit and click Remove again.	Часть файлов беспроводного CarPlay не удалось удалить. Перезагрузите ГУ и снова нажмите «Удалить».
+Waiting for the head unit to start again (up to 5 minutes; keep the ignition on, stick in) ...	Ожидание запуска ГУ (до 5 минут). Не выключайте зажигание и не извлекайте флешку…
+Reboot it yourself: hold the NBT's power (volume) button about 30 s until the screen restarts.	Удерживайте кнопку питания NBT около 30 секунд до перезапуска экрана.
+Restart it yourself: hold the volume knob until iDrive goes off and starts again (about 30 s).	Для ручного перезапуска удерживайте регулятор громкости до перезагрузки iDrive.
+Then: unplug it, plug it into the NBT USB port (cable into the Radxa's OTG port), ignition on.	Отключите плату и подключите её к USB-порту NBT вместо iPhone.
+Your coding stays as it is. Then put the stick back in this laptop and click Read CIC result.	Кодировка сохранится. Затем вставьте флешку в ноутбук для проверки результата CIC.
+BMW online fix undone: the unlock file starts again with the head unit (SSH also on port 31).	Исправление онлайн-сервисов BMW отменено. Файл разблокировки восстановлен.
+Done. Reboot the head unit, then keep the ignition on 2 minutes (red countdown turns green).	Готово. Перезапустите ГУ и оставьте зажигание включённым на 2 минуты до смены цвета счётчика с красного на зелёный.
+Remote install: give the customer's car link address too (--host), the code goes only there.	При удалённой установке укажите адрес клиента (--host). Код передаётся только по этому адресу.
+Without it, Check, Save logs and Uninstall cannot reach the head unit once the stick is out.	Без постоянного SSH после извлечения флешки проверка, сохранение логов и удаление будут недоступны.
+Give both files of your MFi identity: certificate.p7b and identity.pk8. Nothing was copied.	Укажите оба файла MFi — certificate.p7b и identity.pk8.
+Restart it yourself: turn the ignition off, wait until the screen is dark, then on again.	Выключите зажигание, дождитесь выключения экрана и снова включите зажигание.
+CarPlay's Wi-Fi settings were not found: Android Auto needs CarPlay working in this car.	Настройки Wi-Fi CarPlay не найдены. Для Android Auto требуется работающий CarPlay.
+Could not read the head unit's start script (/bin/start_screen.sh). Nothing was written.	Не удалось прочитать файл запуска ГУ. Изменений нет.
+Done. The restart can leave the screen black for about 3 minutes: keep the ignition on.	Готово. При перезапуске экран может оставаться чёрным около 3 минут. Не выключайте зажигание.
+reading the HMI program to identify the software (about 60 MB, up to a few minutes) ...	Чтение программы HMI для определения версии (около 60 МБ, до нескольких минут)…
+Downloading the Radxa system (1.4 GB) from Radxa's GitHub release. This is needed once.	Загрузка системы Radxa (1,4 ГБ) из релиза на GitHub. Требуется один раз.
+Wireless CarPlay is not installed: click Install on its row first. Nothing was changed.	Беспроводной CarPlay не установлен. Сначала нажмите «Установить» в его строке. Изменений нет.
+Restart it yourself: hold iDrive's on/off button about 30 s until the screen restarts.	Удерживайте кнопку питания iDrive около 30 секунд до перезапуска экрана.
+If the screen did not restart within a minute: hold the NBT's power button about 30 s.	Если экран не перезапустился за минуту, удерживайте кнопку питания NBT около 30 секунд.
+Then: stick out, lock the car and let it sleep about 15 minutes, then iPhone cable in.	Извлеките флешку, закройте автомобиль, подождите около 15 минут до перехода в спящий режим, затем подключите кабель iPhone.
+SD card: it does not hold what was written to it (worn out or fake). Use another card.	SD-карта не сохраняет записанные данные (изношена или поддельная). Используйте другую карту.
+Could not write to the head unit (storage full or read-only?). Nothing was installed.	Запись на ГУ невозможна. Проверьте свободное место и доступ для записи. Установка не выполнена.
+Waiting for the head unit to answer again (up to 3 minutes; keep the ignition on) ...	Ожидание ответа ГУ (до 3 минут). Не выключайте зажигание…
+Put the stick back in this laptop and click Read CIC result to see what the CIC did.	Вставьте флешку в ноутбук и нажмите «Результат CIC».
+switched off by its kill switch: to switch it back on, click Uninstall, then Install	Отключено защитой. Для включения удалите и установите приложение заново.
+Not every app package could be downloaded (internet on?). Nothing was sent to a car.	Не все пакеты удалось загрузить. Проверьте интернет. Данные в автомобиль не отправлены.
+The installer goes on by itself on the head unit: wait 2 minutes, then click Check.	Установщик продолжает работу на ГУ. Не выключайте питание, через 2 минуты нажмите «Проверить».
+SSH answers on port 22: it is permanent already. Nothing more to do: click Install.	SSH уже постоянно доступен на порту 22. Больше ничего делать не нужно, нажмите «Установить».
+warning space: could not be read, going on (each file is checked as it is written)	Не удалось определить свободное место. Работа продолжается.
+NBT EVO head unit: what is installed (the project's installer, status; reads only)	ГУ NBT EVO — список установленных компонентов, только чтение
+SD card: it has no before.txt: this card already started once. Click Make SD card.	На карте нет before.txt. После первого запуска добавление Wi-Fi недоступно. Создайте карту заново.
+HUD Plus is removed. Its settings are kept on the head unit (HUDPlusUninstalled).	HUD Plus удалён. Настройки сохранены на ГУ.
+The customer's car link refused the code: type the 6 digits its window shows now.	Клиент отклонил код. Введите текущие шесть цифр из окна car-link.
+BMW's dealer diagnostic may list a fault that the head unit was accessed: normal.	В дилерской диагностике BMW может появиться запись о доступе к ГУ. Это ожидаемо.
+It installs, then restarts by itself: do not pull the stick before that restart.	Дождитесь установки и автоматической перезагрузки. До этого не извлекайте флешку.
+This wireless CarPlay is for the original NBT (iDrive 4) only. Nothing was sent.	Беспроводной CarPlay только для оригинального NBT (iDrive 4). Данные не отправлены.
+(CarPlay Advanced Settings is installed: pick CarPlay Advanced to remove that.)	Установлены расширенные настройки CarPlay. Выберите соответствующее приложение.
+Then: HU Tool USB stick (if you used one) out of the NBT port, iPhone cable in.	Извлеките флешку HU Tool из порта NBT и подключите кабель iPhone.
+project lists this software, a newer version of this app does the full install.	появится поддержка этой версии ПО, обновлённая программа выполнит полную установку.
+Then click Make SSH permanent (or Install right away, with the stick still in).	Нажмите «Постоянный SSH» или сразу «Установить», не извлекая флешку.
+accept the iPhone's CarPlay questions. The first connection takes 1-2 minutes.	подтвердите запросы CarPlay на iPhone. Первый запуск занимает 1–2 минуты.
+note: not a ZERO 3W - tested setup is the Radxa ZERO 3W with Radxa OS bookworm	Плата отличается от ZERO 3W. Настройка проверена только на Radxa ZERO 3W с Radxa OS bookworm.
+Opened (Windows asks to let it make changes: Yes). In it, once per head unit:	Открыто. Подтвердите запрос Windows. Выполните один раз на каждом ГУ.
+No gateway answered: ENET cable and ignition? Or hold the power button ~30 s.	Шлюз не ответил. Проверьте кабель ENET и зажигание или удерживайте кнопку питания ГУ около 30 секунд.
+Wireless CarPlay is not completely installed: click Install on its row again.	Беспроводной CarPlay установлен не полностью. Повторите установку.
+This software has no CarPlay part: Android Auto (NBT-AAD) cannot work on it.	В ПО нет CarPlay, необходимого для работы Android Auto.
+Payload damaged: the head-unit part of Install-F15HudPlus.ps1 was not found.	Повреждён компонент установщика HUD Plus для ГУ.
+The package arrived incomplete. Nothing was installed: click Install again.	Пакет передан не полностью. Установка не выполнена. Повторите попытку.
+The myNBT Apps Manager is about 120 MB: the first time this takes a minute.	Загрузка myNBT Apps Manager (около 120 МБ) при первом запуске займёт несколько минут.
+not installed the project's way (no .installed-by-entryaad): click Install	Нет .installed-by-entryaad. Нажмите «Установить».
+No connection: the car is reached through a Wi-Fi ENET adapter or a router	Нет соединения. Автомобиль подключён через адаптер Wi-Fi ENET или роутер.
+another Android Auto add-on (NbtAad) is installed: do not run both at once	Установлено другое дополнение Android Auto (NbtAad). Не запускайте оба одновременно.
+Opened in its own window: it shows what is installed and changes nothing.	Список установленных компонентов открыт в отдельном окне. Изменений нет.
+The HMI data directory is read-only: restart the head unit and try again.	Каталог HMI доступен только для чтения. Перезагрузите ГУ и повторите попытку.
+the laptop has no 169.254 address and no car answered: no ENET connection	Нет адреса 169.254 и ответа автомобиля. Подключение ENET отсутствует.
+SD card: another card is in than before. Click again. Nothing was erased.	Вставлена другая карта. Проверьте её и нажмите ещё раз. Данные не стёрты.
+The logs are saved. What is wrong, and what to do (a Check, reads only):	Журналы сохранены. Причина и дальнейшие действия приведены ниже.
+SD card: its first-boot file is not the Radxa's own. Click Make SD card.	Файл первого запуска не принадлежит Radxa. Нажмите «Создать SD-карту».
+SSH already answers on port 22: it is permanent already. Nothing to do.	Порт 22 уже отвечает. SSH включён постоянно.
+The iDrive controller fix is not on this head unit: nothing to remove.	Исправление контроллера iDrive не установлено. Удалять нечего.
+The CarPlay folder could not be compared with the copy on this laptop.	Не удалось сравнить папку CarPlay.
+Remote reboot stopped. The car link cannot forward a gateway restart.	Удалённый перезапуск остановлен. car-link не поддерживает перезапуск шлюза.
+No copy of this car's CarPlay folder on this laptop to compare with.	Нет сохранённой копии папки CarPlay этого автомобиля.
+Could not remove Android Auto: restart the head unit and try again.	Не удалось удалить Android Auto. Перезапустите ГУ и повторите попытку.
+The package is from before the slots: download the current release.	Пакет выпущен до появления слотов. Используйте актуальный релиз.
+This fix is for the original NBT (iDrive 4) only. Nothing was sent.	Исправление только для оригинального NBT (iDrive 4). Данные не отправлены.
+Login failed: no password. Put it in password.txt next to the exe.	Пароль не указан. Введите пароль root от разблокировки SSH.
+SSH gone afterwards? The NBT Open SSH page's stick opens it again.	Если SSH недоступен, снова используйте флешку со страницы «NBT — открыть SSH».
+Remote link requires a six-digit --code. No connection attempted.	Для удалённого подключения укажите шестизначный код --code.
+Waiting 12 seconds until the head unit has written everything ...	Ожидание остановки службы ГУ (12 секунд)…
+Installing avahi-utils (needs the board's internet, 1-3 min) ...	Установка avahi-utils. Плате нужен интернет, 1–3 минуты…
+Could not read the head unit's free space. Nothing was written.	Не удалось определить свободное место на ГУ. Записи не было.
+Do what the line above says, then click the same button again.	Выполните указанные выше действия и повторите нажатие.
+Payload damaged: the Radxa system is shorter than it should be	Образ Radxa меньше ожидаемого размера.
+Payload damaged: the Radxa system changed while it was written	При записи образ Radxa изменился.
+This car lacks what the package needs, nothing was installed:	Не хватает компонентов автомобиля. Установка не выполнена.
+Payload damaged: the Radxa system is bigger than it should be	Образ Radxa больше ожидаемого размера.
+The BMW online fix is not on this head unit: nothing to undo.	Исправление онлайн-сервисов BMW не установлено. Отменять нечего.
+removed Apple CarPlay and put back every file it had changed	Apple CarPlay удалён. Изменённые файлы восстановлены.
+The firewall rules changed: the whole head unit restarts ...	Правила брандмауэра изменены. Перезагрузка всего ГУ…
+No head unit to read, so this is a report of the connection:	ГУ недоступно для чтения. Создан отчёт о подключении.
+SYS_DEBUG is already 1 on this head unit: nothing to write.	На ГУ уже установлено SYS_DEBUG = 1.
+HUD Plus is for an NBT EVO (iDrive 5/6). Nothing was sent.	HUD Plus предназначен для NBT EVO (iDrive 5/6). Данные не отправлены.
+The head unit is restarting; it is back in about a minute.	ГУ перезагружается. Подождите около минуты.
+Payload damaged: the loader or the slot files are missing	В пакете отсутствует загрузчик или файл слота.
+Uninstalled: the head unit is as before. Restart it now.	Удалено. Исходное состояние ГУ восстановлено.
+This is not a Radxa (64-bit ARM Linux): nothing changed.	Это не Radxa с 64-разрядной ARM Linux. Изменений нет.
+Making it light (no desktop, logs in RAM, fast boot) ...	Оптимизация системы без рабочего стола с журналами в памяти…
+ok      CarPlay, free space, the car's Bluetooth address	CarPlay, свободное место и Bluetooth автомобиля проверены
+nbt_reset is not on the unit, using the gateway instead	На ГУ нет nbt_reset. Используется шлюз.
+Could not tell yet whether this is an NBT or an NBT EVO	Тип ГУ пока не определён. Дождитесь запуска iDrive и повторите проверку.
+Payload damaged: the HUD Plus menu version is missing.	В пакете не указана версия меню HUD Plus.
+The head unit accepted the reset, it is rebooting now.	ГУ приняло запрос перезапуска и перезагружается.
+This looks like an NBT EVO, but not one this app knows	Неизвестный вариант NBT EVO. Изменений нет.
+The CarPlay folder could not be copied to this laptop.	Не удалось скопировать папку CarPlay. Изменений нет.
+SD card: writing stopped before the end. Click again.	Запись SD-карты не завершена. Создайте карту заново.
+Wireless CarPlay is not installed: nothing to remove.	Беспроводной CarPlay не установлен. Удалять нечего.
+Home Wi-Fi password: 8-63 characters without spaces.	Пароль домашней сети Wi-Fi должен содержать 8–63 символа без пробелов.
+iDrive is restarting; it is back in about a minute.	Перезапуск iDrive займёт около минуты.
+Controller fix removed. The head unit restarts now.	Исправление контроллера удалено. ГУ перезапускается.
+The head unit is back: Make SSH permanent again ...	ГУ снова доступно. Включение постоянного SSH…
+Known NBT-SSH unlock file: it opens SSH on port 31.	Обнаружен известный файл NBT-SSH. Он открывает SSH на порту 31.
+on the CIC page and click Prepare CIC stick again.	на странице CIC и заново подготовьте флешку.
+This is not a QNX head unit: check the IP address.	Это не ГУ на QNX. Проверьте IP-адрес.
+Right-hand drive car: set (CPLSET/drive.txt = 1).	Выбран правый руль (CPLSET/drive.txt = 1).
+Android Auto is not installed: nothing to remove.	Android Auto не установлен. Удалять нечего.
+Done. iDrive restarts by itself (about a minute).	Готово. iDrive перезапустится автоматически примерно за минуту.
+This is an NBT EVO without iDrive 5 or 6 software	На этом NBT EVO нет iDrive 5 или 6. Установка недоступна.
+NBT EVO head unit: what is installed (reads only)	ГУ NBT EVO — установленные компоненты, только чтение
+sysetshell could not be started on this head unit	Не удалось запустить sysetshell на ГУ.
+compatibility check on the car (up to a minute):	Проверка совместимости автомобиля (до минуты)
+Not the head unit expected: its SSH key differs:	Другое ГУ. Ключ SSH не совпадает.
+refused (a device is there, this port is closed)	соединение отклонено, порт закрыт
+CarPlay was not on this CIC: nothing to remove.	CarPlay на этом CIC отсутствует. Удалять нечего.
+This app is for an EntryNav2. Nothing was sent.	Приложение предназначено для EntryNav2. Данные не отправлены.
+NBT EVO software 007.xxx: the tool's file fits.	ПО NBT EVO 007.xxx совместимо с файлом утилиты.
+Windows asks to let this app make changes: Yes.	Подтвердите запрос Windows на внесение изменений. Отмените предложение форматирования карты.
+Radxa system: on this laptop already, checked.	Образ Radxa уже на ноутбуке, проверка…
+check   the app's own check (writes nothing):	Предварительная проверка приложения без записи
+stopping wireless CarPlay (it is removed too)	Остановка беспроводного CarPlay перед удалением
+This app is not for an NBT. Nothing was sent.	Приложение не предназначено для NBT. Данные не отправлены.
+later   USB Wi-Fi adapter: not plugged in yet	USB-адаптер Wi-Fi пока не подключён
+is installed. iDrive: My Vehicle > HUD Plus.	установлено. В iDrive откройте «Мой автомобиль» → HUD Plus.
+, 30 GB of it: Windows makes no bigger FAT32	, доступно 30 ГБ из-за ограничения Windows
+Written, and every byte read back: the same.	Запись завершена. Каждый байт проверен чтением.
+HUD Plus: Not installed: nothing to remove.	HUD Plus не установлен. Удалять нечего.
+the head unit reported no software version	ГУ не сообщило версию ПО
+Looking for the cause (cable, car, SSH)...	Поиск причины (кабель, автомобиль, SSH)…
+A newer version of this app may bring it.	Поддержка может появиться в следующей версии.
+the head unit's version list is too short	Список версий ГУ неполный
+Looking for the car's gateway on ENET ...	Поиск шлюза автомобиля по ENET…
+the project's installer on the head unit:	Запуск установщика проекта на ГУ
+Looking for the Radxa on this network ...	Поиск Radxa в локальной сети…
+CarPlay is not installed: click Install.	CarPlay не установлен. Нажмите «Установить».
+Uninstalled. Restart the head unit now.	Удалено. Перезагрузите ГУ.
+the head unit's version list is damaged	Список версий ГУ повреждён
+Payload damaged: no carplay-advanced.sh	В пакете нет carplay-advanced.
+The CarPlay remove stick (bmw-cic-mmi)	Флешка удаления CarPlay (bmw-cic-mmi)
+Payload damaged: manifest has no files	В манифесте нет файлов
+Uninstalled. Reboot the head unit now.	Удалено. Перезагрузите ГУ.
+plugged in, Android Auto did not start	Телефон подключён, Android Auto не запущен
+Saved: next time it logs in by itself.	Сохранено. В следующий раз вход будет автоматическим.
+Android phone, last Android Auto try:	Последняя попытка подключения Android к Android Auto
+What the head unit says about itself:	Сведения головного устройства
+=== HUD Plus operation complete ===	=== Операция HUD Plus завершена ===
+, the firewall is as it was before	, настройки брандмауэра восстановлены
+Not installed: nothing to remove.	Приложение не установлено. Удалять нечего.
+Payload damaged: MD5SUMS is empty	Файл MD5SUMS пуст
+Payload damaged: odd version text	Неверный формат версии пакета
+stopping the Android Auto service	Остановка службы Android Auto
+BMW gateways (vehicle discovery):	Шлюзы BMW (поиск автомобиля)
+(where is sysetshell? read-only)	(поиск sysetshell без записи)
+ok      libraries and functions	Библиотеки и функции доступны
+Cancelled. Nothing was changed.	Отменено. Изменений нет.
+loader and manifest swapped in	Загрузчик и манифест заменены
+ENET (arp -a, the cable only):	ENET (arp -a, только кабель)
+Apple CarPlay: not installed.	Apple CarPlay не установлен.
+Android Auto: not installed.	Android Auto не установлен.
+installing on the head unit:	Установка на ГУ
+cannot read the Radxa system	Не удалось прочитать систему Radxa
+ok      installer rehearsal	Пробный запуск установщика завершён
+Payload damaged: no MD5SUMS	В пакете нет MD5SUMS
+The head unit is rebooting.	ГУ перезагружается.
+Rebooting the head unit ...	Перезагрузка ГУ…
+has an unreadable manifest	не удалось прочитать манифест
+installed, another release	установлена другая версия
+no answer from the gateway	Нет ответа от шлюза
+No SSH, trying the gateway	Нет SSH. Выполняется попытка через шлюз.
+ok      not installed yet	Пока не установлено
+Payload damaged: no files	В пакете нет файлов
+iPhone, last CarPlay try:	Последняя попытка подключения iPhone к CarPlay
+ok      USB Wi-Fi adapter	USB-адаптер Wi-Fi обнаружен
+Prepare CIC stick again.	«Подготовить USB для CIC» ещё раз.
+Payload damaged: MD5SUMS	Повреждён файл MD5SUMS
+Last service log lines:	Последние строки журнала службы
+Writing it to the card.	Запись на карту…
+Stored: SYS_DEBUG = 1.	Сохранено SYS_DEBUG = 1.
+the GLOVEBOX USB port	USB-порт бардачка
+SSH handshake failed	Сбой согласования SSH
+an unsafe file name	Недопустимое имя файла
+Read-back mismatch	Несовпадение после записи
+restart failed (3)	Ошибка перезапуска (3)
+an unknown version	неизвестная версия
+the car's USB port	USB-порт автомобиля
+is not installed.	не установлено.
+ok      unpacked	Распаковка завершена
+Addresses tried:	Проверенные адреса
+HMI folder found	Каталог HMI найден
+Last log lines:	Последние строки журнала
+no exit status	нет кода завершения
+BMW online fix	Восстановление онлайн-сервисов BMW
+not installed	не установлено
+is installed.	установлено.
+not connected	не подключено
+none answered	нет ответов
+No connection	Нет подключения
+MFi identity	Данные MFi
+Login failed	Ошибка входа
+bad address	Неверный адрес
+link not up	соединение не установлено
+not running	не запущено
+Downloading	Загрузка
+(as given)	(совпадает с указанным)
+cut short	файл обрезан
+not found	не найдено
+Link lost	Связь прервана
+no answer	нет ответа
+not ready	не готово
+bad drive	неверный диск
+the stick	флешка
+installed	установлено
+USB stick	USB-накопитель
+: update	— обновление
+Checking	Проверка
+All good	Всё в порядке
+SSH open	SSH открыт
+SD card	SD-карта
+missing	отсутствует
+running	работает
+not yet	пока нет
+removed	удалено
+Writing	Запись
+unknown	неизвестно
+Notes:	Примечания
+To do:	Дальнейшие действия
+works	работает
+found	найдено
+added	добавлено
+yes	да
+off	выключено
+no	нет
+ok	готово
+on	включено
+The head unit is at §, but SSH is closed (port 22 and 31). NBT: the NBT Open SSH page: 1. Prepare USB stick, 2. stick in the NBT's own USB port (not a hub, phone out), ignition on, iDrive fully started, 3. Software update: 'Operation currently not available' is normal, wait 10 minutes, click Reboot head unit, stick stays in, 2 minutes later click Check. Still closed? Some NBT software does not take the stick: then FeatureInstaller with a feature code. NBT EVO / EntryNav2: their own SSH unlock.	ГУ найдено по адресу §, но SSH закрыт (порты 22 и 31). Для NBT откройте страницу «NBT — открыть SSH». 1. Подготовьте флешку. 2. Вставьте её в USB самого NBT (без концентратора, телефон отключён), включите зажигание и дождитесь запуска iDrive. 3. Запустите обновление ПО. Сообщение о недоступности операции ожидаемо. Подождите 10 минут, нажмите «Перезагрузить ГУ», не извлекая флешку, и через 2 минуты нажмите «Проверить». Если SSH всё ещё закрыт, ваша версия ПО NBT может не поддерживать флешку, тогда нужен FeatureInstaller с кодом функции. Для NBT EVO и EntryNav2 требуется отдельная разблокировка SSH.
+The car answers through a Wi-Fi ENET adapter or a router (the laptop got § from it; a plain cable gives 169.254.x.x). Coding works that way, but the head unit's SSH usually does not, and none answered on that network. Use a plain ENET cable: the laptop's network port straight to the car's OBD port, ignition on, wait until iDrive has started, then Check. Still nothing? SSH is not open yet (NBT: the NBT Open SSH page).	Автомобиль отвечает через адаптер Wi-Fi ENET или роутер (ноутбук получил от него адрес §, прямой кабель даёт 169.254.x.x). Кодирование так работает, но SSH обычно нет, и в этой сети ГУ не ответило. Соедините сетевой порт ноутбука с OBD обычным кабелем ENET, включите зажигание, дождитесь запуска iDrive и нажмите «Проверить». Если не помогло, SSH ещё не открыт (для NBT см. «NBT — открыть SSH»).
+Opened (it can take some seconds). In it: Auto-connect finds the head unit, type its root password (the NBT default is §), Connect, pick an app, Install, then Restart NBT. Keep the ignition on for 2 minutes after the restart.	Открытие займёт несколько секунд. Нажмите Auto-connect, введите пароль root (стандартный для NBT — §), нажмите Connect, выберите приложение, затем Install и Restart NBT. Оставьте зажигание включённым на 2 минуты.
+Wireless works only with CarPlay § (this app brings that one), § and §, and this head unit has §. Click Install at "CarPlay + Android Auto", restart the head unit, then click Install here again. Nothing was changed.	Поддерживаются версии CarPlay §, § и §. На ГУ установлена §. Установите CarPlay + Android Auto, перезапустите ГУ и повторите установку беспроводного режима. Изменений нет.
+This car cannot run it (§). Nothing was installed. See the compatibility page: https://github.com/Jiraiya43/EntryNav2-Android-Auto/blob/v1.1.0/docs/COMPATIBILITY.md	Автомобиль несовместим (§). Установка не выполнена. Список совместимости — https://github.com/Jiraiya43/EntryNav2-Android-Auto/blob/v1.1.0/docs/COMPATIBILITY.md
+No § on the stick §: the CIC has not run the installer yet. In the car: wait until the CIC has fully started, stick into the §, and wait until it restarts by itself.	Отчёт § на флешке § отсутствует. Дождитесь запуска CIC, вставьте флешку в § и дождитесь перезапуска.
+the head unit's clock is at §: Android Auto breaks off with a wrong date. Set the date and time in iDrive (Settings > Time / Date), then plug the phone in again	Год на ГУ — §. Неверная дата прерывает Android Auto. Исправьте дату и время в iDrive, затем подключите телефон заново.
+Refused, nothing sent: § is not the official § payload (manifest.json sha256 differs). Delete that folder; the official release is then downloaded and checked.	Отправка отклонена. § не соответствует официальному пакету § (SHA256 файла manifest.json отличается). Удалите эту папку, программа сама загрузит и проверит официальный релиз.
+The stick § is not empty (§). The unlock file must be alone on it: use an empty stick, or let Prepare USB stick format it. Nothing was deleted.	Флешка § не пуста (§). Файл разблокировки должен быть единственным. Используйте пустую флешку или отформатируйте её через «Подготовить USB». Ничего не удалено.
+iPhone: Settings > Bluetooth > § (or "BMW NBT"; Check Radxa shows its exact name) > Pair (once). After that CarPlay starts by itself.	На iPhone выберите «Настройки» → Bluetooth → § (или BMW NBT, точное имя показывает «Проверить Radxa») и один раз создайте пару. Затем CarPlay будет запускаться сам.
+More than one USB stick or memory card in this laptop (§): take out all but the one for the car, then try again. Nothing was erased.	Подключено несколько флешек или карт памяти (§). Оставьте только носитель для автомобиля и повторите попытку. Данные не стёрты.
+No connection to the customer's car link at §: is its window open, the VPN on at both ends, the ENET cable in and the ignition on?	Нет связи с car-link клиента по адресу §. Проверьте, что окно car-link открыто, VPN включён с обеих сторон, кабель ENET подключён, зажигание включено.
+NBT CarPlay § by esysmax (esysmax.com): hardware report for our own CarPlay on NBT EVO (in the works, NOT TESTED in a car yet)	NBT CarPlay § от esysmax (esysmax.com) — отчёт об оборудовании для нашего собственного CarPlay на NBT EVO (в разработке, в автомобиле ещё НЕ ПРОВЕРЕН)
+The head unit did not give its software version (§). Nothing was opened. Ignition on, iDrive fully started, then click again.	ГУ не сообщило версию ПО (§). Ничего не открыто. Включите зажигание, дождитесь полного запуска iDrive и нажмите ещё раз.
+Payload damaged: the downloaded § is not the official release (sha256 differs). Nothing was sent to the car; try again later.	Загруженный файл § не прошёл проверку SHA256. Данные не отправлены. Повторите позже.
+The stick § is §: the CIC reads only FAT32. Click Prepare CIC stick (it formats it for you), or format it yourself as FAT32.	На флешке § используется §, а CIC читает только FAT32. Нажмите «Подготовить USB для CIC» (программа отформатирует флешку) или отформатируйте её в FAT32 вручную.
+The stick § is §: the NBT reads only FAT32. Click Prepare USB stick (it formats it for you), or format it yourself as FAT32.	Флешка § использует §. NBT читает только FAT32. Нажмите «Подготовить USB» или отформатируйте вручную.
+SD card: more than one card or USB stick is in (§). Leave only the Radxa's card in, then click again. Nothing was erased.	Подключено несколько карт или флешек (§). Оставьте только карту Radxa и нажмите ещё раз. Данные не стёрты.
+the last Set up Radxa ended with error § (setup log above): put the Radxa on the home Wi-Fi and click Set up Radxa again	Настройка Radxa завершилась с ошибкой §. Подключите плату к домашней сети Wi-Fi и повторите настройку.
+All good: plugged into the NBT, pair the iPhone with "§" once (Settings > Bluetooth) and CarPlay starts by itself.	Всё в порядке. Подключите плату к NBT и один раз создайте пару с «§» в настройках Bluetooth iPhone. CarPlay запустится автоматически.
+Payload missing: the § could not be downloaded (internet on?). Or download § from § into Downloads, then run again.§	Не удалось скачать §. Проверьте интернет или сохраните § из § в «Загрузки» и повторите попытку.§
+Wrong Radxa OS image on the SD card: this older one cannot work as the bridge. Flash this one: § Nothing changed.	Устаревший образ Radxa не поддерживает режим моста. Запишите §. Изменений нет.
+not installed with the project's installer (no backup in §): remove it the way it was put on, then click Install	Установлено не установщиком проекта, нет резервной копии §. Удалите тем же способом, которым устанавливали, затем нажмите «Установить».
+No connection: no head unit answered on the ENET cable (looked at §). Cable in, ignition on, iDrive started?	ГУ не ответило по ENET (проверено §). Проверьте кабель, зажигание и запуск iDrive.
+Another Android Auto release is installed: click Install to put § on (the old files are kept as the undo).	Установлена другая версия Android Auto. Нажмите «Установить» для перехода на §. Старые файлы сохранятся для отката.
+it runs hot (§ C): give it air (not in a closed pocket or in the sun); it slows down or stops when too hot	Высокая температура (§ °C). Обеспечьте вентиляцию, не держите плату в закрытом отсеке или на солнце. При перегреве она замедляется или выключается.
+Only the automatic restart did not work (§). Restart it yourself: hold iDrive's on/off button about 30 s.	Не удался только автоматический перезапуск (§). Перезапустите вручную, удерживая кнопку включения iDrive около 30 секунд.
+A head unit opens SSH at §:§, but the login failed: check the root password (the one from the SSH unlock).	SSH доступен на §:§. Вход не выполнен. Проверьте пароль root от разблокировки SSH.
+Could not remove it (§). Turn the ignition off and on, then try again; the backups stay on the head unit.	Не удалось удалить (§). Выключите и включите зажигание, затем повторите попытку. Резервные копии остаются на ГУ.
+SD card: Windows did not open it (§). Take it out, put it in again, then click again. Nothing was erased.	Windows не открыла SD-карту (§). Извлеките карту, вставьте снова и нажмите ещё раз. Данные не стёрты.
+SD card: writing stopped (§). Card out and in again and click again; the same again: use another card.	Запись SD-карты прервана (§). Извлеките карту, вставьте снова и нажмите ещё раз. Если не помогло, используйте другую карту.
+The installer stopped (§): §. Click Uninstall to put back what it changed, then restart the head unit.	Установщик остановлен (§) — §. Нажмите «Удалить», чтобы вернуть изменённые файлы, затем перезагрузите ГУ.
+SD card: writing the Wi-Fi stopped (§). Take it out, put it in again, then click Only add the Wi-Fi.	Запись настроек Wi-Fi прервана (§). Извлеките карту, вставьте снова и нажмите «Только добавить Wi-Fi».
+Payload damaged: the downloaded § is not the official release (sha256 differs). Nothing was copied.	Загруженный файл § не прошёл проверку SHA256. Ничего не скопировано.
+Removed § from the stick: it was the certificate inside the project's download, which is not yours.	С флешки удалён чужой сертификат или ключ §.
+Read back: § of § files are right. Click Uninstall, restart the head unit, then click Install again.	После записи совпало § из § файлов. Удалите приложение, перезапустите ГУ и повторите установку.
+The Radxa (§) is finishing by itself and restarts in about 1 minute as the car Wi-Fi "NBT-CarPlay".	Radxa (§) завершает настройку. Примерно через минуту плата перезапустится как сеть автомобиля «NBT-CarPlay».
+SD card: Windows did not open it for writing (§). Is its little lock switch on? Nothing was erased.	Windows не открыла SD-карту для записи (§). Проверьте переключатель защиты от записи. Данные не стёрты.
+Different from before (CarPlay saves its own settings and pairing; an update changes its files): §	Отличия от исходного состояния (CarPlay сохраняет настройки и сопряжения, обновления меняют файлы) — §
+NBT CarPlay § by esysmax (esysmax.com) - §  (free; experimental, own risk; car parked, charger on)	NBT CarPlay § от esysmax (esysmax.com) — § (бесплатно, экспериментально, на свой риск, только на стоянке с подключённым зарядным устройством)
+USB stick: Windows could not make it empty (§). Take it out, put it in again, then click again.	Windows не удалось очистить флешку (§). Переподключите её и повторите попытку.
+certificate is on it (§ + §, PEM). This app has none and never gives one. Choose your two files	сертификата ГУ (§ и §, PEM). Укажите свои файлы
+The package did not unpack on the head unit (§). Nothing was installed: click Install again.	Не удалось распаковать пакет на ГУ (§). Установка не выполнена. Снова нажмите «Установить».
+Port § did not take these passwords, but the USB stick's SSH answers on port 31: using that.	Порт § отклонил пароли. Используется SSH с флешки на порту 31.
+The board's system lacks: § (flash the Radxa OS image linked in step 1). Nothing set up yet.	В системе платы нет §. Запишите образ Radxa OS из шага 1. Настройка ещё не выполнялась.
+Refused: slot § is the one running now (no fallback). Pick the other slot, or add --force.	Операция отклонена. Слот § сейчас активен, запасного не останется. Выберите другой слот или добавьте --force.
+In the car: ignition on, wait until the CIC has fully started, then put the stick into §.	Включите зажигание, дождитесь запуска CIC и вставьте флешку в §.
+Could not install avahi-utils: the Radxa needs internet for this one step (home Wi-Fi). §	Не удалось установить avahi-utils. Проверьте интернет на Radxa. §
+A wireless CarPlay file on the head unit is damaged (§): click Install on its row again.	Повреждён файл беспроводного CarPlay на ГУ — §. Переустановите приложение.
+Payload missing: § has no payload folder (use the Python release zip, not the .exe one)	В архиве § нет папки payload. Используйте архив релиза Python, а не версию с EXE.
+CarPlay is switched off (file §/carplay.off): uninstall + install, or delete that file	CarPlay отключён файлом §/carplay.off. Переустановите приложение или удалите этот файл.
+wireless installed §: § files, read back and right. It does not start with the car yet.	Беспроводной режим § установлен. Проверено файлов — §. Автозапуск пока выключен.
+Not opened: §. Its file would stop this head unit from starting. Nothing was changed.	Утилита не открыта — §. Её файл помешал бы запуску этого ГУ. Изменений нет.
+This step works on the unlock stick's SSH (port 31); the head unit answers on port §.	Для этого шага нужен SSH с флешки на порту 31. Сейчас используется порт §.
+Unsupported head unit: § not found. Only the original NBT (iDrive 4, not EVO) works.	ГУ не поддерживается. Не найден компонент §. Подходит только оригинальный NBT (iDrive 4, не EVO).
+CarPlay Advanced Settings is installed. Only the automatic restart did not work (§).	Расширенные настройки CarPlay установлены. Автоперезапуск не удался (§).
+Payload missing: the § could not be downloaded (internet on?). Nothing was copied.	Не удалось скачать §. Проверьте интернет. Ничего не скопировано.
+Read back: § of § files are right. Restart the head unit, then click Install again.	После записи совпало § из § файлов. Перезапустите ГУ и повторите попытку.
+Payload missing: § (§). Put the 'payload' folder from the release next to this exe.	Не найден пакет § (§). Поместите папку payload из релиза рядом с EXE.
+ok      iDrive 5, software §, known to the project (checked by hash): full install	iDrive 5, ПО § распознано по хешу. Полная установка.
+Bavarian SSH Client § by its author (ssh.bavarian-aa.uk): checked, unchanged, in §	Bavarian SSH Client § (ssh.bavarian-aa.uk) проверен и не изменён — §
+NBT EVO head unit: CarPlay Advanced Settings § (nbtevo-carplay-advanced by st1ng)	ГУ NBT EVO — расширенные настройки CarPlay §
+files differ from § (another version, or damaged): click Uninstall, then Install	Файлы отличаются от §. Возможны повреждения или другая версия. Удалите приложение и установите заново.
+Apple CarPlay: § of § files there (the release file is not on this PC to compare)	Apple CarPlay — найдено § из § файлов. На ПК нет релиза для сравнения.
+Not enough space on the head unit: § MB free, 16 MB needed. Nothing was written.	Недостаточно места на ГУ. Свободно § МБ, требуется 16 МБ. Записи не было.
+Not enough free space on the head unit: § MB, 70 MB needed. Nothing was changed.	Мало места на ГУ. Свободно § МБ, требуется 70 МБ. Изменений нет.
+Not enough space on the head unit: § MB free, 8 MB needed. Nothing was written.	Мало места на ГУ. Свободно § МБ, требуется 8 МБ. Записи не было.
+Android Auto: § of § files there (the release file is not on this PC to compare)	Android Auto — найдено § из § файлов. На ПК нет релиза для сравнения.
+Android Auto § is already installed: nothing to do. Media/Radio > Android Auto.	Android Auto § уже установлен, действия не требуются. Откройте «Медиа/Радио» → Android Auto.
+Logs on the head unit: § MB (kept under ~20 MB, old ones deleted by themselves)	Журналы на ГУ — § МБ. Старые файлы удаляются автоматически, предел около 20 МБ.
+The head unit reads § after the write, not 1. NOT stored: it keeps its setting.	После записи ГУ вернуло § вместо 1. Настройка не сохранена.
+myNBT Apps Manager by Kammelleon: the copy already here (it updates itself): §	myNBT Apps Manager от Kammelleon уже установлен и обновляется автоматически — §
+Reading the head unit's software version through the gateway § (read only) ...	Чтение версии ПО ГУ через § без записи…
+Not enough space on the head unit: § MB free, § MB needed. Nothing was written.	Мало места на ГУ. Свободно § МБ, требуется § МБ. Записи не было.
+The project's page lists the CIC software it knows: §/blob/main/cpl/README.md	Список поддерживаемых версий ПО CIC — §/blob/main/cpl/README.md
+note    iDrive 5 software the project does not list yet (HmiMain3D sha256 §):	Проект пока не указывает эту версию ПО iDrive 5 (SHA256 HmiMain3D — §).
+SD card: cannot read it (§). Take it out, put it in again, then click again.	Не удалось прочитать SD-карту (§). Извлеките карту, вставьте снова и нажмите ещё раз.
+Then: stick out, phone in with a data cable, Multimedia > Android Auto > §.	Извлеките флешку, подключите телефон кабелем передачи данных и выберите «Мультимедиа» → Android Auto → §.
+slot § is new or its first start failed: reboot, keep ignition on 2 minutes	Слот § новый или не запустился. Перезапустите ГУ и оставьте зажигание включённым на 2 минуты.
+Read-back mismatch: §. It does not start with the car; click Install again.	Прочитанные данные не совпадают — §. Автозапуск отключён. Снова нажмите «Установить».
+Could not remove Apple CarPlay (§): §. Restart the head unit and try again.	Не удалось удалить Apple CarPlay (§) — §. Перезапустите ГУ и повторите попытку.
+The copy on the stick (§) is not the same as the file: try another stick.	Копия на флешке (§) отличается от оригинала. Попробуйте другую флешку.
+EntryNav2 head unit: Android Auto § (EntryNav2-Android-Auto by Jiraiya43)	ГУ EntryNav2 — Android Auto § (EntryNav2-Android-Auto от Jiraiya43)
+Payload damaged: the Android Auto package §. Nothing was sent to the car.	Пакет Android Auto повреждён — §. В автомобиль ничего не отправлено.
+Refused, nothing sent: the payload wants to write outside its folders (§)	Отправка отклонена. Попытка записи за пределы папок пакета (§)
+Stick ready: § (read back, same bytes). Take it out the safe way (Eject).	Флешка готова — §. Содержимое проверено чтением. Используйте безопасное извлечение.
+Apple CarPlay is installed. Only the automatic restart did not work (§).	Apple CarPlay установлен. Не удалось перезапустить автоматически (§).
+USB stick: § would be erased. Add --format to do it. Nothing was erased.	Будут стёрты данные с §. Требуется --format. Данные не стёрты.
+EntryNav2 head unit: Apple CarPlay § (EntryNav2-CarPlay by Oğuz Karcan)	ГУ EntryNav2 — Apple CarPlay § (EntryNav2-CarPlay от Oğuz Karcan)
+Refused, nothing sent: the package lists a file outside its folders (§)	Отправка отклонена. Недопустимый путь в списке файлов — §
+Android Auto is installed. Only the automatic restart did not work (§).	Android Auto установлен. Автоперезапуск не удался (§).
+mgu Store installer (§) by Robert Nisipeanu and IterioDev: checked, in §	Установщик mgu Store (§) от Robert Nisipeanu и IterioDev проверен. Папка — §
+The unpacked CarPlay files are not right (§): unpacking them again ...	Распакованные файлы CarPlay повреждены (§). Повторная распаковка…
+SD card: § would be erased. Add --format to do it. Nothing was erased.	Будут стёрты данные SD-карты §. Требуется --format. Данные не стёрты.
+More than one Radxa SD card is in this laptop (§): leave only one in.	Подключено несколько карт Radxa (§). Оставьте одну.
+A menu comes up on the CIC: turn the iDrive knob to § and press it.	В меню CIC выберите контроллером iDrive пункт § и нажмите на контроллер.
+Copy failed (§): §. Restart the head unit, then click Install again.	Ошибка копирования (§) — §. Перезагрузите ГУ и снова нажмите «Установить».
+The head unit answers now (SSH at §:§): click the same button again.	ГУ теперь отвечает (SSH на §:§). Снова нажмите ту же кнопку.
+CarPlay is installed. Only the automatic reboot did not work (§).	CarPlay установлен. Ошибка автоматического перезапуска (§).
+Downloading the official § § from the project's GitHub release...	Загрузка официальной версии § § из релизов GitHub…
+files differ from § (another version, or damaged): click Install	Файлы отличаются от §. Возможны повреждения или другая версия. Нажмите «Установить».
+MGU-SSH § by cauliflowermossgrape: its own program, checked, in §	MGU-SSH § от cauliflowermossgrape проверен. Папка — §
+NBT-Evo SSH Unlocker by Xayanix (§): its own files, checked, in §	NBT-Evo SSH Unlocker от Xayanix (§). Проверенные файлы в папке §
+Refused, nothing sent (outside our folders or odd characters): §	Отправка отклонена. Путь вне разрешённой папки — §
+Found SSH at § but user rock did not log in (password changed?).	SSH найден по адресу §, но пользователь rock не вошёл. Проверьте пароль.
+The installer's rehearsal stopped (§): §. Nothing was installed.	Пробный запуск установщика остановлен (§) — §. Изменений нет.
+The uninstaller's rehearsal stopped (§): §. Nothing was changed.	Пробный запуск удаления остановлен (§) — §. Изменений нет.
+More than one USB stick (§): leave only the one for the car in.	Подключено несколько флешек (§). Оставьте только флешку для автомобиля.
+Read-back mismatch: slot § start file. Click the button again.	Не совпадает файл запуска слота §. Повторите нажатие.
+install § and /opt/carplay (every changed file backed up in §)	Установка § и /opt/carplay. Резервные копии изменяемых файлов сохраняются в §.
+CarPlay Advanced Settings: Not installed: nothing to remove.§	Расширенные настройки CarPlay не установлены. Удалять нечего.§
+Payload missing: the Radxa system could not be downloaded (§)	Не удалось скачать образ Radxa (§). Данные не стёрты.
+Cannot write § (code §): head unit storage full or read-only?	Не удалось записать § (код §). Проверьте свободное место и доступ для записи.
+software § is not the 007.xxx family this tool is made for	Версия ПО § не входит в поддерживаемое семейство 007.xxx
+SD card ready: first start joins "§", turns SSH on, name §.	SD-карта готова. При первом запуске плата подключится к «§», включит SSH и получит имя §.
+Resuming (try § of §) - files already written are kept ...	Продолжение (попытка § из §). Уже записанные файлы сохраняются…
+Could not copy § from the head unit. Nothing was written.	Не удалось скопировать § с ГУ. Записи не было.
+USB stick ready: § is a normal empty stick again (FAT32§).	Флешка § восстановлена и пуста (FAT32§).
+Refused, nothing copied: odd file name in the package: §	Копирование отклонено из-за недопустимого имени файла §
+myNBT Apps Manager § by Kammelleon: checked, unchanged: §	myNBT Apps Manager § от Kammelleon проверен и не изменён — §
+ID6 Apps § by CalgonDD: its own installer, checked, in §	ID6 Apps § от CalgonDD. Проверенный установщик в папке §
+No connection to §:§ (§). Cable, IP address and ignition?	Нет соединения с §:§ (§). Проверьте кабель, зажигание и запуск iDrive.
+Refused, nothing sent: odd file name in the package: §	Отправка отклонена. Недопустимое имя файла — §
+NBT EVO head unit: Android Auto § (NBT-AAD by nanaisu)	ГУ NBT EVO — Android Auto § (NBT-AAD от nanaisu)
+EntryNav2 head unit: § § by CallMeLewis (EntryNav-Apps)§	ГУ EntryNav2 — § § от CallMeLewis (EntryNav-Apps)§
+Payload damaged: the Radxa system does not unpack (§)	Не удалось распаковать образ Radxa (§).
+Apple CarPlay § is already installed: nothing to do.	Apple CarPlay § уже установлен. Дополнительные действия не нужны.
+Removed. Only the automatic reboot did not work (§).	Удалено. Ошибка автоматической перезагрузки (§).
+Formatting the stick § as FAT32 (this erases it)...	Форматирование § в FAT32 с удалением всех данных…
+Could not save it (§); it will ask again next time.	Не удалось сохранить (§). При следующем входе потребуется пароль.
+Payload damaged: § is not in §. Nothing was copied.	В пакете отсутствует § из §. Ничего не скопировано.
+This car cannot run it (§). Nothing was installed.	Автомобиль несовместим (§). Установка не выполнена.
+Done. Only the automatic restart did not work (§).	Готово. Ошибка автоперезапуска (§).
+Package CarPlay Advanced Settings §, § plugin files	Пакет расширенных настроек CarPlay §, файлов плагина — §
+Stick ready: §. Take it out the safe way (Eject).	Флешка готова (§). Используйте безопасное извлечение.
+Refused, nothing sent: odd file in the package: §	Отправка отклонена. Недопустимый файл в пакете — §
+Package EntryNav2 Apple CarPlay §, § package files	Пакет EntryNav2 Apple CarPlay §, файлов — §
+EntryNav2 head unit: remove § (its settings stay)	ГУ EntryNav2 — удаление § с сохранением настроек
+Payload damaged: MGU-SSH/MGU-SSH.exe is not in §.	В пакете § отсутствует MGU-SSH/MGU-SSH.exe.
+Package EntryNav2 Android Auto §, § package files	Пакет EntryNav2 Android Auto §, файлов — §
+No head unit yet (looked at §), trying again ...	ГУ пока не найдено (проверено §). Повторный поиск…
+Payload damaged: § (download the release again)	Повреждён файл пакета §. Повторите загрузку релиза.
+Logged in with none of the § saved password(s).	Ни один из сохранённых паролей (§) не подошёл.
+Payload damaged: its start script is not in §.	В пакете отсутствует сценарий запуска §.
+CarPlay software: §; CarPlay Wi-Fi settings: §	ПО CarPlay — §. Настройки Wi-Fi CarPlay — §
+("§" did not start: the plain shell answered)	(«§» не запущено, проверяется другой вариант)
+Payload damaged: § holds no Windows program.	Пакет § не содержит программы Windows.
+Payload damaged: odd file name in the zip: §	В ZIP недопустимое имя файла — §
+The § found on this PC is not that release.	Найденный на ПК файл § не соответствует требуемой версии.
+saved   § head unit files as they are now: §	Сохранено исходных файлов ГУ — §. Папка — §
+NBT EVO head unit: HUD Plus § by LeongKY: §	ГУ NBT EVO — HUD Plus § от LeongKY, операция — §
+All § CarPlay files are exactly as before.	Все файлы CarPlay (§) совпадают с исходными.
+copy    § (§ KB) to the head unit's memory	Копирование § (§ КБ) в память ГУ
+the head unit refused the reset (7F 11 §)	ГУ отклонило перезапуск (7F 11 §)
+Your § already on the stick (§ + §) stays.	Ваши файлы § на флешке (§ и §) сохранены.
+Apple CarPlay: § of § files are those of §	Apple CarPlay — § из § файлов соответствуют версии §
+send    the installer and § plugin files	Отправка установщика и файлов плагина (§)
+Cannot write §: § (card write-protected?)	Не удалось записать § — §. Проверьте защиту карты от записи.
+"§" did not work (the head unit said "§")	Команда «§» не выполнена. Ответ ГУ — §
+Apple CarPlay §: all § files as released	Apple CarPlay § — все файлы (§) совпадают с релизом
+Android Auto: § of § files are those of §	Android Auto — § из § файлов соответствуют версии §
+Android Auto §: all § files as released	Android Auto § — все файлы (§) совпадают с релизом
+Payload damaged: bad manifest entry § §	Неверная запись манифеста — § §
+cannot write §: §. Nothing was changed.	Не удалось записать § — §. Изменений нет.
+send    § files and the install steps	Отправка файлов (§) и инструкций установки
+HUD Plus said: § Nothing was changed.	Ответ HUD Plus — §. Изменений нет.
+unexpected answer from the gateway: §	Неожиданный ответ шлюза — §
+cannot save §: §. Nothing was written.	Не удалось сохранить § — §. Записи не было.
+Refused, nothing sent: § is outside §	Отправка отклонена. § находится вне §
+ok      § files unpacked and checked	Распаковано и проверено файлов — §
+Payload damaged: § is not a zip (§)	Повреждён пакет. § не является ZIP (§)
+Payload damaged: manifest.json (§)	Повреждён manifest.json (§)
+Installing into slot § (running: §)	Установка в слот § (активен §)
+Payload damaged: plugin/§ missing	Отсутствует plugin/§
+could not open the card writer: §	Не удалось запустить запись карты — §
+Windows gave no random numbers: §	Windows не предоставила случайные данные — §
+Downloaded and checked: sha256 §	Загружено и проверено. SHA256 §
+EntryNav2 head unit, software §	ГУ EntryNav2, ПО §
+removed §, § and its settings (§)	Удалены §, § и настройки (§)
+does not match its own list (§)	несовпадение со списком файлов (§)
+could not open the installer: §	Не удалось открыть установщик — §
+iDrive controller in CarPlay: §	Контроллер iDrive в CarPlay — §
+NBT CarPlay § connection report	NBT CarPlay § — отчёт о подключении
+Unlock file § (§ bytes, sha256 §)	Файл разблокировки § (§ байт, SHA256 §)
+wireless not possible here (§)	Беспроводной режим недоступен (§)
+Payload damaged: § is not in §.	Пакет повреждён. § отсутствует в §.
+remove § (not in this package)	Удаление § (нет в этом пакете)
+Unpacked § CarPlay files from §	Распаковано файлов CarPlay — § из §
+NBT CarPlay § head unit report	NBT CarPlay § — отчёт ГУ
+NBT EVO head unit: HUD Plus §	ГУ NBT EVO — HUD Plus §
+would run as administrator: §	Запуск от администратора — §
+(could not read the offer: §)	(не удалось прочитать предложение — §)
+invalid HSFZ frame length (§)	Неверная длина кадра HSFZ (§)
+Copy of the CarPlay folder: §	Копия папки CarPlay — §
+CarPlay Advanced Settings: §	Расширенные настройки CarPlay — §
+cannot reach the gateway §: §	Шлюз § недоступен — §
+Reboot through the gateway §	Перезагрузка через шлюз §
+Formatted § (FAT32, empty).	Носитель § отформатирован в FAT32 и пуст.
+SSH settings § of § accepted	Принят вариант настроек SSH § из §
+The installer stopped (§): §	Установщик остановлен (§) — §
+Payload damaged: § missing	В повреждённом пакете нет §
+could not open the tool: §	Не удалось открыть утилиту — §
+Root's key from MGU-SSH: §	Ключ root из MGU-SSH — §
+The CIC's own report (§):	Отчёт CIC (§)
+ok      § files read back	Проверено файлов после записи — §
+could not open MGU-SSH: §	Не удалось открыть MGU-SSH — §
+Found the head unit at §:§	ГУ найдено на §:§
+Cannot open the stick §: §	Не удалось открыть флешку § — §
+AAPlugin § by josemalm32	AAPlugin § от josemalm32
+ok      space: § MB free	Свободно § МБ
+Payload damaged: § twice	В пакете дважды указан путь §
+Controller log: §; link=§	Журнал контроллера — §, связь — §
+EntryNav2 head unit: § §	ГУ EntryNav2 — § §
+SSH handshake failed: §	Сбой согласования SSH — §
+Slot §: controller fix §	Слот §. Исправление контроллера — §
+link or special file §	ссылка или специальный файл §
+The install stopped: §	Установка остановлена — §
+Could not remove it: §	Не удалось удалить — §
+Android Auto removed§.	Android Auto удалён§.
+nbt_reset failed (§): §	Ошибка nbt_reset (§) — §
+Payload damaged: § (§)	Пакет повреждён — § (§)
+Your § copied as § + §.	Ваши файлы § скопированы как § и §.
+Payload missing: § (§)	Не найден файл пакета § (§)
+Read-back mismatch: §	Прочитанные данные не совпадают — §
+bad gateway address §	Неверный адрес шлюза §
+Command failed (§): §	Ошибка команды (§) — §
+Could not format §: §	Не удалось отформатировать § — §
+reboot failed (§): §	Ошибка перезагрузки (§) — §
+appreset failed (§)	Ошибка appreset (§)
+Head unit SSH key §	Ключ SSH головного устройства §
+Wireless CarPlay: §	Беспроводной CarPlay — §
+card Downloading §%	Загрузка образа SD-карты — §%
+Payload damaged: §	Пакет повреждён — §
+Service running: §	Служба запущена — §
+cannot be read (§)	ошибка чтения (§)
+could not open §: §	Не удалось открыть § — §
+Could not remove §	Не удалось удалить §
+restart failed (§)	Ошибка перезапуска (§)
+Cannot remove §: §	Не удалось удалить § — §
+Software parts: §	Компоненты ПО — §
+SSH §@§:§ connected	SSH §@§:§ подключён
+Package §, § files	Пакет §, файлов — §
+Cannot write §: §	Не удалось записать § — §
+cannot write §: §	Не удалось записать § — §
+is not a zip (§)	не является ZIP (§)
+Restart guard: §	Защита от перезапусков — §
+unknown option §	Неизвестный параметр §
+What it means: §	Пояснение — §
+Radxa found at §	Radxa найдена по адресу §
+card Checking §%	Проверка SD-карты — §%
+Cannot read §: §	Не удалось прочитать § — §
+cannot read §: §	Не удалось прочитать § — §
+cannot save §: §	Не удалось сохранить § — §
+cannot make §: §	Не удалось создать § — §
+Refused read: §	Чтение отклонено — §
+Bad address §: §	Неверный адрес § — §
+Slot § complete	Слот § готов
+cannot open §: §	Не удалось открыть § — §
+card Writing §%	Запись на SD-карту — §%
+install § and §	Установка § и §
+write § § bytes	Запись § § байт
+ERROR CODE: E§	Код ошибки — E§
+(no answer: §)	(нет ответа — §)
+same § § bytes	Без изменений § § байт
+installed, §	установлено, версия §
+would run: §	Команда запуска — §
+copy § (§ KB)	Копирование § (§ КБ)
+software §	ПО §
+warning: §	Предупреждение — §
+Radxa at §	Адрес Radxa — §
+(trying §)	(попытка — §)
+System: §	Система — §
+removed §	Удалено §
+Loader: §	Загрузчик — §
+has no §	отсутствует §
+Slot §: §	Слот § — §
+Saved: §	Сохранено — §
+Error: §	Ошибка — §
+Took § s	Затрачено § с
+Board: §	Плата — §
+card § §%	SD-карта — § §%
+note: §	Примечание — §
+same  §	Без изменений §
+copy §	Копирование §
+same §	Без изменений §
+§ (node §: no hu-intel and no hu-omap board seen). Nothing was written. Wait until iDrive has fully started (about 2 minutes after the ignition), then try again. Still this? Click Reboot head unit, wait 2 minutes, then click Check.	§ (узел §, не найдены платы hu-intel и hu-omap). Записи не было. Дождитесь полного запуска iDrive (около 2 минут после включения зажигания) и повторите попытку. Если не помогло, нажмите «Перезагрузить ГУ», подождите 2 минуты и нажмите «Проверить».
+§ (its iDrive 5 / 6 menu folder is not there; most likely iDrive 4, software 001.xxx). The NBT EVO apps here need iDrive 5 or 6, so there is nothing for this head unit yet. Nothing was written.	§ (нет каталога меню iDrive 5/6, вероятно, это iDrive 4 с ПО 001.xxx). Приложениям NBT EVO нужен iDrive 5 или 6, поэтому для этого ГУ пока ничего нет. Записи не было.
+§ (the laptop has § from it, a plain cable gives 169.254.x.x) and no head unit answered there (looked at §). Use a plain ENET cable: the laptop's network port straight to the car's OBD port.	§ (адрес ноутбука §, при прямом подключении 169.254.x.x). ГУ не ответило (§). Подключите ноутбук к OBD напрямую по ENET.
+§ is a PEM text file: CarPlay reads identity.pk8 as DER. Convert it once with openssl pkcs8 -topk8 -nocrypt -outform DER -in § -out identity.pk8, then choose that file. Nothing was copied.	§ — текст PEM. Для CarPlay нужен identity.pk8 в формате DER. Команда преобразования — openssl pkcs8 -topk8 -nocrypt -outform DER -in § -out identity.pk8. Затем выберите полученный файл. Ничего не скопировано.
+§ and § do not belong together, so the iPhone would never connect. Choose the certificate.p7b and identity.pk8 of the same MFi identity. Nothing was copied.	Файлы § и § не образуют пару, поэтому iPhone не подключится. Выберите certificate.p7b и identity.pk8 от одного и того же комплекта MFi. Ничего не скопировано.
+§: the link dropped while HUD Plus was working on the head unit. It finishes or puts everything back by itself. Wait 2 minutes, then click Install again.	§ — связь прервалась во время работы HUD Plus на ГУ. Он сам завершит работу или вернёт всё как было. Не выключайте ГУ, подождите 2 минуты и снова нажмите «Установить».
+§ not found: if the controller or picture fails, click Reboot head unit once; still the same: this head unit lacks a part CarPlay needs, click Remove	Не найден компонент §. При сбоях контроллера или изображения перезапустите ГУ. Если не помогло, удалите приложение.
+§. Click Install at "CarPlay + Android Auto" for the version this app brings, restart the head unit, then click the same button again.	§. Нажмите «Установить» у CarPlay + Android Auto, чтобы получить версию из этой программы, перезагрузите ГУ и снова нажмите ту же кнопку.
+§ is not running: take the Radxa's power off, on again, wait 1 minute, click Check Radxa; still the same: click Set up Radxa again	Служба § не запущена. Переподключите питание Radxa, через минуту нажмите «Проверить Radxa». При повторении снова выполните настройку.
+§ is bigger than 32 GB: Windows cannot format it as FAT32. Use a USB stick of 32 GB or less. Nothing was erased.	Ёмкость § больше 32 ГБ, Windows не может отформатировать её в FAT32. Используйте флешку до 32 ГБ. Данные не стёрты.
+§ is not an NBT software-update file. Leave the file box empty to use the built-in one. Nothing was copied.	§ не является файлом обновления ПО NBT. Оставьте поле файла пустым, чтобы использовать встроенный. Ничего не скопировано.
+§ is not a Radxa ZERO 3W: nothing changed. (Sure it is the right board? Give its address with --host.)	§ не является Radxa ZERO 3W. Изменений нет. Если это нужная плата, укажите её адрес через --host.
+§: a copy of this CIC's software. Never post its fs0.img: it holds your car's and your own data.	§ — копия ПО CIC. Не публикуйте fs0.img, в нём личные данные и данные автомобиля.
+§: Windows shows no drive on it (the Radxa's system?). Making it a normal empty stick again.	§ — Windows не видит на носителе диска (возможно, на нём система Radxa). Восстановление обычной пустой флешки.
+§ is not a PEM private key (-----BEGIN ... PRIVATE KEY-----). Nothing was copied.	§ не является закрытым ключом PEM (-----BEGIN … PRIVATE KEY-----).
+§ was not installed: § The app's own installer puts everything back when it stops.	Установка § не выполнена — §. При остановке установщик приложения возвращает всё как было.
+§: SSH answers only on port 31, and this fix closes port 31. Nothing was changed.	§ — SSH отвечает только на порту 31, а это исправление закрывает порт 31. Сначала включите постоянный SSH. Изменений нет.
+§ is not a PEM certificate (-----BEGIN CERTIFICATE-----). Nothing was copied.	§ не является сертификатом PEM (-----BEGIN CERTIFICATE-----).
+§ is not an identity.pk8 (an unencrypted DER PKCS#8 key). Nothing was copied.	§ не соответствует формату identity.pk8 (незашифрованный DER PKCS#8).
+§: this CIC's software is not known to § yet. Nothing was changed in the car.	§ — версия ПО CIC пока неизвестна §. Изменений в автомобиле нет.
+§ it shows §, the one given is §. Login stopped before the password was sent.	§ Получен ключ §, указан §. Вход остановлен до отправки пароля.
+§ has no before.txt: this card already started once. Click Make SD card.	На § нет before.txt. Карта уже запускалась. Создайте её заново.
+§ (the package did not unpack whole on the head unit: § of § files OK)	§ (распаковано § из § файлов)
+§ cannot be installed on this head unit yet: § Nothing was installed.	Пока нельзя установить § на это ГУ — §
+§ is not a certificate.p7b (a DER PKCS#7 file). Nothing was copied.	§ не соответствует формату certificate.p7b (DER PKCS#7).
+§: the head unit did not take the change. Click the button again.	§ — ГУ не приняло изменение. Нажмите кнопку ещё раз.
+§: § is not the unlock file's own entry. Nothing was changed.	§ — запись § не принадлежит файлу разблокировки. Изменений нет.
+§: the unlock file is active already. Nothing was changed.	§ — файл разблокировки уже активен. Изменений нет.
+§. Maybe not stored: click Make SSH permanent again.	§. Возможно, настройка не сохранилась. Ещё раз нажмите «Постоянный SSH».
+§ copied, unchanged: § files, read back, same bytes.	§ скопировано без изменений. Проверено файлов — §. Данные совпадают.
+§ is installed. After the restart: My Vehicle > §.	Приложение § установлено. После перезапуска откройте «Мой автомобиль» → §.
+§ (the package did not unpack on the head unit)	§ (пакет не распакован на ГУ)
+§. NOT stored: the head unit keeps its setting.	§. Не сохранено. Настройка ГУ не изменилась.
+§ Only the automatic restart did not work (§).	§ Автоматический перезапуск не удался (§).
+§ of § app packages are on this PC, checked.	На ПК доступно § из § пакетов приложений.
+§. No SSH settings matched the head unit:	§. Ни один вариант настроек SSH не подошёл для ГУ.
+§ of § files unchanged, not written again	Файлы без изменений (§ из §) не перезаписаны
+§ (the upload of § arrived different)	§ (данные § изменились при передаче)
+§: Not installed: nothing to remove.	§ не установлено. Удалять нечего.
+§: trying other SSH settings (§ of §)	§ — проверка других настроек SSH (§ из §)
+§ is not a USB stick on this laptop	§ не является USB-накопителем этого ноутбука.
+§ (the package arrived incomplete)	§ (пакет передан не полностью)
+§ (node §, §). Nothing was written.	§ (узел §, §). Изменений нет.
+§ (the answers are in Details)	§ (ответы в подробностях)
+§: § log files from the CIC.	§ — файлов журнала CIC: §
+§ (SSH handshake timed out)	§ (истекло время согласования SSH)
+§ Nothing was installed.	§ Установка не выполнена.
+§. Nothing was written.	§. Записи не было.
+§ Nothing was changed.	§ Изменений нет.
+§ (no readable offer)	§ (предложение не читается)
+§ log files saved: §	Сохранено журналов — §. Путь — §
+§ was not removed: §	Не удалось удалить § — §
+§ (laptop address §)	§ (адрес ноутбука §)
+§ (no exit status)	§ (нет кода завершения)
+§ needs a value	Для § требуется значение
+§ (timeout: §)	§ (время ожидания истекло — §)
+§ (login: §)	§ (вход — §)
+§ (send: §)	§ (отправка — §)
+the car's Apple chip read went wrong (known bug, fixed in a newer CarPlay build): click Install again with the newest version of this app, then Reboot head unit	Сбой чтения чипа Apple в автомобиле (известная ошибка, исправлена в новой сборке CarPlay). Снова нажмите «Установить» в последней версии этой программы, затем «Перезагрузить ГУ».
+USB errors on the cable: use a short, good data cable straight into the armrest USB port (no hub, no extension). Owners' 1 m cables kept dropping where a 20 cm one did not	Ошибки USB. Используйте короткий кабель передачи данных напрямую в USB подлокотника без удлинителей и концентраторов. Попробуйте кабель 20 см вместо метрового.
+the iPhone drops right after the car offers 1 A: iDrive > CarPlay / Android Auto > Advanced > tick 'Charge iPhone with 500 mA instead of 1 A', plug in again	iPhone отключается при токе 1 А. В iDrive → CarPlay / Android Auto → Advanced включите Charge iPhone with 500 mA instead of 1 A и переподключите телефон.
+the iPhone did not offer CarPlay: iPhone unlocked, Screen Time allows CarPlay, restart the iPhone once	iPhone не предложил CarPlay. Разблокируйте телефон, разрешите CarPlay в настройках экранного времени и перезагрузите iPhone.
+tap Trust on the iPhone and enter its code (keep it unlocked while connecting)	Нажмите «Доверять» на iPhone и введите код. Не блокируйте экран до подключения.
+the device on the NBT's USB port did not offer Android Auto: take out USB sticks; the phone must be unlocked when you plug it in and have Android Auto (built in, or from the Play Store)	Устройство USB не поддерживает Android Auto. Извлеките флешки и подключите разблокированный телефон с Android Auto.
+the phone's Android Auto refused the car: update Android Auto and Google Play services on the phone (Play Store), restart the phone, plug in again	Android Auto отклонил автомобиль. Обновите Android Auto и сервисы Google Play, перезагрузите телефон и подключите снова.
+USB errors on the cable: use a short, good data cable straight into the armrest USB port (no hub, no extension)	Ошибки USB. Подключите короткий кабель передачи данных напрямую к USB подлокотника, без удлинителей и концентраторов.
+the phone never answered Android Auto (stuck at 'version exchange'): unlock the phone and answer every Android Auto question on its screen; in the phone's Android Auto settings turn on 'Add new cars to Android Auto' and remove this car under 'Previously connected cars'; force-stop Android Auto (Settings > Apps > Android Auto) or restart the phone, plug in again; still stuck: another short data cable	Нет ответа при согласовании версии Android Auto. Разблокируйте телефон и подтвердите запросы. Разрешите новые автомобили, удалите этот автомобиль из списка подключённых ранее, перезапустите Android Auto или телефон и подключите снова. При повторении смените кабель.
+the phone stopped at Android Auto's secure handshake: check the date and time in iDrive, update Android Auto and Google Play services on the phone, plug in again	Ошибка защищённого соединения Android Auto. Проверьте дату и время iDrive, обновите Android Auto и сервисы Google Play и подключите телефон снова.
+the phone stopped answering three times in a row: unplug it, force-stop Android Auto on the phone or restart the phone, plug in again; still the same: another short data cable	Телефон трижды не ответил. Отключите его, остановите Android Auto или перезагрузите телефон, подключите снова. При повторении смените кабель.
+the iDrive controller part could not open the head unit's controller link (so no controller and no sound source in MEDIA): reboot the head unit once; still the same: click Remove, reboot, then Install again	Нет связи контроллера iDrive с ГУ и источника звука в «Медиа». Перезапустите ГУ. Если не помогло, удалите приложение, перезапустите ГУ и установите приложение заново.
+another add-on already holds the iDrive controller (an older Android Auto / NbtAad install): uninstall it, then reboot the head unit	Контроллер iDrive занят другим дополнением (старый Android Auto или NbtAad). Удалите его и перезапустите ГУ.
+the iDrive controller does not reach CarPlay (older NBT software; this also hides CarPlay's sound in MEDIA): click Fix iDrive controller	На старом ПО NBT контроллер iDrive не управляет CarPlay и в «Медиа» нет звука. Выберите «Контроллер iDrive» → «Исправить».
+the iDrive controller still does not reach CarPlay with the older-software setting: reboot the head unit once; still the same: click Remove, reboot, then Install again	Контроллер iDrive по-прежнему не работает в CarPlay. Перезапустите ГУ. Если не помогло, удалите приложение, перезапустите ГУ и установите приложение заново.
+wireless CarPlay switched itself off, because the head unit restarted twice shortly after it started: use the cable, and Remove it if this comes back	Беспроводной CarPlay отключён после двух быстрых перезапусков ГУ. Подключите кабель. Если сбой повторится, удалите беспроводной режим.

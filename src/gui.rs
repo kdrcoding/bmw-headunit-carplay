@@ -16,7 +16,7 @@ const ORANGE: Color32 = Color32::from_rgb(235, 150, 60);
 const TITLE: &str = "NBT CarPlay";
 const ESYSMAX: &str = "https://esysmax.com";
 const UPSTREAM: &str = "https://github.com/JayJay3071/nbt-android-auto";
-const BASED_ON: &str = "Based on nbt-android-auto by JayJay3071, Valentin Radu, nanaisu";
+const BASED_ON: &str = "На основе nbt-android-auto от JayJay3071, Valentin Radu и nanaisu";
 /// The upstream notices, shown in full and unmodified on the About page (the permission's condition 3).
 const REQUIRED_NOTICES: &str = "Required Notice: Copyright (c) 2026 the NBT Android Auto contributors\n\n\
 Required Notice: Copyright (c) 2026 Valentin Radu <valentin.radu@valinet.ro>\n\n\
@@ -41,7 +41,7 @@ const SOCIAL: [(&str, &str); 4] = [
     ("YouTube @Esysmax", "https://www.youtube.com/@Esysmax"),
     ("Instagram @esysmax", "https://www.instagram.com/esysmax/"),
     ("TikTok @esysmax", "https://www.tiktok.com/@esysmax"),
-    ("Questions: Telegram group", "https://t.me/Esysmaxchat"),
+    ("Вопросы в группе Telegram", "https://t.me/Esysmaxchat"),
 ];
 
 /// the full step-by-step film (not a Short): the big button on About
@@ -111,16 +111,16 @@ fn update_from(address: &str, mine: &str) -> Update {
 fn update_ui(ui: &mut egui::Ui, update: &Arc<Mutex<Update>>) {
     let now = update.lock().unwrap().clone();
     if let Update::New(v) = &now {
-        link(ui, &format!("Version {v} is out: download it"), LATEST);
+        link(ui, &format!("Вышла версия {v} (возможно, пока только на английском) — открыть"), LATEST);
         return;
     }
-    if ui.add_enabled(now != Update::Looking, egui::Button::new("Check for updates")).clicked() {
+    if ui.add_enabled(now != Update::Looking, egui::Button::new("Проверить обновления")).clicked() {
         look_for_update(update, ui.ctx());
     }
     ui.label(RichText::new(match now {
-        Update::Looking => "Looking...",
-        Update::NoAnswer => "No answer from GitHub: internet on?",
-        _ => "You have the newest version.",
+        Update::Looking => "Поиск…",
+        Update::NoAnswer => "GitHub не отвечает. Проверьте интернет.",
+        _ => "Установлена последняя версия.",
     }).weak().size(12.0));
 }
 
@@ -147,7 +147,7 @@ fn about(ui: &mut egui::Ui, update: &Arc<Mutex<Update>>) {
             ui.set_width(ui.available_width());
             ui.horizontal_wrapped(|ui| {
                 ui.label(RichText::new(format!("NBT CarPlay {}", env!("CARGO_PKG_VERSION"))).strong().size(16.0));
-                ui.label("free installer by");
+                ui.label("Бесплатный установщик от");
                 if ui.link(RichText::new("esysmax.com").size(16.0)).on_hover_text(ESYSMAX).clicked() {
                     let _ = crate::system_cmd("explorer.exe").arg(ESYSMAX).spawn();
                 }
@@ -156,11 +156,11 @@ fn about(ui: &mut egui::Ui, update: &Arc<Mutex<Update>>) {
                 update_ui(ui, update);
             });
             ui.horizontal_wrapped(|ui| {
-                let watch = egui::Button::new(RichText::new("Watch the full how-to video").strong().color(Color32::WHITE)).fill(BLUE).min_size(egui::vec2(220.0, 34.0));
+                let watch = egui::Button::new(RichText::new("Посмотреть видеоинструкцию").strong().color(Color32::WHITE)).fill(BLUE).min_size(egui::vec2(220.0, 34.0));
                 if ui.add(watch).on_hover_text(HOWTO_VIDEO).clicked() {
                     let _ = crate::system_cmd("explorer.exe").arg(HOWTO_VIDEO).spawn();
                 }
-                let done = egui::Button::new(RichText::new("Stuck? Have it done for you remotely").strong()).min_size(egui::vec2(220.0, 34.0));
+                let done = egui::Button::new(RichText::new("Нужна помощь? Установка удалённо").strong()).min_size(egui::vec2(220.0, 34.0));
                 if ui.add(done).on_hover_text(DONE_FOR_YOU).clicked() {
                     let _ = crate::system_cmd("explorer.exe").arg(DONE_FOR_YOU).spawn();
                 }
@@ -173,30 +173,28 @@ fn about(ui: &mut egui::Ui, update: &Arc<Mutex<Update>>) {
                     link(ui, name, url);
                 }
             });
-            ui.label(RichText::new("Copyright (C) 2026 esysmax.com. Free for everyone, no licence or account needed. \
-                GPL-3.0-only, NO WARRANTY; see LICENSE.").weak());
+            ui.label(RichText::new("Copyright (C) 2026 esysmax.com. Бесплатно для всех, без лицензии и учётной записи. GPL-3.0-only, БЕЗ ГАРАНТИЙ. См. LICENSE.").weak());
         });
         ui.add_space(6.0);
-        ui.label(RichText::new("Fixes and tools by esysmax").strong());
-        ui.label("iDrive controller fix · BMW online services fix · Make SD card, Make it normal again · Wi-Fi list and one-click set-up for the Radxa · \
-            Install for someone · Check, with a code and the next step for every error");
+        ui.label(RichText::new("Исправления и утилиты esysmax").strong());
+        ui.label("Исправления контроллера iDrive и сервисов BMW · Создание и восстановление SD-карты · Wi-Fi · Удалённая установка · Проверка с кодом ошибки и рекомендациями");
         ui.add_space(6.0);
-        ui.label(RichText::new("Credits: what runs in the car is their work").strong());
-        ui.label(RichText::new("This app only installs it, unchanged. If it helps you, give their projects a star on GitHub.").weak());
+        ui.label(RichText::new("Авторы программ для автомобиля").strong());
+        ui.label(RichText::new("Установщик сохраняет программы без изменений. Поддержите авторов звёздочкой на GitHub.").weak());
         egui::Grid::new("credits").num_columns(2).spacing([10.0, 3.0]).show(ui, |ui| {
             const EVO_SSH: &str = "https://github.com/Xayanix/nbt-evo-ssh-unlocker";
             for (unit, rows) in [
                 ("NBT (iDrive 4)", &[
                     ("JayJay3071, Valentin Radu, nanaisu", "nbt-android-auto: CarPlay, Android Auto", UPSTREAM),
-                    ("aurimelisprojects", "nbt-wireless: wireless CarPlay, Android Auto", WIRELESS),
-                    ("Kammelleon", "myNBT iD4 Apps: gauges, timer, G-Force", MYNBT),
-                    ("HU Tool's author", "NBT-SSH unlock file in Open SSH, with permission", ""),
+                    ("aurimelisprojects", "nbt-wireless — беспроводные CarPlay и Android Auto", WIRELESS),
+                    ("Kammelleon", "myNBT iD4 Apps — приборы, таймер, перегрузки", MYNBT),
+                    ("Автор HU Tool", "Файл NBT-SSH в разделе «Открыть SSH» с разрешения автора", ""),
                 ][..]),
                 ("NBT EVO (iDrive 5 / 6)", &[
-                    ("st1ng", "CarPlay Advanced Settings", NBTEVO),
+                    ("st1ng", "Расширенные настройки CarPlay", NBTEVO),
                     ("nanaisu", "NBT-AAD: Android Auto", NBTAAD),
-                    ("Xayanix", "NBT-Evo SSH Unlocker, with permission", EVO_SSH),
-                    ("Bavarian SSH Client's author", "Bavarian SSH Client (free)", BAVSSH),
+                    ("Xayanix", "NBT-Evo SSH Unlocker с разрешения автора", EVO_SSH),
+                    ("Автор Bavarian SSH Client", "Bavarian SSH Client (бесплатно)", BAVSSH),
                     ("LeongKY", "HUD Plus", HUDPLUS),
                     ("CalgonDD", "ID6 Apps", ID6APPS),
                 ][..]),
@@ -211,7 +209,7 @@ fn about(ui: &mut egui::Ui, update: &Arc<Mutex<Update>>) {
                 ][..]),
                 ("CIC (iDrive 3)", &[
                     ("josemalm32", "AAPlugin: Android Auto", crate::cic::PROJECT),
-                    ("bmw-cic-mmi contributors", "CPPlugin: Apple CarPlay", crate::cic::CPL_PROJECT),
+                    ("Участники bmw-cic-mmi", "CPPlugin: Apple CarPlay", crate::cic::CPL_PROJECT),
                 ][..]),
             ] {
                 ui.label(RichText::new(unit).color(AMBER).strong());
@@ -228,22 +226,22 @@ fn about(ui: &mut egui::Ui, update: &Arc<Mutex<Update>>) {
             }
         });
         ui.add_space(8.0);
-        ui.label(RichText::new("Licences").strong());
-        egui::CollapsingHeader::new("This installer: GPL-3.0-only").id_salt("lic-self").show(ui, |ui| {
+        ui.label(RichText::new("Лицензии").strong());
+        egui::CollapsingHeader::new("Установщик — GPL-3.0-only").id_salt("lic-self").show(ui, |ui| {
             ui.label("This installer is free software under the GNU General Public License version 3 (GPL-3.0-only); its source \
                 comes with it. The packages it installs are not part of it: the download carries each project's official release \
                 unchanged in its packages folder (or the app downloads it), checks its sha256, and installs it exactly as \
                 released, under the package's own licences (PolyForm Noncommercial License 1.0.0, with GPL-3.0-only parts; \
                 see packages/README.txt). Free for everyone; no licence or account needed.");
         });
-        egui::CollapsingHeader::new("EntryNav2 head units: Android Auto").id_salt("lic-0").show(ui, |ui| {
+        egui::CollapsingHeader::new("Головные устройства EntryNav2 — Android Auto").id_salt("lic-0").show(ui, |ui| {
             ui.label(format!("On an EntryNav2 head unit this installer puts EntryNav2-Android-Auto {} by Jiraiya43 on it: the project's \
                 official release archive (from the packages folder, or downloaded), checked against its sha256, installed exactly as released with the \
                 project's own steps. It is under its own licence, the PolyForm Noncommercial License 1.0.0: \
                 Copyright (c) 2026 Jiraiya43, free for any noncommercial use; commercial use is not allowed.", crate::entrynav2::VERSION));
             link(ui, ENTRYNAV2, ENTRYNAV2);
         });
-        egui::CollapsingHeader::new("NBT EVO head units: CarPlay Advanced Settings").id_salt("lic-1").show(ui, |ui| {
+        egui::CollapsingHeader::new("NBT EVO — расширенные настройки CarPlay").id_salt("lic-1").show(ui, |ui| {
             ui.label(format!("On an NBT EVO head unit this installer puts CarPlay Advanced Settings {} by st1ng on it (full-screen \
                 CarPlay, knob and touchpad, directions in the cluster and HUD). It does not activate CarPlay: CarPlay must already \
                 work in the car. It is the project's official release zip, downloaded and \
@@ -252,7 +250,7 @@ fn about(ui: &mut egui::Ui, update: &Arc<Mutex<Update>>) {
                 any noncommercial use; commercial use is not allowed.", crate::nbtevo::VERSION));
             link(ui, NBTEVO, NBTEVO);
         });
-        egui::CollapsingHeader::new("EntryNav2 head units: Apple CarPlay").id_salt("lic-2").show(ui, |ui| {
+        egui::CollapsingHeader::new("EntryNav2 — Apple CarPlay").id_salt("lic-2").show(ui, |ui| {
             ui.label(format!("When Apple CarPlay is picked for an EntryNav2, this installer puts EntryNav2-CarPlay {} by Oğuz Karcan \
                 on it: the project's official release archive (from the packages folder, or downloaded), checked against its sha256, installed exactly as \
                 released by the project's own installer (it backs up every file it changes; Uninstall puts them back). It is \
@@ -262,7 +260,7 @@ fn about(ui: &mut egui::Ui, update: &Arc<Mutex<Update>>) {
                 Required Notice: Copyright (c) 2026 Jiraiya43 - EntryNav2 (EntryEvo) Android Auto", crate::encarplay::VERSION));
             link(ui, ENCARPLAY, ENCARPLAY);
         });
-        egui::CollapsingHeader::new("NBT EVO head units: Android Auto").id_salt("lic-3").show(ui, |ui| {
+        egui::CollapsingHeader::new("NBT EVO — Android Auto").id_salt("lic-3").show(ui, |ui| {
             ui.label(format!("When Android Auto is picked for an NBT EVO, this installer puts NBT-AAD {} by nanaisu on it: the project's \
                 official release package, downloaded from its GitHub release and checked against its sha256 and its own file list, \
                 sent unchanged and installed with the steps of the project's install guide (Uninstall takes it off and puts the \
@@ -272,7 +270,7 @@ fn about(ui: &mut egui::Ui, update: &Arc<Mutex<Update>>) {
                 Required Notice: Copyright (c) 2026 nanaisu - NBT-AAD (https://github.com/Sq00ky/Supra-iDrive6-Android-Auto)", crate::evoaa::VERSION));
             link(ui, NBTAAD, NBTAAD);
         });
-        egui::CollapsingHeader::new("CIC head units: Android Auto").id_salt("lic-4").show(ui, |ui| {
+        egui::CollapsingHeader::new("CIC — Android Auto").id_salt("lic-4").show(ui, |ui| {
             ui.label(format!("The CIC page puts AAPlugin {} or {} by josemalm32 on a USB stick: the project's official release zip, downloaded \
                 from its GitHub release and checked against its sha256, every file copied unchanged; the CIC installs it by itself. \
                 The certificate and key inside that zip are not the project's and not ours: they are never copied, kept or used. \
@@ -282,7 +280,7 @@ fn about(ui: &mut egui::Ui, update: &Arc<Mutex<Update>>) {
                 Required Notice: Copyright (c) 2026 josemalm32 (https://github.com/josemalm32)", crate::cic::VERSION, crate::cic::NEW_VERSION));
             link(ui, crate::cic::PROJECT, crate::cic::PROJECT);
         });
-        egui::CollapsingHeader::new("CIC head units: Apple CarPlay").id_salt("lic-5").show(ui, |ui| {
+        egui::CollapsingHeader::new("CIC — Apple CarPlay").id_salt("lic-5").show(ui, |ui| {
             ui.label(format!("With Apple CarPlay picked, the CIC page puts CarPlay {} from bmw-cic-mmi on the USB stick: the project's \
                 official release zip, downloaded from its GitHub release and checked against its sha256, every file copied unchanged. \
                 CarPlay needs the user's own MFi identity; this app has none and never gives one. CPPlugin, libcicplay and the c64avc \
@@ -292,7 +290,7 @@ fn about(ui: &mut egui::Ui, update: &Arc<Mutex<Update>>) {
                 Copyright (C) 2026 CPL-CIC_Plugin contributors", crate::cic::CPL_VERSION));
             link(ui, crate::cic::CPL_PROJECT, crate::cic::CPL_PROJECT);
         });
-        egui::CollapsingHeader::new("More apps from other authors").id_salt("lic-more").show(ui, |ui| {
+        egui::CollapsingHeader::new("Другие приложения").id_salt("lic-more").show(ui, |ui| {
             ui.label(format!("HUD Plus {} by LeongKY (NBT EVO): the official release zip, checked against its sha256, installed by the \
                 release's own head-unit script, every file unchanged. MIT License; its menu plugin (libHUDPlus.so) is under the PolyForm \
                 Noncommercial License 1.0.0: not for commercial use.\n\
@@ -322,13 +320,13 @@ fn about(ui: &mut egui::Ui, update: &Arc<Mutex<Update>>) {
             }
         });
         ui.add_space(8.0);
-        ui.label(RichText::new("nbt-android-auto: notices and permission (in full, as its licence asks)").strong());
+        ui.label(RichText::new("nbt-android-auto — полный текст уведомлений и разрешения").strong());
         ui.label(BASED_ON);
-        ui.label("Source of the CarPlay package (GPL-3.0-only parts):");
+        ui.label("Исходники пакета CarPlay (компоненты GPL-3.0-only)");
         link(ui, UPSTREAM, UPSTREAM);
         ui.add(egui::Label::new(RichText::new(REQUIRED_NOTICES).monospace().size(12.0)).wrap());
         ui.add_space(6.0);
-        ui.label(RichText::new("Additional Permission for Binary Releases (full text)").strong());
+        ui.label(RichText::new("Дополнительное разрешение на распространение бинарных файлов").strong());
         ui.add(egui::Label::new(RichText::new(PERMISSION).monospace().size(12.0)).wrap());
     });
 }
@@ -446,6 +444,268 @@ fn saved_password(dir: &PathBuf) -> String {
 fn dot(ui: &mut egui::Ui, c: Color32) {
     let (r, _) = ui.allocate_exact_size(egui::vec2(14.0, 14.0), egui::Sense::hover());
     ui.painter().circle_filled(r.center(), 6.0, c);
+}
+
+// Localize only the presentation. Keep the child process output and diagnostic log intact.
+// Only rendered copies pass through this catalogue. Never feed them back to the log parser.
+fn catalogue_ru() -> &'static [(&'static str, &'static str)] {
+    static TABLE: std::sync::OnceLock<Vec<(&str, &str)>> = std::sync::OnceLock::new();
+    TABLE.get_or_init(|| include_str!("gui_ru.tsv").lines()
+        .filter_map(|line| line.split_once('\t')).collect())
+}
+
+fn render_ru(line: &str, pattern: &str, translation: &str) -> Option<String> {
+    let mut parts = pattern.split('§').peekable();
+    let mut rest = line.strip_prefix(parts.next()?)?;
+    let mut output = translation.split('§');
+    let mut result = String::from(output.next()?);
+    while let Some(delimiter) = parts.next() {
+        let value = if parts.peek().is_none() {
+            let value = rest.strip_suffix(delimiter)?;
+            rest = "";
+            value
+        } else {
+            let (value, tail) = rest.split_once(delimiter)?;
+            rest = tail;
+            value
+        };
+        let value = match value {
+            "yes" => "да", "no" => "нет", "works" => "работает",
+            "installed" => "установлено", "not installed" => "не установлено",
+            "not found" => "не найдено", "found" => "найдено",
+            "not connected" => "нет связи", "not running" => "не запущено",
+            "Writing" => "запись", "Checking" => "проверка", "Downloading" => "загрузка",
+            "added" => "добавлено", "removed" => "удалено",
+            "Link lost" => "Связь прервана",
+            "the GLOVEBOX USB port" => "USB-порт бардачка",
+            "the car's USB port" => "USB-порт автомобиля",
+            _ => value,
+        };
+        result.push_str(value);
+        result.push_str(output.next()?);
+    }
+    (rest.is_empty() && output.next().is_none()).then_some(result)
+}
+
+fn display_ru(line: &str) -> String {
+    for (prefix, label) in [
+        ("ERROR: ", "Ошибка — "), ("WHAT TO DO: ", "Что делать — "),
+        ("RESULT: ", "Результат — "), ("TO DO: ", "Дальнейшие действия — "),
+        ("To do: ", "Дальнейшие действия — "), ("- ", "• "),
+    
+    ] {
+        if let Some(detail) = line.strip_prefix(prefix) {
+            return format!("{label}{}", display_ru_inner(detail));
+        }
+    }
+    display_ru_inner(line)
+}
+
+fn display_ru_inner(line: &str) -> String {
+    if line.is_empty() { return String::new(); }
+    if let Some(state) = line.strip_prefix("Wireless CarPlay: ") {
+        let state = state.replace("does not start with the car", "автозапуск выключен")
+            .replace("starts with the car", "автозапуск включён")
+            .replace("not running", "не запущено").replace("running", "работает");
+        return format!("Беспроводной CarPlay — {state}");
+    }
+    let table = catalogue_ru();
+    if let Some((_, value)) = table.iter().find(|(key, _)| *key == line) {
+        return (*value).to_owned();
+    }
+    if line.starts_with("same ") || line.starts_with("write ") {
+        if let Some((verb, rest)) = line.split_once(' ') {
+            if let Some((path, size)) = rest.strip_suffix(" bytes").and_then(|v| v.rsplit_once(' ')) {
+                return format!("{} {} — {} байт", if verb == "same" { "Без изменений" } else { "Запись" }, path.trim(), size);
+            }
+        }
+    }
+    for &(key, ru) in table {
+        if line.starts_with(key.split('§').next().unwrap_or("")) && key.contains('§') {
+            if let Some(text) = render_ru(line, key, ru) { return text; }
+        }
+    }
+    for (prefix, label) in [("SD card: ", "SD-карта — "), ("USB stick: ", "USB-накопитель — "),
+        ("Payload damaged: ", "Пакет повреждён — "), ("Payload missing: ", "Пакет отсутствует — "),
+        ("warning ", "Предупреждение — "), ("note ", "Примечание — ")] {
+        if let Some(rest) = line.strip_prefix(prefix) {
+            return format!("{label}{}", media_ru(message_ru(rest.trim_start())));
+        }
+    }
+    message_ru(line).to_owned()
+}
+
+fn log_ru(log: &str) -> String {
+    let code = log.lines().rev().find_map(|l| l.trim().strip_prefix("ERROR CODE: "));
+    let hint = code.and_then(error_ru);
+    let mut result = String::with_capacity(log.len());
+    for line in log.split_inclusive('\n') {
+        let text = line.trim();
+        if text.is_empty() { result.push_str(line); continue; }
+        result.push_str(&line[..line.len() - line.trim_start().len()]);
+        let rendered = display_ru(text);
+        if let Some((title, help)) = hint.filter(|_| text.starts_with("WHAT TO DO: ") || text.starts_with("ERROR: ")) {
+            if text.starts_with("WHAT TO DO: ") && rendered.strip_prefix("Что делать — ") == text.strip_prefix("WHAT TO DO: ") {
+                result.push_str("Что делать — ");
+                result.push_str(help);
+            } else if text.starts_with("ERROR: ") && rendered.strip_prefix("Ошибка — ") == text.strip_prefix("ERROR: ") {
+                result.push_str("Ошибка — ");
+                result.push_str(title);
+                result.push_str(" (");
+                result.push_str(text.trim_start_matches("ERROR: "));
+                result.push(')');
+            } else { result.push_str(&rendered); }
+        } else { result.push_str(&rendered); }
+        if line.ends_with('\n') { result.push('\n'); }
+    }
+    result
+}
+
+fn message_ru(message: &str) -> &str {
+    const MESSAGES: &[(&str, &str)] = &[
+        ("All good. Plug the phone", "Всё в порядке. Подключите телефон к штатному USB NBT и удерживайте BACK для запуска CarPlay или Android Auto."),
+        ("All good. CarPlay Advanced", "Расширенные настройки CarPlay установлены. Откройте «Медиа/Радио» → CarPlay Advanced Settings. Если пункта нет, перезагрузите ГУ."),
+        ("All good. Android Auto", "Android Auto установлен. Выберите «Медиа/Радио» → Android Auto → Start. При сбое подключения создайте пару заново."),
+        ("All good. iDrive > Media > Android Auto", "Всё в порядке. В iDrive откройте «Медиа» → Android Auto → Start Android Auto. Для автозапуска включите Start automatically."),
+        ("All good. iDrive > Media > Apple CarPlay", "В iDrive выберите «Медиа» → Apple CarPlay → USB cable instead of wireless, подключите iPhone и нажмите Start Apple CarPlay."),
+        ("Android Auto is installed. Stick out", "Android Auto установлен. Замените флешку телефоном с кабелем передачи данных, откройте «Мультимедиа» → Android Auto. Если пункта нет, отключите разделение экрана CIC."),
+        ("CarPlay is installed. Stick out", "CarPlay установлен. Извлеките флешку, выберите CD/Мультимедиа → CarPlay → Connect и подключите iPhone к USB бардачка. Если пункта нет, проверьте REMOTE_HMI = aktiv. Для B1003-500-0947B известна ошибка, ссылка приведена в подробностях."),
+        ("CarPlay was not fully removed", "CarPlay удалён не полностью. Ещё раз подключите ту же флешку. Если не помогло, снова нажмите «Удалить CarPlay» с другой флешкой (USB 2.0, до 32 ГБ)."),
+        ("CarPlay removed.", "CarPlay удалён. CIC перезапущен, кодировка сохранена."),
+        ("This CIC's software is not supported", "Эта версия ПО CIC пока не поддерживается. Проверьте обновления программы."),
+        ("Installed, but the CIC", "Установлено, но CIC не подтвердил REMOTE_HMI = aktiv. Без этой кодировки в CIC / HU_CIC пункт CarPlay не появится."),
+        ("Nothing was installed yet", "Установка не выбрана. Через 2 минуты после включения зажигания вставьте флешку в USB бардачка и выберите Install CarPlay контроллером iDrive."),
+        ("Installed, but the coding", "В CIC / HU_CIC включите REMOTE_HMI = aktiv, иначе Android Auto не появится в меню."),
+        ("Installed, but without MFi", "Установлено без MFi. Для подключения iPhone выберите «Первая установка», добавьте certificate.p7b и identity.pk8, заново подготовьте флешку CIC и вставьте её в автомобиль."),
+        ("There is no room left on this CIC", "На CIC нет места для плагина. Ничего не сломано, но повтор установки не поможет."),
+        ("The installer did not finish", "Установка не завершена. Возможно, CIC выключили или флешку извлекли слишком рано. Заново подготовьте флешку в этой программе и вставьте её в автомобиль ещё раз. Если не помогло, возьмите другую флешку (USB 2.0, до 32 ГБ)."),
+        ("The install stopped half way", "Установка прервана на середине. Заново подготовьте флешку в этой программе и вставьте её в автомобиль ещё раз. Если не помогло, возьмите другую флешку (USB 2.0, до 32 ГБ)."),
+        ("The install failed.", "Сбой установки, подробности в отчёте CIC ниже. Заново подготовьте флешку в этой программе и вставьте её в автомобиль ещё раз. Если не помогло, возьмите другую флешку (USB 2.0, до 32 ГБ)."),
+        ("The CIC ran the installer", "CIC запустил установщик. Отчёт ниже. Для C1A и C16A откройте «Мультимедиа» → Android Auto."),
+        ("CarPlay Advanced Settings is not installed. Android", "Установлен Android Auto (NBT-AAD). Для расширенных настроек CarPlay сначала удалите Android Auto."),
+        ("CarPlay Advanced Settings is not installed:", "Нажмите «Установить» для расширенных настроек CarPlay. CarPlay должен уже работать."),
+        ("Android Auto is not installed. CarPlay", "Установлены расширенные настройки CarPlay. Для Android Auto сначала удалите их."),
+        ("Android Auto is not installed:", "Android Auto не установлен. Нажмите «Установить» рядом с Android Auto."),
+        ("Apple CarPlay is not installed:", "Apple CarPlay не установлен. Нажмите «Установить»."),
+        ("Both are installed:", "Совместная работа приложений не проверена. Удалите одно из них."),
+        ("loader missing:", "Загрузчик отсутствует. Повторите установку."),
+        ("the restart guard started", "После трёх быстрых перезапусков защита отключила CarPlay. Отсоедините телефон, перезагрузите ГУ и подключите телефон после запуска iDrive."),
+        ("the project is switched off", "Приложение отключено файлом disabled. Для включения повторите установку."),
+        ("a newer install is waiting", "Установлено обновление. Перезагрузите ГУ."),
+        ("CarPlay did not start", "CarPlay запускается после перезагрузки. Перезапустите ГУ."),
+        ("iPhone not seen:", "iPhone не обнаружен. Используйте кабель передачи данных и штатный USB подлокотника без концентратора. Если порт занят флешкой HU Tool, сначала включите постоянный SSH. Разблокируйте iPhone и разрешите CarPlay в настройках экранного времени."),
+        ("not set up yet:", "Нажмите «Настроить Radxa»."),
+        ("not plugged into the NBT", "Radxa не подключена к NBT или NBT выключен. Используйте порт OTG на Radxa."),
+        ("iDrive restarted three times", "После трёх перезапусков iDrive приложение отключено. Через 15 минут оно включится при запуске. Если сбой повторится, удалите приложение."),
+        ("This laptop is not on Wi-Fi", "Ноутбук не подключён к Wi-Fi. Выберите или введите домашнюю сеть."),
+        ("Windows does not give the password", "Windows не предоставила пароль сети. Введите параметры Wi-Fi вручную."),
+        ("Type your home Wi-Fi.", "Введите параметры домашней сети Wi-Fi."),
+        ("Stopped. Nothing was erased.", "Остановлено. Данные не стёрты."),
+        ("Stopped. The card or stick", "Запись прервана. Windows пока не может прочитать носитель."),
+        ("Nothing: the card is as it was", "Карта не изменена. Повторите создание карты. Загрузки сохранены."),
+        ("Use it as a normal stick:", "Для обычного использования выберите «Восстановить носитель» в разделе Radxa. Для Radxa создайте карту заново."),
+        ("Close this app. Unzip", "Закройте приложение, распакуйте весь архив в обычную папку и запустите «NBT-CarPlay-RU.exe» оттуда."),
+        ("could not start (", "Не удалось запустить процесс. Подробности ниже."),
+        ("Nothing was changed.", "Изменений нет."),
+    ];
+    MESSAGES.iter().find_map(|&(prefix, ru)| message.starts_with(prefix).then_some(ru)).unwrap_or(message)
+}
+
+fn media_ru(message: &str) -> &str {
+    match message {
+        s if s.starts_with("none found.") => "Носитель не найден. Вставьте SD-карту от 16 ГБ в картридер. Данные не стёрты.",
+        s if s.starts_with("more than one card") => "Подключено несколько носителей. Оставьте только карту Radxa. Данные не стёрты.",
+        s if s.starts_with("another program uses it") => "Носитель занят. Закройте окно Проводника и повторите попытку. Данные не стёрты.",
+        s if s.starts_with("another card is in") => "Карта заменена. Проверьте носитель. Данные не стёрты.",
+        s if s.starts_with("it does not hold") => "Записанные данные не сохраняются. Используйте другую карту.",
+        _ => message,
+    }
+}
+
+fn error_ru(code: &str) -> Option<(&'static str, &'static str)> {
+    Some(match code {
+        "E10" => ("SSH недоступен",
+            "Проверьте ENET, зажигание и запуск iDrive. На штатном NBT SSH закрыт. См. «NBT — открыть SSH». Перезагрузка доступна без SSH."),
+        "E11" => ("Нет подключения ENET",
+            "Подключите ноутбук к OBD по ENET, включите зажигание и дождитесь запуска iDrive. Попробуйте другой кабель или USB-порт адаптера."),
+        "E12" => ("Адрес ENET получен, автомобиль не отвечает",
+            "Включите зажигание, проверьте, что кабель ENET плотно вставлен с обеих сторон, и дождитесь запуска iDrive. Попробуйте другой USB-порт адаптера или другой кабель."),
+        "E13" => ("Нет ответа SSH через Wi-Fi или роутер",
+            "Подключите сетевой порт ноутбука к OBD напрямую кабелем ENET, включите зажигание, дождитесь запуска iDrive и нажмите «Проверить»."),
+        "E14" => ("ГУ не найдено по обычному адресу",
+            "Выключите зажигание и дождитесь погасания экрана. Включите зажигание, дождитесь запуска iDrive и нажмите «Проверить». Проверьте доступность SSH."),
+        "E15" => ("SSH закрыт на портах 22 и 31",
+            "Для NBT следуйте шагам «NBT — открыть SSH». Некоторые версии требуют FeatureInstaller. Для NBT EVO и EntryNav2 нужна отдельная разблокировка SSH."),
+        "E16" => ("Ошибка входа по SSH",
+            "Проверьте пароль root от разблокировки SSH. Для NBT с флешкой выполните шаги 1–3 и оставьте флешку подключённой."),
+        "E17" => ("Ключ SSH не соответствует ГУ",
+            "Данные не отправлены. Проверьте автомобиль и замену ГУ. Сверьте ключ перед подключением."),
+        "E18" => ("Соединение с ГУ прервано",
+            "Проверьте кабель и зажигание, дождитесь запуска iDrive и нажмите ту же кнопку снова. Уже записанные данные сохраняются. Если SSH работает с флешки (порт 31) и сразу закрывает соединение, заново подготовьте её и повторите шаги 3 и 4 на странице «NBT — открыть SSH»."),
+        "E19" => ("Не удалось перезагрузить ГУ",
+            "Проверьте ENET и зажигание. Для ручного перезапуска удерживайте кнопку питания ГУ около 30 секунд до перезапуска экрана."),
+        "E20" => ("Не обнаружен оригинальный NBT (iDrive 4)",
+            "Пакет требует видеосистему и медиакомпоненты NBT. NBT EVO и EntryNav2 определяются автоматически. Через 2 минуты нажмите «Проверить»."),
+        "E21" => ("Версия ПО ГУ не поддерживается",
+            "Подождите 2 минуты и повторите проверку. Если ошибка повторится, подходящего приложения нет. Изменений нет."),
+        "E22" => ("Неизвестный тип ГУ или SSH",
+            "Подождите 2 минуты и нажмите «Проверить». Если ошибка повторится, проверьте наличие новой версии программы."),
+        "E23" => ("Конфигурация ГУ не поддерживается",
+            "Выполните действия из сообщения выше и повторите попытку. Изменений нет."),
+        "E24" => ("Приложение предназначено для другого ГУ",
+            "Нажмите «Проверить» и выберите приложение в разделе своего ГУ."),
+        "E25" => ("CarPlay не работает на этом ГУ",
+            "Сначала проверьте работу CarPlay с iPhone по кабелю или без него. Изменений нет."),
+        "E26" => ("Приложение несовместимо с ПО ГУ",
+            "Ничего не установлено. Выберите другое приложение."),
+        "E27" => ("Неожиданный ответ ГУ",
+            "Перезагрузите ГУ, дождитесь запуска iDrive и повторите попытку."),
+        "E28" => ("Операция продолжается на ГУ",
+            "Не перезагружайте и не выключайте ГУ, не нажимайте «Установить». Оставьте зажигание включённым, через 2 минуты нажмите «Проверить»."),
+        "E29" => ("Ошибка копирования или проверки файлов",
+            "Выполните действия из сообщения выше, затем снова нажмите ту же кнопку."),
+        "E30" => ("ГУ отклонило запись",
+            "Повторите попытку. При повторной ошибке перезагрузите ГУ и дождитесь запуска iDrive."),
+        "E31" => ("Недостаточно места или запись запрещена",
+            "Перезагрузите ГУ, дождитесь запуска iDrive и повторите попытку. При нехватке места удалите ненужное дополнение."),
+        "E32" => ("Не удалось завершить установку приложения",
+            "Следуйте указаниям в подробностях. После перезагрузки ГУ нажмите «Проверить». Повторите установку только при отсутствии приложения. При повторном сбое удалите его."),
+        "E33" => ("Пакет отсутствует, повреждён или не прошёл проверку",
+            "Подключите ноутбук к интернету и повторите попытку для загрузки и проверки официального пакета. В автомобиль ничего не отправлено."),
+        "E34" => ("ГУ отклонило настройку SSH",
+            "Оставьте флешку подключённой, перезагрузите ГУ, дождитесь запуска iDrive и снова нажмите «Постоянный SSH». Установка доступна через порт 31."),
+        "E35" => ("Постоянный SSH недоступен",
+            "Записи не было. Для CarPlay оставьте флешку в ГУ и нажмите «Установить». Сохраните флешку для следующей установки."),
+        "E36" => ("Не удалось восстановить онлайн-сервисы BMW",
+            "Если SSH отвечает на порту 31, сначала включите постоянный SSH, извлеките флешку, закройте автомобиль и дайте ему уснуть примерно на 15 минут. Когда вверху будет порт 22, снова нажмите «Исправить». Если порт 22 уже открыт, перезагрузите ГУ и повторите один раз. Если не помогло, это ГУ не принимает исправление, CarPlay работает и без него."),
+        "E37" => ("Сначала требуется проводной CarPlay",
+            "Включите постоянный SSH, извлеките флешку, дождитесь сна автомобиля. Установите CarPlay + Android Auto, подключитесь кабелем, отключите Maintain Bluetooth, перезагрузите ГУ и подождите минуту. Установите беспроводной режим и замените кабель адаптером. Нажмите «Пробный запуск»."),
+        "E38" => ("Ошибка беспроводного режима",
+            "Выполните действия из сообщения выше, затем снова нажмите ту же кнопку."),
+        "E39" => ("Операция отменена или недоступна",
+            "Если вы сами отменили операцию, ничего не изменено. Иначе выполните действия из сообщения выше и снова нажмите ту же кнопку."),
+        "E40" => ("Ошибка подготовки USB-накопителя",
+            "Выполните действия из сообщения выше, затем снова нажмите ту же кнопку. Подготовка стирает флешку."),
+        "E41" => ("Нет доступа к файлу или диску",
+            "Подключите носитель заново, проверьте защиту от записи и свободное место. Распакуйте архив в обычную папку, закройте другие окна программы."),
+        "E42" => ("Windows не запустила программу",
+            "Полностью распакуйте архив в обычную папку и повторите запуск. Проверьте запрос Windows."),
+        "E43" => ("Для утилиты требуется Python",
+            "Установите Python 3 по указанию из сообщения выше и снова откройте утилиту."),
+        "E50" => ("Ошибка CIC или файлов сертификата",
+            "Выполните действия из сообщения выше. Другие ответы — в разделе «Частые вопросы» на странице CIC."),
+        "E60" => ("Radxa не найдена",
+            "Wi-Fi записывается на карту до первого запуска Radxa, позже его здесь не добавить. Вставьте карту в ноутбук, введите Wi-Fi, нажмите «Создать SD-карту» и верните карту в Radxa. Ноутбук должен быть в той же сети (при точке доступа телефона подключите к ней и ноутбук)."),
+        "E61" => ("Неверный образ системы Radxa",
+            "Вставьте карту в ноутбук, нажмите «Создать SD-карту» и повторите шаги 2 и 3."),
+        "E62" => ("Ошибка SD-карты или настройки Radxa",
+            "Выполните действия из сообщения выше, затем снова нажмите ту же кнопку."),
+        "E70" => ("Ошибка удалённого подключения",
+            "Проверьте окно car-link, адрес VPN и текущий шестизначный код клиента."),
+        "E99" => ("Операция не завершена",
+            "Повторите попытку. Если не помогло, перезагрузите ГУ и дождитесь запуска iDrive. Затем проверьте версию программы и перезапустите ноутбук. При циклической перезагрузке ГУ прекратите установку и удалите последнее приложение."),
+        _ => return None,
+    })
 }
 
 /// one more line for Details; a percentage takes the place of the one before it
@@ -685,7 +945,7 @@ impl App {
     }
 
     fn erases(&self) -> String {
-        format!("Erases {} - click again", self.stick.0)
+        format!("Стереть {}? Нажмите ещё раз", self.stick.0)
     }
 
     /// looked at on both clicks: another stick since the first one asks again
@@ -704,9 +964,8 @@ impl App {
     }
 
     fn radxa_ui(&mut self, ui: &mut egui::Ui, running: bool, ctx: &egui::Context) {
-        ui.label("Wireless CarPlay with a small board, the Radxa ZERO 3W, in the NBT's USB port. Do steps 1 to 4 at home, once. You need: the Radxa, \
-            an SD card (16 GB or more), an SD card reader, a USB-C data cable. CarPlay must already work in the car with the iPhone's cable.");
-        ui.hyperlink_to("The whole guide, step by step", "https://github.com/kdrcoding/bmw-headunit-carplay#wireless-with-a-radxa-zero-3w-step-by-step");
+        ui.label("Беспроводной CarPlay через Radxa ZERO 3W в USB-порту NBT. Один раз выполните шаги 1–4 дома. Нужны Radxa, SD-карта от 16 ГБ, картридер и кабель USB-C для передачи данных. Сначала проверьте проводной CarPlay с iPhone.");
+        ui.hyperlink_to("Пошаговое руководство", "https://github.com/kdrcoding/bmw-headunit-carplay#wireless-with-a-radxa-zero-3w-step-by-step");
         let step = |ui: &mut egui::Ui, n: &str, text: &str| {
             ui.horizontal_wrapped(|ui| {
                 ui.label(RichText::new(n).strong().color(BLUE).size(16.0));
@@ -716,8 +975,8 @@ impl App {
         ui.add_enabled_ui(!running, |ui| {
             egui::Frame::group(ui.style()).inner_margin(10.0).show(ui, |ui| {
                 ui.set_width(ui.available_width());
-                step(ui, "1", "SD card into this laptop, other USB sticks out. The Radxa needs your home Wi-Fi once, for its setup. The car's Wi-Fi it makes by itself.");
-                if ui.checkbox(&mut self.wifi_auto, "Use this laptop's Wi-Fi").changed() {
+                step(ui, "1", "Вставьте SD-карту в ноутбук и извлеките остальные USB-накопители. Для первой настройки Radxa нужен домашний Wi-Fi.");
+                if ui.checkbox(&mut self.wifi_auto, "Wi-Fi ноутбука").changed() {
                     self.wifi_note = None;
                     self.wifi.clear();
                     self.wifi_pw.clear();
@@ -741,12 +1000,12 @@ impl App {
                     }
                 }
                 if let Some(n) = &self.wifi_note {
-                    ui.colored_label(AMBER, n);
+                    ui.colored_label(AMBER, display_ru(n));
                 }
                 egui::Grid::new("wifi").num_columns(2).spacing([12.0, 6.0]).show(ui, |ui| {
                     if !self.wifi_auto && !self.wifi_saved.is_empty() {
-                        ui.label("Saved on this laptop");
-                        egui::ComboBox::from_id_salt("wifi-saved").width(240.0).selected_text("Pick your home Wi-Fi").show_ui(ui, |ui| {
+                        ui.label("Сети на ноутбуке");
+                        egui::ComboBox::from_id_salt("wifi-saved").width(240.0).selected_text("Выберите домашнюю сеть").show_ui(ui, |ui| {
                             for (name, pw) in &self.wifi_saved {
                                 if ui.selectable_label(self.wifi == *name, name).clicked() {
                                     (self.wifi, self.wifi_pw) = (name.clone(), pw.clone());
@@ -756,24 +1015,23 @@ impl App {
                         });
                         ui.end_row();
                     }
-                    ui.label("Wi-Fi name");
+                    ui.label("Имя сети Wi-Fi");
                     ui.add_enabled_ui(!self.wifi_auto, |ui| field(ui, &mut self.wifi, if self.wifi_auto { "looking..." } else { "" }, 240.0));
                     ui.end_row();
-                    ui.label("Wi-Fi password");
+                    ui.label("Пароль Wi-Fi");
                     secret(ui, &mut self.wifi_pw, "", 240.0, &mut self.show_wifi_pw);
                     ui.end_row();
                 });
                 if !self.wifi_auto && !self.wifi.trim().is_empty() && !self.wifi_saved.is_empty() && !self.wifi_saved.iter().any(|(n, _)| n == self.wifi.trim()) {
-                    ui.colored_label(AMBER, "This laptop does not know this Wi-Fi. It must be your real home Wi-Fi, spelled exactly, or the Radxa is not found later.");
+                    ui.colored_label(AMBER, "Ноутбук не знает эту сеть. Укажите точное имя домашней сети Wi-Fi, иначе Radxa не подключится.");
                 }
-                step(ui, "2", "Make SD card: it downloads the Radxa's system (1.4 GB, once), checks it and writes it with your Wi-Fi. Windows asks \
-                    to allow the app: Yes. Windows asks to format the card: Cancel.");
+                step(ui, "2", "Создание SD-карты включает загрузку системы Radxa (1,4 ГБ один раз), проверку и запись с настройками Wi-Fi. Разрешите запуск программы в Windows. Запрос форматирования карты отмените.");
                 ui.horizontal_wrapped(|ui| {
                     let known = !self.wifi_auto || self.wifi_read.is_none(); // not while the Wi-Fi is still looked up
                     let armed = self.confirm == Some("radxa-make");
                     let text = match &self.card {
-                        Ok(name) if armed => format!("Erases {name} - click again"),
-                        _ => "Make SD card".into(),
+                        Ok(name) if armed => format!("Стереть {name}? Повторите"),
+                        _ => "Создать SD-карту".into(),
                     };
                     let b = egui::Button::new(RichText::new(text).strong().color(Color32::WHITE))
                         .fill(if armed { RED.gamma_multiply(0.6) } else { BLUE }).min_size(egui::vec2(180.0, 34.0));
@@ -787,20 +1045,20 @@ impl App {
                             self.card = now;
                         }
                     }
-                    if ui.add_enabled(known, egui::Button::new("Only add the Wi-Fi").min_size(egui::vec2(140.0, 28.0)))
-                        .on_hover_text("The card has the Radxa's system already and never started: nothing is erased.").clicked() {
+                    if ui.add_enabled(known, egui::Button::new("Добавить Wi-Fi").min_size(egui::vec2(140.0, 28.0)))
+                        .on_hover_text("Для карты с системой Radxa до первого запуска. Данные сохранятся.").clicked() {
                         self.start("radxa-sd", ctx);
                     }
                     let armed = self.confirm == Some("stick-normal");
                     let text = match &self.card {
-                        Ok(name) if armed => format!("Erases {name} - click again"),
-                        _ => "Make it normal again".into(),
+                        Ok(name) if armed => format!("Стереть {name}? Повторите"),
+                        _ => "Восстановить носитель".into(),
                     };
                     let mut b = egui::Button::new(text).min_size(egui::vec2(150.0, 28.0));
                     if armed {
                         b = b.fill(RED.gamma_multiply(0.6));
                     }
-                    if ui.add(b).on_hover_text("Any USB stick or SD card that is gone from Windows, or that Windows wants to format: a normal empty one again. Erases it.").clicked() {
+                    if ui.add(b).on_hover_text("Если Windows не видит USB-накопитель или SD-карту либо предлагает форматирование, восстановите носитель. Все данные будут стёрты.").clicked() {
                         // looked at on both clicks here too
                         let now = crate::sdcard::stick_name();
                         if armed && now.is_ok() && now == self.card {
@@ -812,22 +1070,22 @@ impl App {
                     }
                 });
                 if let Err(e) = &self.card {
-                    ui.colored_label(AMBER, e.trim_start_matches("SD card: ").trim_start_matches("USB stick: "));
+                    ui.colored_label(AMBER, display_ru(e));
                 }
-                step(ui, "3", "Card into the Radxa, cable into its USB-C port marked OTG, other end into this laptop or a phone charger. Wait 3 minutes, then Set up Radxa.");
+                step(ui, "3", "Вставьте карту в Radxa. Соедините USB-C с маркировкой OTG с ноутбуком или зарядным устройством телефона. Через 3 минуты нажмите «Настроить Radxa».");
                 ui.horizontal(|ui| {
-                    ui.label("Radxa SSH key (optional)");
-                    field(ui, &mut self.radxa_key, "SHA256:... checked before login", 240.0);
+                    ui.label("Ключ SSH Radxa (необязательно)");
+                    field(ui, &mut self.radxa_key, "SHA256:... проверка до входа", 240.0);
                 });
-                let b = egui::Button::new(RichText::new("Set up Radxa").size(17.0).strong().color(Color32::WHITE)).fill(BLUE).min_size(egui::vec2(ui.available_width(), 42.0));
+                let b = egui::Button::new(RichText::new("Настроить Radxa").size(17.0).strong().color(Color32::WHITE)).fill(BLUE).min_size(egui::vec2(ui.available_width(), 42.0));
                 if ui.horizontal(|ui| ui.add(b)).inner.clicked() {
                     self.start("radxa-setup", ctx);
                 }
-                step(ui, "4", "Wait 2 minutes, then Check Radxa. All good? In the car: Radxa into the USB port where the iPhone's cable was, ignition on, wait 1 minute. iPhone: Settings > Bluetooth > BMW-CarPlay > Pair, once.");
-                if ui.horizontal(|ui| ui.add(egui::Button::new("Check Radxa").min_size(egui::vec2(180.0, 34.0)))).inner.clicked() {
+                step(ui, "4", "Через 2 минуты нажмите «Проверить Radxa». Если всё в порядке, подключите Radxa вместо iPhone, включите зажигание и подождите минуту. На iPhone один раз выберите «Настройки» → Bluetooth → BMW-CarPlay → «Создать пару».");
+                if ui.horizontal(|ui| ui.add(egui::Button::new("Проверить Radxa").min_size(egui::vec2(180.0, 34.0)))).inner.clicked() {
                     self.start("radxa-check", ctx);
                 }
-                ui.label(RichText::new("Check Radxa after the setup: the Radxa's OTG port on this laptop's USB, not on a charger.").small());
+                ui.label(RichText::new("После настройки подключите OTG Radxa к USB ноутбука для проверки. Отключите зарядное устройство.").small());
             });
         });
     }
@@ -836,15 +1094,13 @@ impl App {
         if let Some(a) = self.unlock_then {
             egui::Frame::group(ui.style()).fill(BLUE.gamma_multiply(0.25)).inner_margin(10.0).show(ui, |ui| {
                 ui.set_width(ui.available_width());
-                ui.add(egui::Label::new(RichText::new(format!("Installing {}: SSH on this NBT is closed, so first open it once (steps 2 and 3). \
-                    As soon as the head unit answers, the app makes SSH permanent and installs by itself. Keep the stick in.", a.name)).strong()).wrap());
-                if ui.small_button("Cancel").clicked() {
+                ui.add(egui::Label::new(RichText::new(format!("Установка {}. SSH на этом NBT закрыт. Выполните шаги 2 и 3. После ответа ГУ программа включит постоянный SSH и продолжит установку. Не извлекайте флешку.", a.name)).strong()).wrap());
+                if ui.small_button("Отмена").clicked() {
                     self.unlock_then = None;
                 }
             });
         }
-        ui.add(egui::Label::new("Open SSH on an original NBT (iDrive 4), the public way. The unlock file is built in: HU Tool's NBT-SSH, \
-            shared with its author's permission. Free, at your own risk, car parked.").wrap());
+        ui.add(egui::Label::new("Открытие SSH для оригинального NBT (iDrive 4). Файл NBT-SSH из HU Tool встроен с разрешения автора. Бесплатно, на свой риск, только на стоянке.").wrap());
         let step = |ui: &mut egui::Ui, n: &str, text: &str| {
             ui.horizontal_wrapped(|ui| {
                 ui.label(RichText::new(n).strong().color(BLUE).size(16.0));
@@ -854,36 +1110,31 @@ impl App {
         ui.add_enabled_ui(!running, |ui| {
             egui::Frame::group(ui.style()).inner_margin(10.0).show(ui, |ui| {
                 ui.set_width(ui.available_width());
-                step(ui, "1", "Unlock file: built in. Only to use your own file, drop it on this window:");
-                field(ui, &mut self.unlock_file, "built in (HU Tool NBT-SSH)", ui.available_width());
-                step(ui, "2", "Put one USB stick in this laptop. Prepare USB stick erases it, formats it FAT32 and copies the file on. Leave only that one stick in.");
+                step(ui, "1", "Файл разблокировки встроен. Чтобы использовать свой, перетащите его сюда.");
+                field(ui, &mut self.unlock_file, "встроенный (HU Tool NBT-SSH)", ui.available_width());
+                step(ui, "2", "Оставьте в ноутбуке только одну флешку. При подготовке все данные будут стёрты, флешка будет отформатирована в FAT32 и на неё запишется файл.");
                 let armed = self.confirm == Some("ssh-stick");
-                let mut b = egui::Button::new(if armed { self.erases() } else { "Prepare USB stick".into() }).min_size(egui::vec2(220.0, 34.0));
+                let mut b = egui::Button::new(if armed { self.erases() } else { "Подготовить USB".into() }).min_size(egui::vec2(220.0, 34.0));
                 if armed {
                     b = b.fill(RED.gamma_multiply(0.35));
                 }
                 if ui.horizontal(|ui| ui.add(b)).inner.clicked() {
                     self.erase_click("ssh-stick", ctx);
                 }
-                step(ui, "3", "In the car: ignition on, ENET cable in, stick into the NBT's USB port (armrest), iDrive > Settings > \
-                    Software update > Update software. iDrive then says \"Operation currently not available\" (or another error): normal. \
-                    Leave the stick in for 10 minutes, ignition on. Then, stick still in, click Reboot head unit (or hold the volume knob about 30 seconds) and wait 2 minutes. \
-                    Not \"ready\" under step 4 after 5 minutes: do step 3 again. Still not: 30 minutes with the ignition on, no reboot \
-                    (one owner's NBT needed that). Some NBT software does not take the stick.");
-                self.button(ui, "reboot", "Reboot head unit", true, ctx);
-                step(ui, "4", "The line under the button says ready (port 31). Then make it permanent, so the stick is not needed again:");
+                step(ui, "3", "Включите зажигание, подключите ENET и вставьте флешку в USB подлокотника. В iDrive откройте «Настройки» → «Обновление ПО» → «Обновить ПО». Сообщение о недоступности операции или другая ошибка ожидаемы. Оставьте флешку на 10 минут при включённом зажигании. Не извлекая её, нажмите «Перезагрузить ГУ» или удерживайте регулятор громкости около 30 секунд. Подождите 2 минуты. Если через 5 минут под шагом 4 нет сообщения о готовности, повторите шаг 3. Если не помогло, оставьте зажигание включённым на 30 минут без перезагрузки. Некоторые версии ПО NBT не поддерживают флешку.");
+                self.button(ui, "reboot", "Перезагрузить ГУ", true, ctx);
+                step(ui, "4", "Дождитесь сообщения о готовности под кнопкой (порт 31). Затем включите постоянный SSH, чтобы обходиться без флешки.");
                 let on31 = car.as_ref().is_some_and(|(_, p)| *p == 31);
-                let b = egui::Button::new(RichText::new("Make SSH permanent").size(17.0).strong().color(Color32::WHITE)).fill(BLUE).min_size(egui::vec2(ui.available_width(), 42.0));
+                let b = egui::Button::new(RichText::new("Постоянный SSH").size(17.0).strong().color(Color32::WHITE)).fill(BLUE).min_size(egui::vec2(ui.available_width(), 42.0));
                 if ui.horizontal(|ui| ui.add_enabled(on31 || crate::test_hook("NBT_TEST_STICK_SSH").is_some(), b)).inner.clicked() {
                     self.start("ssh-open", ctx);
                 }
                 ui.label(RichText::new(match car {
-                    Some((_, 31)) => "Head unit found on port 31 (the stick's SSH): ready.",
-                    Some((_, 22)) => "SSH already answers on port 22: it is open for good. Go to NBT in the menu and click Install.",
-                    _ => "Waiting for the head unit on port 31 (steps 3 and 4).",
+                    Some((_, 31)) => "ГУ найдено на порту 31 (SSH с флешки). Готово.",
+                    Some((_, 22)) => "SSH уже доступен постоянно на порту 22. Выберите NBT и нажмите «Установить».",
+                    _ => "Ожидание ГУ на порту 31 (шаги 3 и 4).",
                 }).small());
-                step(ui, "5", "Install CarPlay on the NBT page (the stick may stay in). Later: stick out, lock the car and let it sleep; \
-                    from then on SSH answers on port 22 without the stick. My BMW or remote lock stopped? NBT page > Fixes > BMW online services > Fix.");
+                step(ui, "5", "Установите CarPlay на странице NBT. Флешку можно оставить. Затем извлеките её, закройте автомобиль и дождитесь спящего режима. SSH будет доступен без флешки на порту 22. При сбоях My BMW или дистанционной блокировки откройте NBT → «Исправления» → «Онлайн-сервисы BMW» → «Исправить».");
             });
         });
     }
@@ -897,22 +1148,22 @@ impl App {
             ui.horizontal_wrapped(|ui| {
                 ui.selectable_value(&mut self.cic_carplay, true, RichText::new("Apple CarPlay").size(15.0));
                 ui.selectable_value(&mut self.cic_carplay, false, RichText::new("Android Auto").size(15.0));
-                ui.label(RichText::new("Free, at your own risk, car parked.").weak().size(12.0));
+                ui.label(RichText::new("Бесплатно. На свой риск. Только на стоянке.").weak().size(12.0));
             });
         });
         let cp = self.cic_carplay;
         if cp {
             ui.horizontal_wrapped(|ui| {
-                ui.selectable_value(&mut self.cic_update, false, "First install");
-                ui.selectable_value(&mut self.cic_update, true, "Update: CarPlay is on this CIC already");
+                ui.selectable_value(&mut self.cic_update, false, "Первая установка");
+                ui.selectable_value(&mut self.cic_update, true, "Обновить CarPlay на этом CIC");
             });
         } else {
             ui.add_enabled_ui(!running, |ui| {
                 ui.horizontal_wrapped(|ui| {
-                    ui.selectable_value(&mut self.cic_new, false, format!("Version {}", crate::cic::VERSION));
-                    ui.selectable_value(&mut self.cic_new, true, format!("Newest: {}", crate::cic::NEW_VERSION));
+                    ui.selectable_value(&mut self.cic_new, false, format!("Версия {}", crate::cic::VERSION));
+                    ui.selectable_value(&mut self.cic_new, true, format!("Последняя версия — {}", crate::cic::NEW_VERSION));
                     if self.cic_new {
-                        ui.label(RichText::new("More CIC versions, 720p. Known bugs: picture can freeze; on some cars no menu, sound or iDrive knob.").color(AMBER).size(12.0));
+                        ui.label(RichText::new("Больше версий CIC, 720p. Возможны зависания изображения, отсутствие меню, звука или реакции на контроллер iDrive.").color(AMBER).size(12.0));
                     }
                 });
             });
@@ -944,103 +1195,86 @@ impl App {
                 if !up {
                     egui::Frame::group(ui.style()).inner_margin(10.0).show(ui, |ui| {
                     ui.set_width(ui.available_width());
-                    ui.label(RichText::new("Before you start: 3 checks").strong().size(14.5));
-                    need(ui, "CIC HIGH:", "the wide 8.8\" screen with navigation (not the small 6.5\" CIC Business).");
+                    ui.label(RichText::new("Перед началом проверьте три пункта").strong().size(14.5));
+                    need(ui, "CIC HIGH:", "широкий экран 8,8 дюйма с навигацией, не подходит CIC Business 6,5 дюйма.");
                     if cp {
-                        need(ui, "Coding, once:", "CIC / HU_CIC: REMOTE_HMI = aktiv and SVS = aktiv (E-Sys or NCS Expert). Without it: no CarPlay menu.");
-                        need(ui, "Your own MFi files:", "certificate.p7b + identity.pk8. Not included, and we can't get them for you. \
-                            Without them the iPhone never connects.");
+                        need(ui, "Кодирование (один раз):", "CIC / HU_CIC — REMOTE_HMI = aktiv и SVS = aktiv (E-Sys или NCS Expert). Иначе меню CarPlay не появится.");
+                        need(ui, "Ваши файлы MFi:", "certificate.p7b и identity.pk8. В комплект не входят, получить их за вас мы не можем. Без них iPhone не подключится.");
                     } else {
-                        need(ui, "Coding, once:", if new { "CIC / HU_CIC: REMOTE_HMI = aktiv. The installer checks your CIC software itself." }
-                            else { "CIC / HU_CIC: REMOTE_HMI = aktiv. CIC software C1A or C16A only." });
-                        need(ui, "Your own certificate:", "Android Auto head-unit certificate, two PEM files. Not included, and we \
-                            can't get it for you. Without it the phone never connects.");
+                        need(ui, "Кодирование (один раз):", if new { "CIC / HU_CIC — REMOTE_HMI = aktiv. Установщик сам проверит ПО CIC." }
+                            else { "CIC / HU_CIC — REMOTE_HMI = aktiv. Только ПО CIC C1A или C16A." });
+                        need(ui, "Ваш сертификат:", "Сертификат ГУ Android Auto, два файла PEM. В комплект не входят, получить их за вас мы не можем. Без них телефон не подключится.");
                     }
                     });
                 }
                 egui::Frame::group(ui.style()).inner_margin(10.0).show(ui, |ui| {
                     ui.set_width(ui.available_width());
                     if up {
-                        step(ui, "1", "Nothing to choose: your MFi files and settings stay in the car.");
+                        step(ui, "1", "Файлы MFi и настройки сохранятся в автомобиле. Выбирать ничего не нужно.");
                     } else {
-                    step(ui, "1", if cp { "Drop your certificate.p7b and identity.pk8 on this window:" } else { "Drop your two certificate files (PEM) on this window:" });
+                    step(ui, "1", if cp { "Перетащите certificate.p7b и identity.pk8 сюда." } else { "Перетащите оба файла сертификата (PEM) сюда." });
                     ui.horizontal(|ui| {
                         let w = (ui.available_width() - 8.0) / 2.0;
-                        field(ui, &mut self.cic_cert, if cp { "certificate.p7b" } else { "certificate (PEM)" }, w);
-                        field(ui, &mut self.cic_pkey, if cp { "identity.pk8" } else { "private key (PEM)" }, w);
+                        field(ui, &mut self.cic_cert, if cp { "certificate.p7b" } else { "сертификат (PEM)" }, w);
+                        field(ui, &mut self.cic_pkey, if cp { "identity.pk8" } else { "закрытый ключ (PEM)" }, w);
                     });
                     if cp {
-                        ui.checkbox(&mut self.cic_rhd, "Right-hand drive car");
+                        ui.checkbox(&mut self.cic_rhd, "Правый руль");
                     }
                     }
                     ui.horizontal_wrapped(|ui| {
                         ui.label(RichText::new("2").strong().color(BLUE).size(16.0));
                         let job = if up { "cic-update" } else { "cic-stick" };
                         let armed = self.confirm == Some(job);
-                        let b = egui::Button::new(RichText::new(if armed { self.erases() } else if up { "Make update stick".into() } else { "Prepare CIC stick".into() }).strong().color(Color32::WHITE))
+                        let b = egui::Button::new(RichText::new(if armed { self.erases() } else if up { "Создать USB обновления".into() } else { "Подготовить USB для CIC".into() }).strong().color(Color32::WHITE))
                             .fill(if armed { RED.gamma_multiply(0.6) } else { BLUE }).min_size(egui::vec2(220.0, 32.0));
                         if ui.add(b).clicked() {
                             self.erase_click(job, ctx);
                         }
-                        ui.label("one USB stick in this laptop, 32 GB or less: it is erased.");
+                        ui.label("оставьте одну флешку до 32 ГБ. Данные будут стёрты.");
                     });
-                    step(ui, "3", if up { "Car: ignition on, wait 2 min. Stick into the GLOVEBOX USB. A menu comes up: turn the iDrive \
-                        knob to Update CarPlay, press. It restarts by itself. Don't pull it before." } else if cp { "Car: ignition on, wait 2 min. Stick into the GLOVEBOX USB. A menu comes up: turn the iDrive \
-                        knob to Install CarPlay, press. It restarts by itself. Don't pull it before." } else { "Car: ignition on, wait until the CIC has started. Stick into \
-                        the car's USB. It installs and restarts by itself. Don't pull it before." });
-                    step(ui, "4", if up { "Stick out, iPhone in as before." } else if cp { "Stick out. CD/Multimedia > CarPlay > Connect, iPhone into the glovebox USB, allow CarPlay. \
-                        First time: 1-2 min." } else if new { "Stick out, phone in with a data cable: Multimedia > Android Auto > Connect." } else { "Stick out, phone in with a data cable: Multimedia > Android Auto > Conectar Android Auto." });
+                    step(ui, "3", if up { "Включите зажигание, подождите 2 минуты. Вставьте флешку в USB бардачка. Выберите контроллером iDrive пункт Update CarPlay и нажмите на контроллер. Не извлекайте флешку до автоматического перезапуска." } else if cp { "Включите зажигание, подождите 2 минуты. Вставьте флешку в USB бардачка. Выберите контроллером iDrive пункт Install CarPlay и нажмите на контроллер. Не извлекайте флешку до автоматического перезапуска." } else { "Включите зажигание и дождитесь запуска CIC. Вставьте флешку в USB автомобиля. Дождитесь автоматической установки и перезапуска, затем извлеките флешку." });
+                    step(ui, "4", if up { "Извлеките флешку и подключите iPhone как раньше." } else if cp { "Извлеките флешку. Выберите CD/Мультимедиа → CarPlay → Connect, подключите iPhone к USB бардачка и разрешите CarPlay. Первый запуск занимает 1–2 минуты." } else if new { "Извлеките флешку, подключите телефон кабелем передачи данных. Выберите «Мультимедиа» → Android Auto → Connect." } else { "Извлеките флешку, подключите телефон кабелем передачи данных. Выберите «Мультимедиа» → Android Auto → Conectar Android Auto." });
                     ui.horizontal_wrapped(|ui| {
                         ui.label(RichText::new("5").strong().color(BLUE).size(16.0));
-                        if ui.add(egui::Button::new("Read CIC result").min_size(egui::vec2(160.0, 28.0))).clicked() {
+                        if ui.add(egui::Button::new("Результат CIC").min_size(egui::vec2(160.0, 28.0))).clicked() {
                             self.start("cic-result", ctx);
                         }
-                        ui.label("not working? Stick back in this laptop: it tells you what to do.");
+                        ui.label("Есть проблемы? Вставьте флешку в ноутбук для диагностики.");
                     });
                     if cp {
-                        ui.hyperlink_to("Wireless on CIC, get the adapter: TP-Link Archer T2UB Nano (the one WITH Bluetooth)", ADAPTER_CIC);
+                        ui.hyperlink_to("Беспроводной режим CIC требует TP-Link Archer T2UB Nano (с Bluetooth)", ADAPTER_CIC);
                     }
                 });
                 egui::Frame::group(ui.style()).inner_margin(10.0).show(ui, |ui| {
                     ui.set_width(ui.available_width());
-                    egui::CollapsingHeader::new("Common problems and answers").default_open(false).show(ui, |ui| {
+                    egui::CollapsingHeader::new("Частые вопросы").default_open(false).show(ui, |ui| {
                         let qa = |ui: &mut egui::Ui, q: &str, a: &str| {
                             ui.label(RichText::new(q).strong());
                             ui.add(egui::Label::new(RichText::new(a).weak()).wrap());
                             ui.add_space(4.0);
                         };
                         if cp {
-                            qa(ui, "The menu says CIC Unsupported", "With Install CarPlay in the menu: the coding is missing, REMOTE_HMI = aktiv in \
-                                CIC / HU_CIC. With only Extract FS0 and Close: your CIC software is not known to CarPlay yet. Nothing is changed.");
-                            qa(ui, "CarPlay opens by itself and you don't want that", "Stick in again: menu > Config > Auto-open: OFF.");
-                            qa(ui, "Nothing happens when the stick is in", "Wait until the CIC has fully started (2 min), then plug in. Use the \
-                                glovebox port. Make the stick again with this app; try another stick (USB 2, 32 GB or less).");
-                            qa(ui, "No CarPlay in the CD/Multimedia menu", "Check the coding: REMOTE_HMI = aktiv in CIC / HU_CIC. It is on already? A known bug of CarPlay on CIC software B1003-500-0947B, not your car: wait for its next version. \
-                                Then plug the stick in once more. Read CIC result says if the install itself worked.");
-                            qa(ui, "CarPlay is in the menu, the iPhone does not connect", "No MFi files on the stick (Read CIC result says so), \
-                                the iPhone not in the glovebox port, or a charge-only cable. iPhone: Settings > General > CarPlay must be allowed. \
-                                Wait 2 minutes the first time.");
-                            qa(ui, "No sound in calls or Siri", "Code SVS = aktiv in CIC / HU_CIC.");
-                            qa(ui, "Wireless CarPlay", "Needs a USB Wi-Fi + Bluetooth stick with the RTL8821CU chip (TP-Link Archer T2UB Nano). \
-                                The T2U Nano (no B, no Bluetooth) is for the original NBT and does not work here. \
-                                Get wired CarPlay working first.");
-                            qa(ui, "\"This CIC's software is not supported\"", "CarPlay knows most 2009-2012 CIC software, not all. Nothing \
-                                is broken; a newer version of this app may bring yours.");
-                            qa(ui, "Take CarPlay off again", "Remove CarPlay, below: it makes the project's remove stick, no menu. Or on the install stick: Uninstall CarPlay in the menu.");
+                            qa(ui, "В меню указано CIC Unsupported", "Если доступен Install CarPlay, проверьте REMOTE_HMI = aktiv в CIC / HU_CIC. Если доступны только Extract FS0 и Close, версия ПО CIC пока неизвестна CarPlay. Изменений нет.");
+                            qa(ui, "Как отключить автозапуск CarPlay", "Снова вставьте флешку и выберите Config → Auto-open: OFF.");
+                            qa(ui, "При подключении флешки ничего не происходит", "Дождитесь полного запуска CIC (2 минуты) и вставьте флешку в USB бардачка. Подготовьте её заново или попробуйте другую (USB 2.0, до 32 ГБ).");
+                            qa(ui, "Нет CarPlay в меню CD/Мультимедиа", "Проверьте REMOTE_HMI = aktiv в CIC / HU_CIC. Если уже включено, возможна известная ошибка CarPlay на ПО CIC B1003-500-0947B. Дождитесь обновления и снова вставьте флешку. Проверьте установку через «Результат CIC».");
+                            qa(ui, "CarPlay есть в меню, но iPhone не подключается", "Проверьте файлы MFi через «Результат CIC», порт USB бардачка и кабель передачи данных. На iPhone разрешите CarPlay в «Настройки» → «Основные» → CarPlay. При первом запуске подождите 2 минуты.");
+                            qa(ui, "Нет звука при звонках или в Siri", "Закодируйте SVS = aktiv в CIC / HU_CIC.");
+                            qa(ui, "Беспроводной CarPlay", "Нужен USB-адаптер Wi-Fi и Bluetooth на RTL8821CU (TP-Link Archer T2UB Nano). T2U Nano без Bluetooth предназначен для NBT и здесь не работает. Сначала настройте проводной CarPlay.");
+                            qa(ui, "\"This CIC's software is not supported\"", "Поддерживается большинство версий ПО CIC 2009–2012 годов. Это не поломка. Поддержка вашей версии может появиться в обновлении.");
+                            qa(ui, "Как удалить CarPlay", "Кнопка «Удалить CarPlay» ниже создаёт флешку для удаления без меню. На установочной флешке выберите Uninstall CarPlay.");
                         } else {
-                            qa(ui, "Nothing happens when the stick is in", "Wait until the CIC has fully started, then plug in. Make the stick \
-                                again with this app; try another stick.");
-                            qa(ui, "No Android Auto in the Multimedia menu", "The coding is missing (REMOTE_HMI = aktiv), the CIC's split screen \
-                                is on (turn it off), or the CIC software is not supported: Read CIC result tells you which.");
-                            qa(ui, "Take Android Auto off, or go back to the older version", "The project page, below: Releases > \
-                                AAPlugin-Uninstaller. Unpack it on an empty FAT32 stick and plug it into the car.");
-                            qa(ui, "The phone does not connect", "Your own head-unit certificate must be on the stick, and a data cable.");
+                            qa(ui, "При подключении флешки ничего не происходит", "Дождитесь запуска CIC и вставьте флешку. Подготовьте её заново или попробуйте другую.");
+                            qa(ui, "Нет Android Auto в меню «Мультимедиа»", "Проверьте REMOTE_HMI = aktiv, отключите разделение экрана CIC. Возможно, ПО CIC не поддерживается. Уточните через «Результат CIC».");
+                            qa(ui, "Как удалить Android Auto или вернуть старую версию", "На странице проекта ниже выберите Releases → AAPlugin-Uninstaller. Распакуйте на пустую флешку FAT32 и вставьте её в автомобиль.");
+                            qa(ui, "Телефон не подключается", "На флешке должен быть ваш сертификат ГУ. Используйте кабель передачи данных.");
                         }
                     });
                     ui.horizontal_wrapped(|ui| {
                         if cp {
                             let armed = self.confirm == Some("cic-remove");
-                            let mut b = egui::Button::new(if armed { self.erases() } else { "Remove CarPlay".into() }).min_size(egui::vec2(160.0, 28.0));
+                            let mut b = egui::Button::new(if armed { self.erases() } else { "Удалить CarPlay".into() }).min_size(egui::vec2(160.0, 28.0));
                             if armed {
                                 b = b.fill(RED.gamma_multiply(0.35));
                             }
@@ -1049,8 +1283,8 @@ impl App {
                             }
                         }
                         let project = if cp { crate::cic::CPL_PROJECT } else { crate::cic::PROJECT };
-                        ui.label("Made by:");
-                        link(ui, "project page", project);
+                        ui.label("Автор:");
+                        link(ui, "страница проекта", project);
                     });
                 });
             });
@@ -1068,13 +1302,13 @@ impl App {
             // the version big: a phone photo of this window shows at once which one the user has
             ui.label(bold(concat!("v", env!("CARGO_PKG_VERSION")), 15.0).color(LIGHT_BLUE));
         });
-        link(ui, "by esysmax", ESYSMAX);
+        link(ui, "от esysmax", ESYSMAX);
         let item = |ui: &mut egui::Ui, on: bool, text: &str| {
             ui.add(egui::Button::selectable(on, RichText::new(text).size(14.0)).min_size(egui::vec2(ui.available_width(), 32.0)))
         };
         ui.with_layout(egui::Layout::top_down_justified(egui::Align::LEFT), |ui| {
             ui.add_space(10.0);
-            ui.label(RichText::new("YOUR CAR").size(12.0).weak());
+            ui.label(RichText::new("АВТОМОБИЛЬ").size(12.0).weak());
             for g in Unit::ALL {
                 let b = item(ui, self.tab == 0 && self.group == g, g.short()).on_hover_text(g.years());
                 if unit == Some(g) {
@@ -1093,12 +1327,12 @@ impl App {
             };
             tool(ui, 4, "CIC");
             ui.add_space(12.0);
-            ui.label(RichText::new("TOOLS").size(12.0).weak());
-            tool(ui, 3, "NBT Open SSH");
-            tool(ui, 1, "NBT Wireless (Radxa)");
-            tool(ui, 5, "Install for someone");
+            ui.label(RichText::new("ИНСТРУМЕНТЫ").size(12.0).weak());
+            tool(ui, 3, "NBT — открыть SSH");
+            tool(ui, 1, "NBT без кабеля (Radxa)");
+            tool(ui, 5, "Удалённая установка");
             ui.add_space(12.0);
-            tool(ui, 2, "About");
+            tool(ui, 2, "О программе");
         });
         ui.with_layout(egui::Layout::bottom_up(egui::Align::LEFT), |ui| {
             ui.add_space(8.0);
@@ -1122,26 +1356,26 @@ impl App {
     /// Install for someone: the car is somewhere else, reached through car-link.exe and a VPN
     fn remote_ui(&mut self, ui: &mut egui::Ui, running: bool) {
         for t in [
-            "1. The customer: laptop with the ENET cable in the car and any VPN app on; your PC on the same VPN.",
-            "2. The customer runs car-link.exe (from this folder, send them only that file) and reads you its code and VPN address.",
-            "3. Type them here. The line above turns green: then open their head unit in the menu, Check and Install as usual.",
+            "1. Клиент подключает ноутбук к автомобилю по ENET и включает VPN. Подключите свой ПК к той же VPN.",
+            "2. Клиент запускает car-link.exe (отправьте только этот файл из папки программы) и сообщает вам код и адрес VPN.",
+            "3. Введите данные ниже. Когда строка станет зелёной, выберите ГУ клиента в меню, нажмите «Проверить», затем «Установить».",
         ] {
             ui.label(t);
         }
         egui::Grid::new("remote").num_columns(2).spacing([12.0, 6.0]).show(ui, |ui| {
-            ui.label("Customer's address");
-            ui.add_enabled_ui(!running, |ui| field(ui, &mut self.remote_addr, "VPN address, e.g. 100.101.102.103", 260.0));
+            ui.label("Адрес клиента");
+            ui.add_enabled_ui(!running, |ui| field(ui, &mut self.remote_addr, "Адрес VPN, например 100.101.102.103", 260.0));
             ui.end_row();
-            ui.label("Car link code");
-            ui.add_enabled_ui(!running, |ui| field(ui, &mut self.remote_code, "6 digits", 120.0));
+            ui.label("Код подключения");
+            ui.add_enabled_ui(!running, |ui| field(ui, &mut self.remote_code, "6 цифр", 120.0));
             ui.end_row();
-            ui.label("Head unit SSH key");
-            ui.add_enabled_ui(!running, |ui| field(ui, &mut self.host_key, "optional: SHA256:... from an earlier Check", 260.0));
+            ui.label("Ключ SSH головного устройства");
+            ui.add_enabled_ui(!running, |ui| field(ui, &mut self.host_key, "Необязательно, SHA256:... из прошлой проверки", 260.0));
             ui.end_row();
         });
-        ui.label("Leave address and code empty for a car on your own cable.");
-        ui.label(RichText::new("Optional: with the key from an earlier job on that car, the app logs in only to that head unit. Every job shows the key in Details.").weak().size(12.5));
-        ui.label(RichText::new("Any remote-desktop app the customer already has works too: they share the code, you connect.").weak().size(12.5));
+        ui.label("При прямом подключении кабелем оставьте адрес и код пустыми.");
+        ui.label(RichText::new("Если указать ключ из прошлой операции, программа войдёт только на это ГУ. Ключ отображается в разделе «Подробности».").weak().size(12.5));
+        ui.label(RichText::new("Можно использовать программу удалённого рабочего стола клиента. Клиент сообщает код, вы подключаетесь.").weak().size(12.5));
     }
 
     /// the Apps list of the head unit picked in the menu
@@ -1154,14 +1388,14 @@ impl App {
         let packages = self.s.lock().unwrap().packages; // None: still looking (a few seconds): no line yet
         match packages {
             Some(n) if n == total => {
-                ui.label(RichText::new("Ready for the car without internet. Only HUD Plus, the Open buttons and the CIC stick download the first time: click those at home.").small().color(GREEN));
+                ui.label(RichText::new("Готово к работе без интернета. HUD Plus, кнопки «Открыть» и флешка CIC требуют загрузки при первом запуске. Сделайте это дома.").small().color(GREEN));
             }
             // run from inside the zip: Windows unpacks only the exe to a temp folder, the packages are not next to it
             _ if self.exe_dir.to_string_lossy().to_lowercase().contains("\\appdata\\local\\temp\\") => {
-                ui.label(RichText::new("This app runs from inside the zip. Close it, right-click the zip > Extract All, then run NBT-CarPlay.exe from the unzipped folder.").small().color(ORANGE));
+                ui.label(RichText::new("Программа запущена из ZIP. Закройте её, нажмите правой кнопкой на архив, выберите «Извлечь всё» и запустите «NBT-CarPlay-RU.exe» из распакованной папки.").small().color(ORANGE));
             }
             Some(n) => {
-                ui.label(RichText::new(format!("{n} of {total} app packages on this laptop. Open this app once with internet (Wi-Fi) before you go to the car: it gets the rest by itself.")).small().color(ORANGE));
+                ui.label(RichText::new(format!("На ноутбуке {n} из {total} пакетов. Перед поездкой запустите программу с интернетом (Wi-Fi). Остальные пакеты загрузятся автоматически.")).small().color(ORANGE));
             }
             None => {}
         }
@@ -1182,11 +1416,10 @@ impl App {
         if !fixes.is_empty() {
             // a Check that names the fix opens the list
             let open = (log.contains("click Fix iDrive controller") || crate::test_hook("NBT_GUI_FIXES").is_some()).then_some(true);
-            egui::CollapsingHeader::new("Fixes: only if something does not work").open(open).show(ui, |ui| {
+            egui::CollapsingHeader::new("Исправления при неполадках").open(open).show(ui, |ui| {
                 if g == Unit::Nbt {
-                    ui.label(bold("No sound in CarPlay or Android Auto", 14.5));
-                    ui.label("On the car's screen, in CarPlay's settings: change the audio source from F3 to F6, then click Reboot head unit. \
-                        Helped other owners; on some older NBT software it does not.");
+                    ui.label(bold("Нет звука в CarPlay или Android Auto", 14.5));
+                    ui.label("В настройках CarPlay на экране автомобиля смените источник звука с F3 на F6 и нажмите «Перезагрузить ГУ». На некоторых старых версиях ПО NBT это не помогает.");
                     ui.separator();
                 }
                 for a in fixes {
@@ -1206,18 +1439,18 @@ impl App {
             if !a.url.is_empty() && width > 50.0 {
                 ui.scope(|ui| {
                     ui.set_max_width(width);
-                    let by = egui::Label::new(RichText::new(format!("by {}", a.author())).size(12.0).weak()).truncate().sense(egui::Sense::click());
+                    let by = egui::Label::new(RichText::new(format!("от {}", a.author())).size(12.0).weak()).truncate().sense(egui::Sense::click());
                     if ui.add(by).on_hover_text(a.url).clicked() {
                         ui.ctx().open_url(egui::OpenUrl::new_tab(a.url));
                     }
                 });
             }
             if a.new {
-                ui.label(RichText::new("new").small().color(AMBER));
+                ui.label(RichText::new("новое").small().color(AMBER));
             }
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| match a.btn {
                 Btn::InStore => {
-                    ui.label(RichText::new("in the Store").weak().size(12.0));
+                    ui.label(RichText::new("в магазине").weak().size(12.0));
                 }
                 Btn::Open(action, label) => {
                     // its author's installer, on this laptop: it connects, installs and removes by itself
@@ -1231,7 +1464,7 @@ impl App {
                     if sure {
                         let key = first;
                         let armed = self.confirm == Some(key);
-                        let mut b = Self::go(if armed { "Sure?" } else { first_label }, 96.0, main);
+                        let mut b = Self::go(if armed { "Точно?" } else { first_label }, 96.0, main);
                         if armed {
                             b = b.fill(RED.gamma_multiply(0.6));
                         }
@@ -1243,11 +1476,11 @@ impl App {
                     }
                 }
                 Btn::App => {
-                    if self.armed(ui, a.id, "Remove", "uninstall", ctx) {
+                    if self.armed(ui, a.id, "Удалить", "uninstall", ctx) {
                         self.pick(a);
                         self.start("uninstall", ctx);
                     }
-                    if ui.add(Self::go("Install", 96.0, main)).clicked() {
+                    if ui.add(Self::go("Установить", 96.0, main)).clicked() {
                         let no_ssh = { let g = self.s.lock().unwrap(); g.car.is_none() && g.searched && g.cable } && remote_target(&self.remote_addr, &self.remote_code).is_none();
                         if a.unit == Unit::Nbt && no_ssh {
                             // SSH closed (a stock NBT): the stick steps first, then the app goes on by itself
@@ -1272,12 +1505,12 @@ impl App {
             ui.hyperlink_to(RichText::new(label).size(12.0), url);
         }
         if let Some(url) = a.page {
-            ui.hyperlink_to(RichText::new("Project page").size(12.0), url);
+            ui.hyperlink_to(RichText::new("Страница проекта").size(12.0), url);
         }
-        egui::CollapsingHeader::new(RichText::new("In the car").size(12.0)).id_salt(a.id).default_open(crate::test_hook("NBT_GUI_INCAR").as_deref() == Some(a.id)).show(ui, |ui| {
+        egui::CollapsingHeader::new(RichText::new("В автомобиле").size(12.0)).id_salt(a.id).default_open(crate::test_hook("NBT_GUI_INCAR").as_deref() == Some(a.id)).show(ui, |ui| {
             ui.add(egui::Label::new(RichText::new(a.car).size(12.5)).wrap());
             ui.horizontal_wrapped(|ui| {
-                ui.label(RichText::new("Made by").size(12.0).weak());
+                ui.label(RichText::new("Автор").size(12.0).weak());
                 if a.url.is_empty() {
                     ui.label(RichText::new(a.by).size(12.0));
                 } else {
@@ -1290,7 +1523,7 @@ impl App {
     /// a Remove / Undo button: asks once more before its job; true when the job should start now (Btn::App picks it)
     fn armed(&mut self, ui: &mut egui::Ui, key: &'static str, label: &str, action: &'static str, ctx: &egui::Context) -> bool {
         let armed = self.confirm == Some(key);
-        let mut b = egui::Button::new(if armed { "Sure?" } else { label }).min_size(egui::vec2(84.0, 26.0));
+        let mut b = egui::Button::new(if armed { "Точно?" } else { label }).min_size(egui::vec2(84.0, 26.0));
         if armed {
             b = b.fill(RED.gamma_multiply(0.35));
         }
@@ -1324,7 +1557,7 @@ impl App {
 
     fn button(&mut self, ui: &mut egui::Ui, action: &'static str, label: &str, confirm: bool, ctx: &egui::Context) {
         let armed = self.confirm == Some(action);
-        let text = if armed { format!("Sure? Click again") } else { label.to_string() };
+        let text = if armed { format!("Подтвердите нажатием") } else { label.to_string() };
         let mut b = egui::Button::new(text).min_size(egui::vec2(132.0, 34.0));
         if armed {
             b = b.fill(RED.gamma_multiply(0.35));
@@ -1439,11 +1672,11 @@ impl eframe::App for App {
             }
             let g = self.group;
             let (title, about_it) = match self.tab {
-                1 => ("NBT Wireless (Radxa)", "Only for the original NBT, iDrive 4"),
-                2 => ("About", ""),
-                3 => ("NBT Open SSH", "Only for the original NBT, iDrive 4"),
-                4 => ("CIC", "iDrive 3, 2009 to 2013"),
-                5 => ("Install for someone", "The car is somewhere else"),
+                1 => ("NBT без кабеля (Radxa)", "Только для оригинального NBT с iDrive 4"),
+                2 => ("О программе", ""),
+                3 => ("NBT — открыть SSH", "Только для оригинального NBT с iDrive 4"),
+                4 => ("CIC", "iDrive 3, 2009–2013"),
+                5 => ("Удалённая установка", "Удалённое подключение"),
                 _ => (g.short(), g.years()),
             };
             ui.horizontal(|ui| {
@@ -1460,43 +1693,39 @@ impl eframe::App for App {
             let status = |ui: &mut egui::Ui| {
                 ui.horizontal(|ui| match (&car, searched, running) {
                     _ if incomplete_link => {
-                        ui.label("Enter the remote address and six-digit code, or clear both fields to use the local cable.");
+                        ui.label("Введите адрес и шестизначный код или очистите оба поля для подключения кабелем.");
                     }
                     (Some((h, p)), _, _) => {
                         dot(ui, GREEN);
-                        ui.label(RichText::new(format!("Head unit connected{}  ({h}, port {p})", unit.map(|u| format!(": {}", u.name())).unwrap_or_default())).strong());
+                        ui.label(RichText::new(format!("ГУ подключено{}  ({h}, порт {p})", unit.map(|u| format!(": {}", u.name())).unwrap_or_default())).strong());
                     }
                     (None, _, true) => {
                         ui.spinner();
-                        ui.label("Working with the head unit...");
+                        ui.label("Работа с головным устройством…");
                     }
                     (None, false, _) => {
                         ui.spinner();
-                        ui.label("Looking for the head unit...");
+                        ui.label("Поиск головного устройства…");
                     }
                     (None, true, _) if bad_code => {
                         dot(ui, RED);
-                        ui.label("The customer's car link refused the code: type the 6 digits its window shows now.");
+                        ui.label("Код отклонён. Введите текущие 6 цифр из окна клиента.");
                     }
                     (None, true, _) if remote.is_some() => {
                         dot(ui, Color32::GRAY);
-                        ui.label("No answer from the customer's car link: its window open, VPN on at both ends, ENET cable in, ignition on?");
+                        ui.label("Нет ответа. Проверьте окно car-link, VPN с обеих сторон, кабель ENET и зажигание.");
                     }
                     (None, true, _) if cable && adapter.is_some() => {
                         dot(ui, Color32::from_rgb(230, 170, 60));
-                        ui.add(egui::Label::new(format!("The car answers, but through a Wi-Fi ENET adapter or router (this laptop got {} from it). \
-                            The head unit is searched there too, but its SSH is usually only reached on a plain ENET cable: \
-                            the laptop's network port straight to the car's OBD port.", adapter.map(|a| a.to_string()).unwrap_or_default())).wrap());
+                        ui.add(egui::Label::new(format!("Автомобиль отвечает через Wi-Fi ENET или роутер (ноутбук получил адрес {}). Поиск продолжается, но для SSH обычно нужен прямой кабель ENET от сетевого порта ноутбука к OBD.", adapter.map(|a| a.to_string()).unwrap_or_default())).wrap());
                     }
                     (None, true, _) if cable => {
                         dot(ui, Color32::from_rgb(230, 170, 60));
-                        ui.add(egui::Label::new("The car answers on the ENET cable, but no head unit opens SSH (port 22 or 31). SSH is closed: \
-                            NBT - just click Install (it opens SSH with a USB stick: the NBT Open SSH page) or FeatureInstaller (FC); NBT EVO / EntryNav2 - their own SSH unlock. Just restarted? \
-                            The head unit can take another address for a few minutes: it keeps looking.").wrap());
+                        ui.add(egui::Label::new("Автомобиль отвечает по ENET, но SSH на портах 22 и 31 закрыт. Для NBT нажмите «Установить» (понадобится флешка, см. «NBT — открыть SSH») или используйте FeatureInstaller (FC). Для NBT EVO и EntryNav2 нужна отдельная разблокировка SSH. После перезапуска адрес ГУ может временно измениться. Поиск продолжается.").wrap());
                     }
                     (None, true, _) => {
                         dot(ui, Color32::GRAY);
-                        ui.label("No head unit yet: ENET cable in, ignition on, wait until iDrive has started.");
+                        ui.label("ГУ не найдено. Подключите ENET, включите зажигание и дождитесь запуска iDrive.");
                     }
                 });
             };
@@ -1525,16 +1754,16 @@ impl eframe::App for App {
                             status(ui);
                             // user root, always: only its password is asked
                             ui.horizontal(|ui| {
-                                ui.label("Root password").on_hover_text("User root. The password that came with your SSH unlock.");
-                                ui.add_enabled_ui(!running, |ui| secret(ui, &mut self.password, "from your SSH unlock", 200.0, &mut self.show_password));
-                                ui.add_enabled(!running, egui::Checkbox::new(&mut self.remember, "Remember"));
+                                ui.label("Пароль root").on_hover_text("Пользователь root. Используйте пароль, полученный при разблокировке SSH.");
+                                ui.add_enabled_ui(!running, |ui| secret(ui, &mut self.password, "пароль от SSH", 200.0, &mut self.show_password));
+                                ui.add_enabled(!running, egui::Checkbox::new(&mut self.remember, "Запомнить"));
                             });
                         });
                         if !running && code.is_none() {
                             let next = if car.is_some() {
-                                "Next: click Check. It reads your head unit and says what to do."
+                                "Нажмите «Проверить» для чтения данных ГУ и дальнейших инструкций."
                             } else {
-                                "Not sure which head unit you have? Cable in, then click Check: the app finds out and opens its page."
+                                "Не знаете тип ГУ? Подключите кабель и нажмите «Проверить». Программа определит ГУ и откроет его страницу."
                             };
                             egui::Frame::group(ui.style()).stroke(egui::Stroke::new(1.0, AMBER)).inner_margin(10.0).show(ui, |ui| {
                                 ui.set_width(ui.available_width());
@@ -1549,21 +1778,21 @@ impl eframe::App for App {
                         let max = (ui.available_height() - below - if ours { 46.0 } else { 0.0 }).max(130.0);
                         egui::ScrollArea::vertical().id_salt(("apps", g.arg())).max_height(max).auto_shrink([false, true]).show(ui, |ui| {
                             self.apps_ui(ui, car.is_some(), &log, &ctx);
-                            egui::CollapsingHeader::new("Before you start").id_salt(("before", g.arg())).show(ui, |ui| {
+                            egui::CollapsingHeader::new("Перед началом").id_salt(("before", g.arg())).show(ui, |ui| {
                                 for t in g.before() {
                                     ui.label(*t);
                                 }
-                                ui.label(RichText::new("The laptop does not sleep or lock while a job runs. Every job is saved in nbt-aa-history.txt.").weak());
-                                if ui.button("Open history").clicked() {
+                                ui.label(RichText::new("Во время работы сон и блокировка ноутбука отключены. История сохраняется в nbt-aa-history.txt.").weak());
+                                if ui.button("Открыть историю").clicked() {
                                     let _ = crate::system_cmd(r"System32\notepad.exe").arg(self.exe_dir.join("nbt-aa-history.txt")).spawn();
                                 }
                             });
                         });
                         if ours {
                             ui.horizontal_wrapped(|ui| {
-                                self.button(ui, "check", "Check", false, &ctx);
-                                self.button(ui, "reboot", "Reboot head unit", true, &ctx);
-                                self.button(ui, "logs", "Save logs", false, &ctx);
+                                self.button(ui, "check", "Проверить", false, &ctx);
+                                self.button(ui, "reboot", "Перезагрузить ГУ", true, &ctx);
+                                self.button(ui, "logs", "Сохранить логи", false, &ctx);
                             });
                         }
                     });
@@ -1576,61 +1805,61 @@ impl eframe::App for App {
                         ui.add(egui::ProgressBar::new(p).show_percentage());
                     }
                 }
-                let last = log.lines().rev().map(str::trim).find(|l| !l.is_empty()).unwrap_or("Starting...");
+                let last = log.lines().rev().map(str::trim).find(|l| !l.is_empty()).unwrap_or("Запуск…");
                 let file = |l: &str| l.split_whitespace().next().unwrap_or("").to_string();
                 let now = match last.split_once(' ') {
-                    Some(("write", rest)) => format!("Copying {}", file(rest)),
-                    Some(("same", rest)) => format!("Already there: {}", file(rest)),
-                    Some(("copy", rest)) => format!("Copying {}", file(rest)),
-                    Some(("card", rest)) => format!("SD card: {}", rest.to_lowercase()),
+                    Some(("write", rest)) => format!("Копирование {}", file(rest)),
+                    Some(("same", rest)) => format!("Уже есть — {}", file(rest)),
+                    Some(("copy", rest)) => format!("Копирование {}", file(rest)),
+                    Some(("card", rest)) => format!("SD-карта — {}", rest.to_lowercase()),
                     _ => last.to_string(),
                 };
                 ui.horizontal(|ui| {
                     ui.spinner();
-                    ui.label(now.as_str());
-                    if action == "radxa-make" && ui.button("Stop").on_hover_text("The card is then not finished.").clicked() {
+                    ui.label(if last.starts_with("card ") { display_ru(last.trim()) } else { display_ru(&now) });
+                    if action == "radxa-make" && ui.button("Стоп").on_hover_text("Запись карты останется незавершённой.").clicked() {
                         self.s.lock().unwrap().stop = true;
                     }
                 });
                 if self.close_warned {
-                    ui.colored_label(RED, if action == "radxa-make" { "The card is still being written. Wait, or click Stop first." } else { "Please wait: closing now would leave the job half done." });
+                    ui.colored_label(RED, if action == "radxa-make" { "Идёт запись карты. Дождитесь окончания или нажмите «Стоп»." } else { "Дождитесь завершения операции перед закрытием." });
                 }
             } else if let Some(c) = code {
                 let (color, text) = if c == 0 {
                     let t = match action {
-                        "install" => "Done. The head unit is restarting: keep the ignition on 2 minutes.",
-                        "uninstall" if log.contains("nothing to remove") => "Not installed: nothing to remove.",
-                        "uninstall" => "Removed. The head unit is restarting.",
-                        "reboot" => "The head unit is restarting.",
-                        "logs" => "Logs saved: the file is named in the details below.",
-                        "radxa-make" | "radxa-sd" => "SD card ready. Put it into the Radxa and power it; Set up Radxa after 3 minutes.",
-                        "radxa-setup" => "Radxa set up: it restarts by itself as the car Wi-Fi. Then plug it into the NBT.",
-                        "radxa-check" => "Radxa checked - see the details below.",
-                        "stick-normal" => "Your stick is a normal empty one again.",
-                        "ssh-stick" => "USB stick ready. Now steps 3 and 4 in the car.",
-                        "cic-stick" => "CIC stick ready. Now step 3 in the car.",
-                        "cic-update" => "Update stick ready. Now step 3 in the car: Update CarPlay.",
-                        "id6-installer" => "The ID6 App Installer is open: tick your apps there. Leave MStrobe and M Apps off.",
-                        "mynbt-apps" => "The myNBT Apps Manager is opening: Connect, pick your apps. Leave its CarPlay alone, yours stays.",
-                        "bav-ssh" => "Bavarian SSH Client is open: leave Car IP blank, Enable SSH, then Check here.",
-                        "evo-ssh" => "NBT EVO software 007.xxx: the SSH tool is open. A charger on the car, then its steps.",
-                        "mgu-ssh" => "MGU-SSH is open (as administrator): back up the coding first, then its one-click flow.",
-                        "mgu-first-install" => "The mgu Store installer is open in its own window: answer its questions there.",
-                        "mgu-uninstall" => "The mgu Store remover is open in its own window: it asks before it removes anything.",
-                        "cic-remove" => "Remove stick ready. In the car: CIC fully started, stick into the glovebox USB, wait for the restart.",
-                        "cic-result" => "The CIC's report is in the details below.",
-                        "knob-fix" if log.contains("fix added") => "Controller fix by esysmax added. The head unit is restarting: then try the iDrive controller in CarPlay.",
-                        "knob-unfix" if log.contains("fix removed") => "Controller fix removed. The head unit is restarting.",
-                        "wireless-install" => "Installed. Phone cable out, the USB Wi-Fi adapter in, then click Try it now.",
-                        "wireless-start" => "Running. Phone unlocked and on the car's Bluetooth: it comes up by itself in a minute or two. It worked? Start with car.",
-                        "wireless-enable" => "Done. Wireless starts with the car from now on.",
-                        "wireless-remove" if log.contains("nothing to remove") => "Not installed: nothing to remove.",
-                        "wireless-remove" => "Wireless removed. CarPlay with the cable stays.",
-                        "online-fix" if log.contains("online fix done") => "Fixed, by esysmax. The head unit is restarting: My BMW and remote lock should come back after a few minutes.",
-                        "online-undo" if log.contains("fix undone") => "Undone. The head unit is restarting.",
+                        "install" => "Готово. ГУ перезагружается. Не выключайте зажигание 2 минуты.",
+                        "uninstall" if log.contains("nothing to remove") => "Приложение не установлено. Удалять нечего.",
+                        "uninstall" => "Удалено. ГУ перезагружается.",
+                        "reboot" => "ГУ перезагружается.",
+                        "logs" => "Журналы сохранены. Имя файла указано ниже.",
+                        "radxa-make" | "radxa-sd" => "SD-карта готова. Вставьте её в Radxa и включите питание. Через 3 минуты нажмите «Настроить Radxa».",
+                        "radxa-setup" => "Radxa настроена и перезапустится в режиме автомобильного Wi-Fi. Затем подключите её к NBT.",
+                        "radxa-check" => "Проверка Radxa завершена. Подробности ниже.",
+                        "stick-normal" => "Флешка восстановлена и пуста.",
+                        "ssh-stick" => "Флешка готова. Выполните шаги 3 и 4 в автомобиле.",
+                        "cic-stick" => "Флешка CIC готова. Выполните шаг 3 в автомобиле.",
+                        "cic-update" => "Флешка обновления готова. В автомобиле выполните шаг 3 — Update CarPlay.",
+                        "id6-installer" => "В ID6 App Installer выберите приложения. Оставьте MStrobe и M Apps выключенными.",
+                        "mynbt-apps" => "В myNBT Apps Manager нажмите Connect и выберите приложения. Не меняйте CarPlay, чтобы сохранить текущую версию.",
+                        "bav-ssh" => "В Bavarian SSH Client оставьте Car IP пустым, нажмите Enable SSH, затем здесь «Проверить».",
+                        "evo-ssh" => "ПО NBT EVO 007.xxx. Открыта утилита SSH. Подключите зарядное устройство к АКБ и следуйте инструкциям.",
+                        "mgu-ssh" => "MGU-SSH запущен от администратора. Сохраните кодировку, затем запустите автоматическую процедуру.",
+                        "mgu-first-install" => "Установщик mgu Store открылся в отдельном окне. Ответьте на его вопросы.",
+                        "mgu-uninstall" => "Программа удаления mgu Store открыта в отдельном окне. Она запросит подтверждение.",
+                        "cic-remove" => "Флешка удаления готова. Дождитесь запуска CIC, вставьте флешку в USB бардачка и дождитесь перезагрузки.",
+                        "cic-result" => "Отчёт CIC приведён ниже.",
+                        "knob-fix" if log.contains("fix added") => "Исправление esysmax применено. После перезагрузки ГУ проверьте контроллер iDrive в CarPlay.",
+                        "knob-unfix" if log.contains("fix removed") => "Исправление контроллера отменено. ГУ перезагружается.",
+                        "wireless-install" => "Установлено. Отключите телефон, вставьте USB-адаптер Wi-Fi и нажмите «Пробный запуск».",
+                        "wireless-start" => "Запущено. Разблокируйте телефон и подключите к Bluetooth автомобиля. Подождите 1–2 минуты. Если всё работает, нажмите «Автозапуск».",
+                        "wireless-enable" => "Готово. Беспроводной режим включится при запуске автомобиля.",
+                        "wireless-remove" if log.contains("nothing to remove") => "Приложение не установлено. Удалять нечего.",
+                        "wireless-remove" => "Беспроводной режим удалён. Проводной CarPlay сохранён.",
+                        "online-fix" if log.contains("online fix done") => "Исправление esysmax применено. После перезагрузки ГУ подождите несколько минут до восстановления My BMW и дистанционной блокировки.",
+                        "online-undo" if log.contains("fix undone") => "Отменено. ГУ перезагружается.",
                         "online-fix" | "online-undo" | "knob-fix" | "knob-unfix" => UNCHANGED,
-                        "ssh-open" => "SSH set for good. Install CarPlay now; later let the car sleep: SSH then answers on port 22.",
-                        _ => "Done.",
+                        "ssh-open" => "SSH включён постоянно. Установите CarPlay. После перехода автомобиля в спящий режим SSH будет доступен на порту 22.",
+                        _ => "Готово.",
                     };
                     // a check says its own verdict: "All good ..." or the first thing to do
                     let lines: Vec<&str> = log.lines().map(str::trim).collect();
@@ -1642,37 +1871,47 @@ impl eframe::App for App {
                     // a fix that changed nothing says why in its last line
                     let why = log.lines().rev().map(str::trim).find(|l| !l.is_empty()).unwrap_or(t);
                     match (action, verdict) {
-                        ("logs", Some(v)) => (if v.starts_with("To do") { AMBER } else { GREEN }, format!("Logs saved. {v}")),
+                        ("logs", Some(v)) => (if v.starts_with("To do") { AMBER } else { GREEN }, format!("Журналы сохранены. {}", display_ru(&v))),
                         ("online-fix" | "online-undo" | "knob-fix" | "knob-unfix", _) if t == UNCHANGED => (GREEN, why.to_string()),
                         ("install" | "uninstall", _) if by_hand.is_some() => {
-                            (AMBER, format!("{} But the automatic restart did not work. {}", if action == "install" { "Installed." } else { "Removed." }, by_hand.unwrap_or("")))
+                            (AMBER, format!("{} Автоперезагрузка не удалась. {}", if action == "install" { "Установлено." } else { "Удалено." }, display_ru(by_hand.unwrap_or(""))))
                         }
                         ("cic-result", _) if log.lines().any(|l| l.starts_with("TO DO: ")) => (AMBER,
                             log.lines().find_map(|l| l.strip_prefix("TO DO: ")).unwrap_or_default().to_string()),
                         ("cic-result", _) if log.lines().any(|l| l.starts_with("RESULT: ")) => (GREEN,
                             log.lines().find_map(|l| l.strip_prefix("RESULT: ")).unwrap_or_default().to_string()),
                         ("cic-stick", _) if log.contains("CarPlay will NOT connect") => (AMBER,
-                            "Stick ready, but without your MFi identity: CarPlay will not connect until your own is on it (step 1).".to_string()),
+                            "Флешка готова, но без ваших файлов MFi подключение CarPlay невозможно (шаг 1).".to_string()),
                         ("cic-stick", _) if log.contains("will NOT connect") => (AMBER,
-                            "Stick ready, but without your certificate: Android Auto will not connect until your own is on it (step 1).".to_string()),
-                        ("install", _) if log.contains("already installed: nothing to do") => (GREEN, "Already installed: nothing to do.".to_string()),
+                            "Флешка готова, но без вашего сертификата подключение Android Auto невозможно (шаг 1).".to_string()),
+                        ("install", _) if log.contains("already installed: nothing to do") => (GREEN, "Уже установлено. Действия не требуются.".to_string()),
                         ("check" | "radxa-check", Some(v)) if v.starts_with("To do") => (AMBER, v),
                         ("check" | "radxa-check", Some(v)) => (GREEN, v),
                         _ => (GREEN, t.to_string()),
                     }
                 } else {
-                    let e = log.lines().rev().find_map(|l| l.trim().strip_prefix("ERROR: ")).unwrap_or("The job stopped before it was done.");
+                    let e = log.lines().rev().find_map(|l| l.trim().strip_prefix("ERROR: ")).unwrap_or("Операция прервана до завершения.");
                     let code = log.lines().rev().find_map(|l| l.trim().strip_prefix("ERROR CODE: ")).map(|c| format!("{c}: ")).unwrap_or_default();
                     (RED, format!("{code}{e}"))
                 };
                 // under an error: what it means and what to do, in plain words
                 let help = (c != 0).then(|| log.lines().rev().find_map(|l| l.trim().strip_prefix("WHAT TO DO: ")).unwrap_or(crate::STUCK));
+                let localized = text.split_once(": ").and_then(|(code, _)| error_ru(code).map(|(title, hint)| (format!("{code}: {title}"), hint)));
+                let (text, help) = match localized {
+                    Some((title, hint)) if c != 0 => {
+                        let detail = text.split_once(": ").map(|(_, e)| e).unwrap_or("");
+                        let ru = display_ru(detail);
+                        let title = if ru != detail { format!("{title}\n{ru}") } else { title };
+                        (title, Some(hint.to_owned()))
+                    },
+                    _ => (display_ru(&text), help.map(display_ru)),
+                };
                 egui::Frame::group(ui.style()).stroke(egui::Stroke::new(1.0, color)).inner_margin(10.0).show(ui, |ui| {
                     ui.set_width(ui.available_width());
                     copy_menu(&ui.add(egui::Label::new(RichText::new(&text).color(color).strong()).wrap()), &text);
                     if let Some(h) = help {
                         ui.add_space(4.0);
-                        copy_menu(&ui.add(egui::Label::new(RichText::new(format!("What to do: {h}"))).wrap()), h);
+                        copy_menu(&ui.add(egui::Label::new(RichText::new(format!("Что делать — {h}"))).wrap()), &h);
                     }
                 });
             }
@@ -1680,12 +1919,12 @@ impl eframe::App for App {
             if log.is_empty() {
                 return;
             }
-            egui::CollapsingHeader::new("Details").default_open(true).show(ui, |ui| {
-                if ui.small_button("Copy details").clicked() {
+            egui::CollapsingHeader::new("Подробности").default_open(true).show(ui, |ui| {
+                if ui.small_button("Копировать оригинал").clicked() {
                     ui.ctx().copy_text(log.to_string());
                 }
                 egui::ScrollArea::vertical().stick_to_bottom(true).auto_shrink([false, false]).show(ui, |ui| {
-                    let r = ui.add(egui::Label::new(RichText::new(log.as_str()).monospace().size(12.0)).wrap());
+                    let r = ui.add(egui::Label::new(RichText::new(log_ru(&log)).monospace().size(12.0)).wrap());
                     copy_menu(&r, log.as_str());
                 });
             });
@@ -1703,7 +1942,7 @@ extern "system" {
 /// right-click on a text that cannot be typed in: Copy takes all of it
 fn copy_menu(r: &egui::Response, text: &str) {
     r.context_menu(|ui| {
-        if ui.add_enabled(!text.is_empty(), egui::Button::new("Copy")).clicked() {
+        if ui.add_enabled(!text.is_empty(), egui::Button::new("Копировать")).clicked() {
             ui.ctx().copy_text(text.to_string());
             ui.close();
         }
@@ -1714,16 +1953,16 @@ fn copy_menu(r: &egui::Response, text: &str) {
 fn text_box(ui: &mut egui::Ui, text: &mut String, hint: &str, width: f32, hidden: bool) -> egui::Response {
     let r = ui.add(egui::TextEdit::singleline(text).password(hidden).hint_text(hint).desired_width(width));
     r.context_menu(|ui| {
-        if ui.add_enabled(!hidden && !text.is_empty(), egui::Button::new("Copy")).clicked() {
+        if ui.add_enabled(!hidden && !text.is_empty(), egui::Button::new("Копировать")).clicked() {
             ui.ctx().copy_text(text.clone());
             ui.close();
         }
-        if ui.button("Paste").clicked() {
+        if ui.button("Вставить").clicked() {
             r.request_focus();
             ui.ctx().send_viewport_cmd(egui::ViewportCommand::RequestPaste);
             ui.close();
         }
-        if ui.add_enabled(!text.is_empty(), egui::Button::new("Clear")).clicked() {
+        if ui.add_enabled(!text.is_empty(), egui::Button::new("Очистить")).clicked() {
             text.clear();
             ui.close();
         }
@@ -1739,7 +1978,7 @@ fn field(ui: &mut egui::Ui, text: &mut String, hint: &str, width: f32) {
 fn secret(ui: &mut egui::Ui, text: &mut String, hint: &str, width: f32, show: &mut bool) {
     ui.horizontal(|ui| {
         text_box(ui, text, hint, width, !*show);
-        if ui.button(if *show { "Hide" } else { "Show" }).clicked() {
+        if ui.button(if *show { "Скрыть" } else { "Показать" }).clicked() {
             *show = !*show;
         }
     });
@@ -1793,7 +2032,7 @@ pub fn run(exe_dir: PathBuf) {
         app.tab = 5;
     }
     let options = eframe::NativeOptions {
-        viewport: egui::ViewportBuilder::default().with_inner_size(if crate::test_hook("NBT_GUI_SMALL").is_some() { [760.0, 560.0] } else { [900.0, 690.0] }).with_min_inner_size([760.0, 560.0]).with_title(concat!("NBT CarPlay ", env!("CARGO_PKG_VERSION"))).with_icon(icon()).with_active(!test),
+        viewport: egui::ViewportBuilder::default().with_inner_size(if crate::test_hook("NBT_GUI_SMALL").is_some() { [760.0, 560.0] } else { [900.0, 690.0] }).with_min_inner_size([760.0, 560.0]).with_title(concat!("NBT CarPlay ", env!("CARGO_PKG_VERSION"), " RU")).with_icon(icon()).with_active(!test),
         ..Default::default()
     };
     let shot = app.shot.as_ref().map(|s| s.0.with_extension("err"));
@@ -1899,158 +2138,113 @@ impl AppEntry {
 }
 
 /// shown on every early row, and the same words in the README (a test keeps the two alike)
-const EARLY: &str = "Early access: not yet tested on iDrive 6/7";
+const EARLY: &str = "Ранний доступ. На iDrive 6/7 пока не проверено";
 const IDRIVE7_APPS: &str = "https://github.com/cauliflowermossgrape/idrive7-apps";
 const MGU_STORE: &str = "https://github.com/robertnisipeanu/mgu-store";
 
 static APPS: [AppEntry; 26] = [
     app!("app-nbt", Nbt, "CarPlay + Android Auto", "JayJay3071, valinet, nanaisu (nbt-android-auto)", UPSTREAM,
-        "Wired Apple CarPlay and Android Auto on the NBT screen, with the iDrive knob and the steering-wheel buttons.",
-        "Coding: REMOTE_HMI on in HU_NBT (TERMINAL_UI too if your NBT has it, never forced). After Install the NBT restarts: keep the ignition on \
-        2 minutes. Then plug the phone into the armrest USB port (iPhone unlocked, tap Trust); the first connection takes up \
-        to 3 minutes. It adds its own program files; BMW's software stays as it is. Remove takes its files off and restarts the NBT."),
-    app!("app-nbt-wireless", Nbt, "Wireless CarPlay + Android Auto", "aurimelisprojects (nbt-wireless)", WIRELESS,
-        "Experimental. No phone cable: the NBT's own Bluetooth and a TP-Link Archer T2U Nano USB Wi-Fi adapter (only this one).",
-        "SSH must work without the unlock stick (NBT Open SSH page > Make SSH permanent): the adapter needs its USB port. CarPlay must work with the cable first, and iDrive > CarPlay / Android Auto settings > \"Maintain Bluetooth\" must be off. After Install: \
-        phone paired with the car's Bluetooth, phone cable out, the adapter straight into that USB port (no hub). The cable still works when it is plugged in instead. \
-        It runs its own programs on the NBT: a fault can restart it, also while driving. Free, noncommercial use only. Remove takes it off again; CarPlay stays.",
-        new: true, buy: Some(("Get the adapter: TP-Link Archer T2U Nano (AC600, the one without Bluetooth)", ADAPTER)),
-        btn: Btn::Pair(("wireless-install", "Install"), ("wireless-remove", "Remove"))),
-    app!("app-nbt-wireless-on", Nbt, "Wireless: try it, then keep it on", "aurimelisprojects (nbt-wireless)", WIRELESS,
-        "Try it now runs it until the NBT restarts. Start with car: only after your phone has connected once.",
-        "Car parked. Click Try it now, phone unlocked: CarPlay or Android Auto comes up by itself, the first time in a minute or two. It worked? \
-        Start with car. If the NBT restarts twice within 3 minutes of a start, wireless switches itself off and the cable still works.",
-        new: true, btn: Btn::Pair(("wireless-start", "Try it now"), ("wireless-enable", "Start with car"))),
-    app!("app-nbt-mynbt", Nbt, "myNBT Apps (pick yours)", "Kammelleon (myNBT-iD4-Apps)", MYNBT,
-        "Apps under Vehicle information: performance dashboard, acceleration timer, trip and fuel, G-Force, temperatures, boost, tuning health, fault codes, xDrive.",
-        "Coding: REMOTE_HMI and TERMINAL_UI on in HU_NBT. Opens its author's own app manager on this laptop (checked, unchanged). In it: \
-        Auto-connect finds the head unit, type its root password, Connect, pick an app, Install, Restart NBT; ignition on for 2 minutes \
-        after that. Apps come off in the same manager. Leave its \"Android Auto and CarPlay\" alone: it would replace the CarPlay \
-        installed here. Not yet tried by us next to our CarPlay.",
-        new: true, btn: Btn::Open("mynbt-apps", "Open app manager")),
-    app!("app-nbt-knob", Nbt, "iDrive controller fix", "esysmax", ESYSMAX,
-        "Only if CarPlay works but the iDrive controller does nothing in it (older NBT software).",
-        "Fix adds one setting line for the controller and restarts the NBT: then try the controller in CarPlay. \
-        Undo takes the line out again and restarts.",
-        btn: Btn::Pair(("knob-fix", "Fix"), ("knob-unfix", "Undo"))),
-    app!("app-nbt-online", Nbt, "BMW online services", "esysmax", ESYSMAX,
-        "Only if My BMW, remote lock, BMW Online or the automatic clock stopped after you opened SSH with the USB stick.",
-        "The stick's unlock file stays on the NBT and blocks BMW's online connection. Fix stops it from starting and restarts \
-        the NBT; CarPlay stays. It needs SSH on port 22 (Make SSH permanent) and stops if that is missing. Undo puts it back. \
-        Owners fixed their cars this way; SSH gone afterwards = use the stick again.",
-        new: true, btn: Btn::Pair(("online-fix", "Fix"), ("online-undo", "Undo"))),
-    app!("app-evo-ssh", Evo, "Turn SSH on (once per car)", "Xayanix (nbt-evo-ssh-unlocker)", "https://github.com/Xayanix/nbt-evo-ssh-unlocker",
-        "Its author's tool turns root SSH on over the ENET cable. NBT EVO software 007.xxx only: the app checks that first.",
-        "The app first reads the head unit's software version (read only): anything but 007.xxx is refused, because the \
-        tool's file would stop that head unit from starting. Then it opens the tool (checked, unchanged; it needs Python 3, \
-        the app says how to get it). In it: Offline self-test, Detect, Test (shows the VIN), tick I understand the risk, \
-        Unlock SSH, type UNLOCK. A battery charger on the car. The head unit restarts in about 50 s; then leave Root \
-        password empty and click Check. To close SSH again: the tool's Restore factory (revert). It never touches FSC codes.",
-        new: true, btn: Btn::Open("evo-ssh", "Open SSH tool")),
-    app!("app-evo-bavssh", Evo, "Turn SSH on (until restart)", "ssh.bavarian-aa.uk (Bavarian SSH Client, free)", BAVSSH,
-        "Another free way: its author's client finds the car over the ENET cable and opens SSH until the next restart.",
-        "Opens its author's own program on this laptop (the official download, checked, unchanged; no Python needed). If \
-        Windows warns: More info, Run anyway. In it: leave Car IP blank, Enable SSH. Nothing is kept on the head unit: after a \
-        restart SSH is closed again, so open it again before the next install. Then leave Root password empty and click Check. \
-        It is free: if anyone sells it to you, it is a scam.",
-        new: true, btn: Btn::Open("bav-ssh", "Open SSH client")),
-    app!("app-evo-cpa", Evo, "CarPlay Advanced Settings", "st1ng (nbtevo-carplay-advanced)", NBTEVO,
-        "Full-screen CarPlay, the iDrive knob in it, directions in the cluster and HUD.",
-        "It does not turn CarPlay on: CarPlay must already work on the car. After Install iDrive restarts with it. One of \
-        CarPlay Advanced and Android Auto at a time: Remove the other first. Remove takes it off and restarts iDrive."),
+        "Проводные Apple CarPlay и Android Auto на экране NBT с управлением через iDrive и кнопки руля.",
+        "В HU_NBT включите REMOTE_HMI и при наличии TERMINAL_UI (без принудительного включения). После установки NBT перезапустится. Оставьте зажигание включённым на 2 минуты. Подключите телефон к USB подлокотника, разблокируйте iPhone и нажмите «Доверять». Первое подключение занимает до 3 минут. ПО BMW сохраняется. При удалении файлы приложения удаляются и NBT перезапускается."),
+    app!("app-nbt-wireless", Nbt, "Беспроводные CarPlay и Android Auto", "aurimelisprojects (nbt-wireless)", WIRELESS,
+        "Экспериментальный режим без кабеля. Используются Bluetooth NBT и USB-адаптер Wi-Fi TP-Link Archer T2U Nano (только эта модель).",
+        "Для адаптера нужен свободный USB. Включите постоянный SSH без флешки через «NBT — открыть SSH». Проверьте проводной CarPlay и отключите Maintain Bluetooth в настройках CarPlay / Android Auto в iDrive. После установки подключите телефон к Bluetooth автомобиля, отсоедините кабель и вставьте адаптер напрямую в USB без концентратора. Кабель можно вернуть вместо адаптера. Сбой программы может перезапустить NBT даже в движении. Только для бесплатного некоммерческого использования. Удаление сохраняет CarPlay.",
+        new: true, buy: Some(("Купить TP-Link Archer T2U Nano (AC600 без Bluetooth)", ADAPTER)),
+        btn: Btn::Pair(("wireless-install", "Установить"), ("wireless-remove", "Удалить"))),
+    app!("app-nbt-wireless-on", Nbt, "Беспроводной режим и автозапуск", "aurimelisprojects (nbt-wireless)", WIRELESS,
+        "Пробный запуск действует до перезагрузки NBT. Включайте автозапуск только после первого успешного подключения.",
+        "На стоянке разблокируйте телефон и нажмите «Пробный запуск». Первый запуск CarPlay или Android Auto занимает 1–2 минуты. После проверки включите «Автозапуск». При двух перезапусках NBT за 3 минуты беспроводной режим отключится, кабель продолжит работать.",
+        new: true, btn: Btn::Pair(("wireless-start", "Пробный запуск"), ("wireless-enable", "Автозапуск"))),
+    app!("app-nbt-mynbt", Nbt, "Выбор приложений myNBT", "Kammelleon (myNBT-iD4-Apps)", MYNBT,
+        "В разделе «Информация об автомобиле» появятся спортивные приборы, таймер разгона, данные поездки и расхода, перегрузки, температуры, наддув, параметры тюнинга, ошибки и xDrive.",
+        "Включите REMOTE_HMI и TERMINAL_UI в HU_NBT. В проверенном менеджере автора выберите Auto-connect, введите пароль root, нажмите Connect, выберите приложение, затем Install и Restart NBT. Оставьте зажигание включённым на 2 минуты. Удаление через тот же менеджер. Не выбирайте Android Auto and CarPlay, иначе текущий CarPlay будет заменён. Совместная работа пока не проверена.",
+        new: true, btn: Btn::Open("mynbt-apps", "Открыть менеджер")),
+    app!("app-nbt-knob", Nbt, "Контроллер iDrive", "esysmax", ESYSMAX,
+        "Только если CarPlay работает, но контроллер iDrive в нём не реагирует (старое ПО NBT).",
+        "Исправление добавляет строку настройки контроллера и перезапускает NBT. Проверьте iDrive в CarPlay. Отмена убирает строку и перезапускает ГУ.",
+        btn: Btn::Pair(("knob-fix", "Исправить"), ("knob-unfix", "Отменить"))),
+    app!("app-nbt-online", Nbt, "Онлайн-сервисы BMW", "esysmax", ESYSMAX,
+        "Только если после открытия SSH с флешки перестали работать My BMW, дистанционная блокировка, BMW Online или автосинхронизация часов.",
+        "Файл разблокировки с флешки остаётся на NBT и блокирует соединение BMW. Исправление отключает его запуск и перезапускает NBT, сохраняя CarPlay. Нужен постоянный SSH на порту 22, иначе операция остановится. Отмена возвращает файл в работу. Если SSH пропал, снова используйте флешку.",
+        new: true, btn: Btn::Pair(("online-fix", "Исправить"), ("online-undo", "Отменить"))),
+    app!("app-evo-ssh", Evo, "Включить SSH один раз", "Xayanix (nbt-evo-ssh-unlocker)", "https://github.com/Xayanix/nbt-evo-ssh-unlocker",
+        "Утилита автора включает SSH для root через ENET. Программа сначала проверит версию ПО NBT EVO. Поддерживается только 007.xxx.",
+        "Сначала проверяется версия ПО без записи. Поддерживается только 007.xxx, на других версиях файл утилиты помешает запуску ГУ. Проверенная утилита требует Python 3. Подключите зарядное устройство к АКБ. В утилите выберите Offline self-test, Detect, Test (показывает VIN), I understand the risk, Unlock SSH и введите UNLOCK. После перезапуска (около 50 с) оставьте пароль root пустым и нажмите «Проверить». Для возврата используйте Restore factory (revert). Коды FSC сохраняются.",
+        new: true, btn: Btn::Open("evo-ssh", "Утилита SSH")),
+    app!("app-evo-bavssh", Evo, "SSH до перезагрузки", "ssh.bavarian-aa.uk (Bavarian SSH Client, free)", BAVSSH,
+        "Бесплатный клиент находит автомобиль по ENET и открывает SSH до следующей перезагрузки.",
+        "Откроется проверенная оригинальная программа автора без Python. При предупреждении Windows доступны «Подробнее» и «Выполнить в любом случае». Оставьте Car IP пустым и выберите Enable SSH. После перезапуска SSH закрывается, перед новой установкой откройте снова. Оставьте пароль root пустым и нажмите «Проверить». Клиент бесплатен, продажа является мошенничеством.",
+        new: true, btn: Btn::Open("bav-ssh", "Клиент SSH")),
+    app!("app-evo-cpa", Evo, "Расширенные настройки CarPlay", "st1ng (nbtevo-carplay-advanced)", NBTEVO,
+        "Полноэкранный CarPlay, управление через iDrive, подсказки на панели приборов и HUD.",
+        "CarPlay должен уже работать. После установки iDrive перезапустится. Расширенные настройки CarPlay и Android Auto несовместимы. Сначала удалите другое приложение. Удаление перезапускает iDrive."),
     app!("app-evo-aa", Evo, "Android Auto", "nanaisu (NBT-AAD)", NBTAAD,
-        "Android Auto on the screen, over the car's CarPlay Wi-Fi. CarPlay must already work.",
-        "Connect the Android phone the way wireless CarPlay connects. It adds the Android Auto program, its menu and a \
-        firewall rule for it; Remove takes them off and puts the firewall file back as it was. One of CarPlay Advanced and \
-        Android Auto at a time.",
+        "Android Auto через Wi-Fi системы CarPlay. CarPlay должен уже работать.",
+        "Подключите Android как для беспроводного CarPlay. Устанавливаются Android Auto, меню и правило брандмауэра. Удаление возвращает исходный файл брандмауэра. Выберите одно приложение — расширенные настройки CarPlay или Android Auto.",
         new: true, android_auto: true),
     app!("app-evo-hud", Evo, "HUD Plus", "LeongKY (HUD Plus)", HUDPLUS,
-        "More head-up display pages: shift light, navigation and driving data. Cars with the factory HUD.",
-        "Tested on X5 F15 and 3 Series F30; the HUD layout is found by itself. After Install iDrive restarts by itself: \
-        My Vehicle > HUD Plus > tick HUD+ Enable. Untick it before you update or remove. Remove moves it aside (its settings \
-        are kept) and restarts iDrive.",
+        "Дополнительные страницы штатного HUD с индикатором переключения передач, навигацией и данными движения.",
+        "Проверено на X5 F15 и 3 Series F30. Конфигурация HUD определяется автоматически. После перезапуска iDrive откройте «Мой автомобиль» → HUD Plus и включите HUD+ Enable. Перед обновлением или удалением снимите флажок. Удаление сохраняет настройки и перезапускает iDrive.",
         new: true, app: Some("hudplus")),
-    app!("app-evo-id6", Evo, "ID6 Apps (pick yours)", "CalgonDD (Custom-ID6-Apps)", ID6APPS,
-        "18 apps under My Vehicle, 36 looks: boost, shift light, temperatures, tyres, fault codes, service history, 0-100 timer and more. iDrive 6.",
-        "Opens its author's own installer on this laptop (checked, unchanged; about 760 MB the first time, so click it once at home). In it: Find car (it fills in \
-        the password and the screen size), add your apps, Install, then restart iDrive with the volume knob. Apps \
-        come off in the same installer. Leave MStrobe and M Apps off: they flash the car's outside lights. MxDrive and MDPF are test versions that change things on the car (xDrive, particle filter).",
-        new: true, btn: Btn::Open("id6-installer", "Open installer")),
+    app!("app-evo-id6", Evo, "Выбор приложений ID6", "CalgonDD (Custom-ID6-Apps)", ID6APPS,
+        "18 приложений в разделе «Мой автомобиль», 36 тем. Наддув, переключение передач, температуры, шины, ошибки, история обслуживания, разгон 0–100 и другое. Для iDrive 6.",
+        "При первом запуске проверенного установщика автора потребуется около 760 МБ. Загрузите дома. Нажмите Find car для определения пароля и размера экрана, добавьте приложения, нажмите Install и перезапустите iDrive регулятором громкости. Удаление через тот же установщик. Оставьте MStrobe и M Apps выключенными, они вызывают мигание внешних огней. Тестовые MxDrive и MDPF меняют работу xDrive и сажевого фильтра.",
+        new: true, btn: Btn::Open("id6-installer", "Установщик")),
     app!("app-en-aa", EntryNav2, "Android Auto", "Jiraiya43 (EntryNav2-Android-Auto)", ENTRYNAV2,
-        "Android Auto on the EntryNav2 screen.",
-        "Plug the Android phone into the car's USB port. Can sit next to Apple CarPlay. If Android Auto runs, stop it first in \
-        iDrive (Media > Android Auto) before an update. Remove takes its files off and restarts the unit."),
+        "Android Auto на экране EntryNav2.",
+        "Подключите Android к USB автомобиля. Можно использовать вместе с Apple CarPlay. Перед обновлением остановите Android Auto в iDrive («Медиа» → Android Auto). Удаление убирает файлы и перезапускает ГУ."),
     app!("app-en-cp", EntryNav2, "Apple CarPlay", "Oğuz Karcan (EntryNav2-CarPlay)", ENCARPLAY,
-        "Apple CarPlay on the EntryNav2 screen, over the USB cable. Still being tested by its author.",
-        "Plug the iPhone into the car's USB port (unlocked, tap Trust). Can sit next to Android Auto. Remove takes its files \
-        off and restarts the unit.",
+        "Apple CarPlay на экране EntryNav2 через USB. Автор продолжает тестирование.",
+        "Подключите разблокированный iPhone к USB автомобиля и нажмите «Доверять». Совместимо с Android Auto. Удаление убирает файлы и перезапускает ГУ.",
         new: true, carplay: true, page: Some(crate::encarplay::PROJECT)),
     app!("app-en-boost", EntryNav2, "BoostDeck", "CallMeLewis (EntryNav-Apps)", ENAPPS,
-        "Eight live engine readings: boost, air-fuel ratio, temperatures. Made on a B58 engine.",
-        "Its own check runs first: if it says no (for example: restart the unit first), nothing is installed and you see why. \
-        After the restart: My Vehicle > BoostDeck. It only reads values. Remove keeps its settings.",
+        "Восемь показателей двигателя в реальном времени, включая наддув, состав смеси и температуры. Разработано на B58.",
+        "При неудачной предварительной проверке установка отменяется с указанием причины. После перезапуска откройте «Мой автомобиль» → BoostDeck. Только чтение. При удалении настройки сохраняются.",
         new: true, app: Some("boostdeck")),
     app!("app-en-shift", EntryNav2, "ShiftDeck", "CallMeLewis (EntryNav-Apps)", ENAPPS,
-        "Rev bar with shift lights, and road speed.",
-        "Its own check runs first. After the restart: My Vehicle > ShiftDeck. It only reads values. Remove keeps its settings.",
+        "Шкала оборотов с индикаторами переключения и скорость.",
+        "Сначала выполняется проверка. После перезапуска откройте «Мой автомобиль» → ShiftDeck. Только чтение. При удалении настройки сохраняются.",
         new: true, app: Some("shiftdeck")),
-    app!("app-en-codes", EntryNav2, "Engine Fault Codes", "CallMeLewis (EntryNav-Apps)", ENAPPS,
-        "Read and clear the engine's fault codes on the screen.",
-        "Its own check runs first. After the restart: My Vehicle > Engine Fault Codes. Clearing deletes the codes in the \
-        engine computer: read them first. Remove keeps its settings.",
+    app!("app-en-codes", EntryNav2, "Ошибки двигателя", "CallMeLewis (EntryNav-Apps)", ENAPPS,
+        "Просмотр и сброс ошибок двигателя на экране.",
+        "После проверки и перезапуска откройте «Мой автомобиль» → Engine Fault Codes. Перед сбросом прочитайте коды, они удаляются из блока двигателя. При удалении приложения настройки сохраняются.",
         new: true, app: Some("engine-codes")),
-    app!("app-mgu-ssh", Mgu, "1. Turn SSH on (once per car)", "cauliflowermossgrape (idrive7-8-ssh-root, MGU-SSH)",
+    app!("app-mgu-ssh", Mgu, "1. Включить SSH один раз", "cauliflowermossgrape (idrive7-8-ssh-root, MGU-SSH)",
         "https://github.com/cauliflowermossgrape/idrive7-8-ssh-root",
-        "Its author's tool turns root SSH on for good over the ENET cable. Once per head unit: never again after it worked.",
-        "Opens MGU-SSH (checked, unchanged) as administrator: Windows asks, answer Yes. In it: 1. back up the coding first \
-        (its preflight, or E-Sys): the flash clears the head unit's coding and its Digital Key pairings. 2. A battery \
-        charger on the car, ignition on, ENET cable in, then its one-click flow: it flashes, turns SSH on for good and saves \
-        root's key. 3. Settings reset afterwards? Recode the head unit from your backup (E-Sys). Never run the flash again: \
-        SSH stopped answering = its Enable (no flash); stuck on the programming screen = its Recovery > exit-prog. Never on \
-        a head unit that keeps restarting. The key it saves stays in its folder here, and step 2 uses it by itself.",
-        new: true, btn: Btn::Open("mgu-ssh", "Open SSH tool")),
-    app!("app-mgu-store", Mgu, "2. mgu Store (every app below)", "Robert Nisipeanu and IterioDev (mgu-store)", MGU_STORE,
-        "An app store on the car's screen: every app below is picked, installed, updated and removed there.",
-        "Open installer opens its author's installer in a window of its own (this laptop needs internet). It finds the head \
-        unit (the car's Wi-Fi hotspot or the ENET cable), signs in with the key step 1 saved (or asks for the key file), \
-        installs the Store and asks to \
-        restart the head unit: answer y. Then the Store tile is under Apps on the screen. Remove takes off everything the \
-        Store put on the head unit (it lists it and asks first). Once a day the Store sends an anonymous usage count: \
-        Store > Settings > Share usage statistics turns it off.",
-        new: true, btn: Btn::Pair(("mgu-first-install", "Open installer"), ("mgu-uninstall", "Remove"))),
-    app!("app-mgu-redline", Mgu, "Redline, G-Force, timers, dyno", "cauliflowermossgrape (idrive7-apps)", IDRIVE7_APPS,
-        "Rev bar and shift lights (also on the HUD), G-meter, 0-100 and drag timers, virtual dyno, brake test, oil warm-up guide.",
-        "In the Store (source idrive7-apps), iDrive 7. They draw at 60 frames a second with their own renderer. Use them \
-        parked or on a closed track.",
+        "Утилита автора включает постоянный доступ root по SSH через ENET. Достаточно одного раза на ГУ.",
+        "MGU-SSH запрашивает права администратора. Сохраните кодировку через preflight или E-Sys. Прошивка стирает кодировку ГУ и привязки Digital Key. Подключите зарядное устройство к АКБ, включите зажигание и подключите ENET. Автоматическая процедура прошивает ГУ, включает постоянный SSH и сохраняет ключ root для шага 2 в папке утилиты. При сбросе восстановите кодировку из копии через E-Sys. Не повторяйте прошивку. Если SSH не отвечает, используйте Enable (no flash), при зависании на экране программирования — Recovery → exit-prog. Не запускайте на циклически перезагружающемся ГУ.",
+        new: true, btn: Btn::Open("mgu-ssh", "Утилита SSH")),
+    app!("app-mgu-store", Mgu, "2. mgu Store для приложений ниже", "Robert Nisipeanu and IterioDev (mgu-store)", MGU_STORE,
+        "Магазин на экране автомобиля. Здесь можно выбрать, установить, обновить и удалить приложения ниже.",
+        "Установщику автора нужен интернет. Он найдёт ГУ через Wi-Fi автомобиля или ENET и использует ключ из шага 1 либо запросит файл. После установки магазина подтвердите перезапуск клавишей y. Магазин появится в приложениях. Удаление показывает список и запрашивает подтверждение удаления всех компонентов магазина. Ежедневную отправку анонимной статистики можно отключить в Store → Settings → Share usage statistics.",
+        new: true, btn: Btn::Pair(("mgu-first-install", "Установщик"), ("mgu-uninstall", "Удалить"))),
+    app!("app-mgu-redline", Mgu, "Обороты, перегрузки, таймеры, мощность", "cauliflowermossgrape (idrive7-apps)", IDRIVE7_APPS,
+        "Обороты и индикаторы переключения (включая HUD), перегрузки, таймеры разгона и заездов, виртуальный диностенд, тест тормозов и прогрев масла.",
+        "Магазин, источник idrive7-apps, iDrive 7. Собственный вывод графики при 60 кадрах/с. Используйте на стоянке или закрытой трассе.",
         new: true, btn: Btn::InStore),
     app!("app-mgu-vitals", Mgu, "M Vitals, Live Data, Service", "cauliflowermossgrape (idrive7-apps)", IDRIVE7_APPS,
-        "Sport gauges (boost, fuel pressures, timing, misfires, tyres), your own gauge screens and trips, the service items, ZF 8HP gearbox data.",
-        "In the Store (idrive7-apps), iDrive 7. These only read the car's values.",
+        "Спортивные приборы, наддув, давление топлива, зажигание, пропуски, шины, свои экраны, поездки, обслуживание и данные коробки ZF 8HP.",
+        "В магазине (idrive7-apps), iDrive 7. Только чтение данных.",
         new: true, btn: Btn::InStore),
     app!("app-mgu-edrive", Mgu, "eDrive", "cauliflowermossgrape (idrive7-apps)", IDRIVE7_APPS,
-        "Plug-in hybrids: real electric range, battery health, a charge log, live battery power and temperatures.",
-        "In the Store (idrive7-apps), iDrive 7. It only reads the car's values.",
+        "Подключаемые гибриды. Запас хода на электротяге, состояние батареи, журнал зарядки, мощность и температуры в реальном времени.",
+        "В магазине (idrive7-apps), iDrive 7. Только чтение данных.",
         new: true, btn: Btn::InStore),
     app!("app-mgu-scan", Mgu, "Fault Scanner, Engine Config, Ambient", "cauliflowermossgrape (idrive7-apps)", IDRIVE7_APPS,
-        "Fault codes of every control unit, the exhaust flap by driving mode, ambient light colour by driving mode.",
-        "In the Store (idrive7-apps), iDrive 7. These send commands to the car: Fault Scanner can clear the fault memory of \
-        every control unit (read the codes first, it asks twice); Engine Config's exhaust flap comes switched off (Disarmed) \
-        until you arm it; Ambient sets only the light's colour.",
+        "Ошибки всех блоков управления, настройка выпускной заслонки и цвета подсветки по режимам движения.",
+        "Магазин, idrive7-apps, iDrive 7. Эти приложения отправляют команды автомобилю. Fault Scanner очищает ошибки всех блоков после двух подтверждений. Сначала прочитайте коды. В Engine Config управление выпускной заслонкой выключено (Disarmed) до активации. Ambient меняет только цвет подсветки.",
         new: true, btn: Btn::InStore),
     app!("app-mgu-doom", Mgu, "Doom", "cauliflowermossgrape (idrive7-apps)", IDRIVE7_APPS,
-        "Doom (with the free Freedoom levels) for when you are parked.",
-        "In the Store (idrive7-apps), iDrive 7. The head unit restarts once at the end of its install, so the game can have \
-        the iDrive controller.",
+        "Doom с бесплатными уровнями Freedoom. Только на стоянке.",
+        "Магазин, idrive7-apps, iDrive 7. После установки ГУ перезапустится для управления игрой через iDrive.",
         new: true, btn: Btn::InStore),
-    app!("app-mgu-maps", Mgu, "Maps on cluster", "Robert Nisipeanu (idrive-apps)", "https://github.com/robertnisipeanu/idrive-apps",
-        "Your phone's CarPlay or Android Auto map on the instrument cluster, and on the HUD (experimental).",
-        "In the Store (source idrive-apps), iDrive 7 and 8. Restart the head unit when the Store asks, then in the car's \
-        settings: Instrument cluster > Central display area > Map view. It patches the head unit's CarPlay program (and \
-        Android Auto's where it can); Remove in the Store takes the patch off.",
+    app!("app-mgu-maps", Mgu, "Карты на панели приборов", "Robert Nisipeanu (idrive-apps)", "https://github.com/robertnisipeanu/idrive-apps",
+        "Карты CarPlay или Android Auto с телефона на панели приборов и HUD (экспериментально).",
+        "Магазин, источник idrive-apps, iDrive 7 и 8. По запросу перезапустите ГУ. В настройках автомобиля выберите «Панель приборов» → «Центральная область» → «Карта». Изменяет CarPlay и по возможности Android Auto на ГУ. Удаление через магазин отменяет изменения.",
         new: true, btn: Btn::InStore),
     app!("app-mgu-more", Mgu, "car-apps, System Monitor", "IterioDev (car-apps), hexlay (idrive7-system-monitor)", "https://github.com/IterioDev/car-apps",
-        "More apps and tools: car-apps mostly for iDrive 8, System Monitor (the head unit's own load) for iDrive 7.",
-        "In the Store: both are sources it comes with. Any other GitHub app source can be added in the Store (Sources > Add source).",
+        "Дополнительные приложения и инструменты. car-apps в основном для iDrive 8, System Monitor для контроля нагрузки ГУ iDrive 7.",
+        "Оба источника встроены в магазин. Другие источники GitHub добавляются через Sources → Add source.",
         new: true, btn: Btn::InStore),
 ];
 
@@ -2061,43 +2255,41 @@ impl Unit {
     }
     fn note(self) -> &'static str {
         match self {
-            Unit::Nbt => "BMW and MINI. ENET cable. SSH closed? Install opens it with a USB stick.",
-            Unit::Evo => "ENET cable. SSH closed? One of the first two rows turns it on; \
-                SSH already open: its root password below.",
-            Unit::EntryNav2 => "ENET cable. SSH must already be open. The app logs in by itself with EntryNav2's default password; another one (from BMW or your SSH unlock): type it below.",
-            Unit::Mgu => "MGU head unit. Two steps: turn SSH on once (first row), \
-                then the mgu Store: every app is picked on the car's screen.",
+            Unit::Nbt => "BMW и MINI. Кабель ENET. Если SSH закрыт, при установке понадобится флешка.",
+            Unit::Evo => "Кабель ENET. Если SSH закрыт, выберите один из первых двух вариантов. Если открыт, укажите пароль root ниже.",
+            Unit::EntryNav2 => "Кабель ENET. SSH должен быть открыт. Программа попробует стандартный пароль EntryNav2. Другой пароль от BMW или разблокировки SSH укажите ниже.",
+            Unit::Mgu => "ГУ MGU. Сначала включите SSH один раз в первой строке, затем установите mgu Store. Приложения выбираются на экране автомобиля.",
         }
     }
     fn years(self) -> &'static str {
         match self {
-            Unit::Nbt => "iDrive 4, 2013 to 2016", Unit::Evo => "iDrive 5 and 6, 2016 to 2019",
-            Unit::EntryNav2 => "iDrive 6 Entry, F and G series", Unit::Mgu => "most G series from 2019",
+            Unit::Nbt => "iDrive 4, 2013–2016", Unit::Evo => "iDrive 5 и 6, 2016–2019",
+            Unit::EntryNav2 => "iDrive 6 Entry, серии F и G", Unit::Mgu => "большинство G с 2019 г.",
         }
     }
     /// what must be right before the first Install
     fn before(self) -> &'static [&'static str] {
         match self {
             Unit::Nbt => &[
-                "1. Windows laptop on its charger, ENET cable from the laptop to the car's OBD port.",
-                "2. Car battery good (or a charger on it), ignition ON, iDrive fully started.",
-                "3. SSH open: the NBT Open SSH page (HU Tool unlock file on a USB stick in the NBT's USB port, armrest), or FeatureInstaller (FC).",
-                "4. Coding: REMOTE_HMI on in HU_NBT (E-Sys; save the old coding first). TERMINAL_UI too if your NBT has it: some work without it. Never force it.",
-                "5. Click Check first, then Install on your app. Keep the ignition on 2 minutes after the restart.",
-                "6. Stick out, iPhone in (unlocked), tap Trust. First connection up to 3 minutes.",
+                "1. Подключите ноутбук Windows к питанию и соедините его кабелем ENET с разъёмом OBD автомобиля.",
+                "2. Проверьте заряд АКБ или подключите зарядное устройство. Включите зажигание и дождитесь запуска iDrive.",
+                "3. Откройте SSH через «NBT — открыть SSH» (флешка с файлом HU Tool в USB подлокотника) или FeatureInstaller (FC).",
+                "4. Сохраните кодировку в E-Sys. В HU_NBT включите REMOTE_HMI и при наличии TERMINAL_UI. Некоторые ГУ работают без TERMINAL_UI. Не включайте принудительно.",
+                "5. Нажмите «Проверить», затем «Установить» у приложения. После перезапуска оставьте зажигание включённым на 2 минуты.",
+                "6. Извлеките флешку, подключите разблокированный iPhone и нажмите «Доверять». Первое подключение занимает до 3 минут.",
             ],
             Unit::Evo => &[
-                "1. Windows laptop on its charger, ENET cable to the car's OBD port. Car battery good, ignition ON, iDrive fully started.",
-                "2. Only for cars where CarPlay ALREADY works: this does NOT activate CarPlay.",
-                "3. CarPlay Advanced Settings or Android Auto, one of them at a time: to change, click Remove on the one that is on first.",
-                "4. SSH must be open: the first two rows turn it on; then type its root password above.",
+                "1. Подключите ноутбук Windows к питанию, ENET к OBD. Проверьте АКБ, включите зажигание и дождитесь запуска iDrive.",
+                "2. Только для автомобилей с работающим CarPlay. Установщик не активирует CarPlay.",
+                "3. Расширенные настройки CarPlay и Android Auto несовместимы. Перед сменой нажмите «Удалить» у текущего приложения.",
+                "4. Откройте SSH одним из первых двух способов и введите пароль root выше.",
             ],
             Unit::EntryNav2 => &[
-                "1. Windows laptop on its charger, ENET cable to the car's OBD port. Car battery good, ignition ON, iDrive fully started.",
-                "2. Its SSH must already be open: the app tries EntryNav2's default password by itself, or type yours above.",
-                "3. Android Auto and Apple CarPlay are separate apps, both can be on the car. If Android Auto runs, stop it first in iDrive (Media > Android Auto).",
+                "1. Подключите ноутбук Windows к питанию, ENET к OBD. Проверьте АКБ, включите зажигание и дождитесь запуска iDrive.",
+                "2. SSH должен быть открыт. Программа попробует стандартный пароль EntryNav2. Свой пароль введите выше.",
+                "3. Android Auto и Apple CarPlay могут быть установлены одновременно. Сначала остановите работающий Android Auto в iDrive («Медиа» → Android Auto).",
             ],
-            Unit::Mgu => &["Each button opens its author's own installer in a window of its own: it finds the car and asks its questions there."],
+            Unit::Mgu => &["Каждая кнопка открывает отдельное окно установщика автора. Он найдёт автомобиль и запросит нужные данные."],
         }
     }
     fn short(self) -> &'static str {
@@ -2141,6 +2333,25 @@ fn unit_kind(log: &str) -> Option<Unit> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn russian_templates_preserve_values() {
+        for &(key, ru) in super::catalogue_ru() {
+            assert_eq!(key.matches('§').count(), ru.matches('§').count(), "{key}");
+            assert_eq!(super::render_ru(&key.replace('§', "ABC"), key, ru).unwrap(), ru.replace('§', "ABC"), "{key}");
+        }
+    }
+
+    #[test]
+    fn russian_messages_keep_raw_log() {
+        let log = "  card Writing 50%\nERROR: No connection: no head unit answered on the ENET cable (looked at 169.254.1.2). Cable in, ignition on, iDrive started?\nERROR CODE: E11\n";
+        let view = super::log_ru(log);
+        assert!(view.contains("50%") && view.contains("ГУ не ответило") && view.contains("169.254.1.2") && view.contains("E11"), "{view}");
+        assert!(log.starts_with("  card Writing 50%"));
+        assert_eq!(super::display_ru("Found the head unit at 169.254.1.2:22"), "ГУ найдено на 169.254.1.2:22");
+        assert_eq!(super::display_ru("  raw: SSH-2.0"), "  raw: SSH-2.0");
+        assert_eq!(super::display_ru("write  path with spaces  123 bytes"), "Запись path with spaces — 123 байт");
+    }
+
     /// a password box in a window of its own, driven by clicks as a person does
     #[test]
     fn password_shows_copies_and_pastes() {
@@ -2180,16 +2391,16 @@ mod tests {
         };
         let dots = "\u{2022}".repeat(3);
         press(&dots, right, &mut text, &mut show);
-        assert_eq!(press("Copy", left, &mut text, &mut show).0, None); // hidden: not copied
-        press("Show", left, &mut text, &mut show);
+        assert_eq!(press("Копировать", left, &mut text, &mut show).0, None); // hidden: not copied
+        press("Показать", left, &mut text, &mut show);
         assert!(show);
         press("abc", right, &mut text, &mut show);
-        assert_eq!(press("Copy", left, &mut text, &mut show).0.as_deref(), Some("abc"));
+        assert_eq!(press("Копировать", left, &mut text, &mut show).0.as_deref(), Some("abc"));
         press("abc", right, &mut text, &mut show);
-        assert!(press("Paste", left, &mut text, &mut show).1);
+        assert!(press("Вставить", left, &mut text, &mut show).1);
         frame(vec![Event::Paste("XY".into())], &mut text, &mut show); // what Windows sends back
         assert!(text.contains("XY"), "{text}");
-        press("Hide", left, &mut text, &mut show);
+        press("Скрыть", left, &mut text, &mut show);
         assert!(!show);
     }
 

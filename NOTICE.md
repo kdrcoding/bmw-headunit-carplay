@@ -1,210 +1,133 @@
-# NOTICE
+# Уведомления об авторских правах и лицензиях (NOTICE)
 
-**NBT CarPlay** is made and published by esysmax (<https://esysmax.com>) as a free installer. It is based on nbt-android-auto by JayJay3071, Valentin Radu, nanaisu: <https://github.com/JayJay3071/nbt-android-auto>.
+Русская версия NBT CarPlay 1.2.5, изменена 26 декабря 2026 г.: тексты переведены участником сообщества и доработаны esysmax, работа с автомобилем не изменена. Лицензия та же, GPL-3.0-only. Оригинальные условия лицензий, обязательные уведомления и разрешения авторов сохраняются без изменений; при расхождениях применяется оригинал NOTICE.en.md.
 
-## This installer
+**NBT CarPlay** разработан и опубликован esysmax (<https://esysmax.com>) как бесплатный установщик. Основан на nbt-android-auto авторов JayJay3071, Valentin Radu, nanaisu: <https://github.com/JayJay3071/nbt-android-auto>.
 
-- It is a Rust rewrite of the Python installer of nbt-android-auto. That installer is GPL-3.0-only. This
-  program is therefore licensed under the GNU General Public License version 3 only (GPL-3.0-only); see
-  [LICENSE](LICENSE). Its complete source is published with every copy of the program.
-- `radxa/` (embedded into the program for the wireless bridge set-up), except `nbt-light.sh`, is Valentin Radu's GPL-3.0-only code
-  from nbt-android-auto. Each file keeps its own copyright and SPDX header.
-- `radxa/nbt-light.sh` is not Valentin Radu's: esysmax wrote it for this installer (GPL-3.0-only, see its header).
-- `car-link/` (`car-link.exe`, the customer's side of a remote install) is esysmax's own code for this installer,
-  GPL-3.0-only, using only Rust's standard library.
-- The window names its maker, esysmax, under its title and on About, and links to esysmax.com. The installer is free for
-  everyone and has no licence check. Its icon (`icon/nbt-carplay.ico`, `icon/icon-64.rgba`) was drawn for it and is
-  GPL-3.0-only like the rest.
+## Установщик
 
-## The NBT-SSH unlock file (built in, not GPL)
+- Это переписанный на Rust установщик проекта nbt-android-auto, исходный Python-установщик которого лицензирован по GPL-3.0-only. Поэтому программа распространяется по GNU General Public License версии 3 (только GPL-3.0-only); см. [LICENSE](LICENSE). Полный исходный код публикуется с каждой копией программы.
+- Код `radxa/` (встроенный для настройки беспроводного моста), кроме `nbt-light.sh`, принадлежит Valentin Radu и распространяется по GPL-3.0-only из nbt-android-auto. В каждом файле сохранены собственные заголовки copyright и SPDX.
+- `radxa/nbt-light.sh` написан esysmax для этого установщика, а не Valentin Radu (GPL-3.0-only, см. заголовок файла).
+- `car-link/` (`car-link.exe`, клиентская часть удалённой установки) — собственный код esysmax для этого установщика, GPL-3.0-only, использующий только стандартную библиотеку Rust.
+- Имя автора esysmax указано под заголовком окна и в разделе «О программе» со ссылкой на esysmax.com. Установщик бесплатен для всех, проверки лицензии нет. Значок (`icon/nbt-carplay.ico`, `icon/icon-64.rgba`) нарисован специально для него и тоже распространяется по GPL-3.0-only.
 
-`unlock/NBT_SSH.BIN` is HU Tool's NBT-SSH unlock file, built into the program unchanged for the Open SSH tab. Its
-author gave permission to share and include it: [notices/PERMISSION-hutool-nbt-ssh.txt](notices/PERMISSION-hutool-nbt-ssh.txt).
-It is not covered by this program's GPL-3.0 licence and stays its author's work.
+## Файл разблокировки NBT-SSH (встроенный, не GPL)
 
-## The CarPlay package (not part of this program)
+`unlock/NBT_SSH.BIN` — файл HU Tool для разблокировки NBT-SSH, встроенный без изменений для вкладки открытия SSH. Автор разрешил его включение и распространение: [notices/PERMISSION-hutool-nbt-ssh.txt](notices/PERMISSION-hutool-nbt-ssh.txt). Лицензия GPL-3.0 этой программы на него не распространяется; он остаётся работой своего автора.
 
-This program does not contain the CarPlay / Android Auto package. When the package is not on the PC yet, the
-installer downloads the official release zip of nbt-android-auto from its GitHub release:
+## Пакет CarPlay (не является частью программы)
 
-- release: <https://github.com/JayJay3071/nbt-android-auto/releases/tag/v2026.12.14>
-- file: `NBT-AndroidAuto-Python-2026.12.14.zip`
-- sha256: `8d73e42c5c69e4403a22ba83c05d0fe87f92498b71c0b85ef2bce10c5dd96aea` (as listed in that release's
-  SHA256SUMS.txt)
+Программа не содержит пакета CarPlay / Android Auto. Если его ещё нет на компьютере, установщик скачивает официальный ZIP-релиз nbt-android-auto с GitHub:
 
-The installer refuses any other file. It installs the package byte for byte as released, unmodified and
-unencrypted, with its About page and notices unchanged. The package is under its own licences: the PolyForm
-Noncommercial License 1.0.0 for the binary release, with Valentin Radu's GPL-3.0-only programs under his
-Additional Permission for Binary Releases. Its `nbt_carplay` (with FAAD2) is GPL-3.0. See the package's
-LICENSE.md and NOTICE.md.
+- Релиз: <https://github.com/JayJay3071/nbt-android-auto/releases/tag/v2026.12.14>
+- Файл: `NBT-AndroidAuto-Python-2026.12.14.zip`
+- SHA256: `8d73e42c5c69e4403a22ba83c05d0fe87f92498b71c0b85ef2bce10c5dd96aea` (из SHA256SUMS.txt релиза).
 
-## nbt-wireless (not part of this program)
+Другие файлы отвергаются. Пакет устанавливается побайтно в исходном виде, без изменений и шифрования, с неизменными страницей About и уведомлениями. У пакета собственные лицензии: PolyForm Noncommercial License 1.0.0 для бинарного релиза, программы Valentin Radu по GPL-3.0-only с его Additional Permission for Binary Releases. `nbt_carplay` (с FAAD2) — GPL-3.0. См. LICENSE.md и NOTICE.md пакета.
 
-For wireless CarPlay and Android Auto on the original NBT the installer puts nbt-wireless by aurimelisprojects on it
-(<https://github.com/aurimelisprojects/nbt-wireless>). It is not part of this program: the installer takes the
-project's official release zip (from its packages folder, or downloaded) and refuses any other file.
+## nbt-wireless (не является частью программы)
 
-- release: <https://github.com/aurimelisprojects/nbt-wireless/releases/tag/v2026.12.25>
-- file: `nbt-wireless-v2026.12.25.zip`
-- sha256: `54d71c44969eb1c65a31bf462a5a6c4a89fd1d69e4ad979a2ab0ad46037d6035`
+Для беспроводных CarPlay и Android Auto на классическом NBT используется nbt-wireless от aurimelisprojects (<https://github.com/aurimelisprojects/nbt-wireless>). Установщик берёт официальный ZIP из папки packages либо загружает его; другие файлы отвергаются.
 
-Its files are sent unchanged. `src/wireless.rs` puts them on the head unit: written in Rust for this program, with the same
-places, settings and safety order as the project's `install.py`, which is not included. nbt-wireless is licensed under the PolyForm Noncommercial License 1.0.0
-(<https://polyformproject.org/licenses/noncommercial/1.0.0>), some of its parts under the GNU General Public License v3.0
-(listed in its NOTICE): any noncommercial use; selling it, or a product or service that contains or installs it, needs its
-author's written permission.
+- Релиз: <https://github.com/aurimelisprojects/nbt-wireless/releases/tag/v2026.12.25>
+- Файл: `nbt-wireless-v2026.12.25.zip`
+- SHA256: `54d71c44969eb1c65a31bf462a5a6c4a89fd1d69e4ad979a2ab0ad46037d6035`
 
-## The EntryNav2 Android Auto package (not part of this program)
+Файлы передаются без изменений. `src/wireless.rs` устанавливает их на ГУ; он написан на Rust для данной программы, использует те же пути, настройки и порядок безопасных действий, что и `install.py` проекта, который не включён в программу. nbt-wireless лицензирован по PolyForm Noncommercial License 1.0.0 (<https://polyformproject.org/licenses/noncommercial/1.0.0>), некоторые части — GNU General Public License v3.0 (см. NOTICE проекта). Разрешено некоммерческое использование; для продажи программы либо продукта или услуги, содержащих или устанавливающих её, необходимо письменное разрешение автора.
 
-On an EntryNav2 head unit the installer puts EntryNav2-Android-Auto by Jiraiya43 on it
-(<https://github.com/Jiraiya43/EntryNav2-Android-Auto>). It is not part of this program: the installer downloads the
-project's official release archive when it is not on the PC yet and refuses any other file.
+## Android Auto для EntryNav2 (не часть программы)
 
-- release: <https://github.com/Jiraiya43/EntryNav2-Android-Auto/releases/tag/v1.1.0>
-- file: `entrynav2-android-auto-1.1.0-armhf.tar`
-- sha256: `9711337d4fc6f60d81ceabf694b79ee559fe421959bcdba47de6998c62ce0145` (as published next to it)
+Используется EntryNav2-Android-Auto от Jiraiya43 (<https://github.com/Jiraiya43/EntryNav2-Android-Auto>). При отсутствии на ПК скачивается официальный архив, другие файлы отвергаются.
 
-It is installed exactly as released, with the project's own install steps. It is licensed under the PolyForm
-Noncommercial License 1.0.0, © 2026 Jiraiya43: any noncommercial use, commercial use not allowed. See the
-LICENSE.md in that archive.
+- Релиз: <https://github.com/Jiraiya43/EntryNav2-Android-Auto/releases/tag/v1.1.0>
+- Файл: `entrynav2-android-auto-1.1.0-armhf.tar`
+- SHA256: `9711337d4fc6f60d81ceabf694b79ee559fe421959bcdba47de6998c62ce0145` (опубликована вместе с ним).
 
-## The EntryNav2 Apple CarPlay package (not part of this program)
+Устанавливается в неизменном виде по инструкции самого проекта. PolyForm Noncommercial License 1.0.0, © 2026 Jiraiya43: некоммерческое использование; коммерческое запрещено. См. LICENSE.md архива.
 
-When Apple CarPlay is picked for an EntryNav2 head unit, the installer puts EntryNav2-CarPlay by Oğuz Karcan on it
-(<https://github.com/oguzkarcan/EntryNav2-CarPlay>). It is not part of this program: the installer downloads the
-project's official release archive when it is not on the PC yet and refuses any other file.
+## Apple CarPlay для EntryNav2 (не часть программы)
 
-- release: <https://github.com/oguzkarcan/EntryNav2-CarPlay/releases/tag/v0.4.3>
-- file: `entrynav2-carplay-v0.4.3-armhf.tar.gz`
-- sha256: `05efaa655ad3395f3c2eecff8ef98f27475a1a405b438a9a903c4e1cd0c5f36d` (as published in the release's SHA256SUMS)
+Используется EntryNav2-CarPlay от Oğuz Karcan (<https://github.com/oguzkarcan/EntryNav2-CarPlay>). При отсутствии на ПК скачивается официальный архив, другие файлы отвергаются.
 
-It is sent unchanged and its own installer and uninstaller do the work. It is licensed under the GNU General Public
-License v3.0 or later, except platform files derived from EntryNav2-Android-Auto, which stay under the PolyForm
-Noncommercial License 1.0.0: not for commercial use as a whole. See LICENSE and THIRD_PARTY_NOTICES.md in that project.
+- Релиз: <https://github.com/oguzkarcan/EntryNav2-CarPlay/releases/tag/v0.4.3>
+- Файл: `entrynav2-carplay-v0.4.3-armhf.tar.gz`
+- SHA256: `05efaa655ad3395f3c2eecff8ef98f27475a1a405b438a9a903c4e1cd0c5f36d` (из SHA256SUMS релиза).
+
+Передаётся без изменений; используются его собственные установщик и деинсталлятор. GNU General Public License v3.0 или более поздняя, за исключением платформенных файлов из EntryNav2-Android-Auto, оставшихся под PolyForm Noncommercial License 1.0.0; в целом не для коммерческого использования. См. LICENSE и THIRD_PARTY_NOTICES.md проекта.
 
 > Required Notice: Copyright (c) 2026 Oğuz Karcan - EntryNav2-CarPlay
 >
 > Required Notice: Copyright (c) 2026 Jiraiya43 - EntryNav2 (EntryEvo) Android Auto
 
-## The NBT EVO CarPlay Advanced Settings package (not part of this program)
+## NBT EVO CarPlay Advanced Settings (не часть программы)
 
-On an NBT EVO head unit the installer puts CarPlay Advanced Settings by st1ng on it
-(<https://github.com/st1ng/nbtevo-carplay-advanced>). It is not part of this program: the installer downloads the
-project's official release zip when it is not on the PC yet and refuses any other file.
+Используется CarPlay Advanced Settings от st1ng (<https://github.com/st1ng/nbtevo-carplay-advanced>). Если пакета нет на компьютере, скачивается официальный ZIP, другие файлы отвергаются.
 
-- release: <https://github.com/st1ng/nbtevo-carplay-advanced/releases/tag/v1.5.3>
-- file: `nbtevo-carplay-advanced.zip`
-- sha256: `3089b0a1e01ea14cfd2c3a678832042264180eac784efb360662fa062adcfd6c`
+- Релиз: <https://github.com/st1ng/nbtevo-carplay-advanced/releases/tag/v1.5.3>
+- Файл: `nbtevo-carplay-advanced.zip`
+- SHA256: `3089b0a1e01ea14cfd2c3a678832042264180eac784efb360662fa062adcfd6c`
 
-Its installer and plugin files are sent unchanged and its own installer does the install. It is licensed under the
-PolyForm Noncommercial License 1.0.0 (Required Notice: Copyright 2026 nbtevo-carplay-advanced contributors; parts
-Copyright (c) 2026 nanaisu - NBT-AAD): any noncommercial use, commercial use not allowed. See LICENSE and NOTICE in
-that zip.
+Установщик и файлы плагина передаются без изменений, установка выполняется собственным установщиком проекта. PolyForm Noncommercial License 1.0.0 (Required Notice: Copyright 2026 nbtevo-carplay-advanced contributors; parts Copyright (c) 2026 nanaisu - NBT-AAD): некоммерческое использование, коммерческое запрещено. См. LICENSE и NOTICE архива.
 
-## The NBT EVO Android Auto package (not part of this program)
+## Android Auto для NBT EVO (не часть программы)
 
-When Android Auto is picked for an NBT EVO head unit, the installer puts NBT-AAD by nanaisu on it
-(<https://github.com/Sq00ky/Supra-iDrive6-Android-Auto>). It is not part of this program: the installer downloads the project's official release package when it is not on the PC yet and refuses any other file.
+Используется NBT-AAD от nanaisu (<https://github.com/Sq00ky/Supra-iDrive6-Android-Auto>). При отсутствии на ПК скачивается официальный пакет, другие файлы отвергаются.
 
-- release: <https://github.com/Sq00ky/Supra-iDrive6-Android-Auto/releases/tag/v1.9.133>
-- file: `com.github.sq00ky.android-auto-1.9.133.nbtpkg`
-- sha256: `fc05a3f82f47a9d0bfc5ea250b109be3385dc29988781837cd7dc2047f1b56d9`
+- Релиз: <https://github.com/Sq00ky/Supra-iDrive6-Android-Auto/releases/tag/v1.9.133>
+- Файл: `com.github.sq00ky.android-auto-1.9.133.nbtpkg`
+- SHA256: `fc05a3f82f47a9d0bfc5ea250b109be3385dc29988781837cd7dc2047f1b56d9`
 
-Its files are sent unchanged. NBT-AAD is free of charge and licensed under the PolyForm Noncommercial License 1.0.0
-(<https://polyformproject.org/licenses/noncommercial/1.0.0>): any noncommercial use; selling it, or bundling it with
-anything sold, is not permitted.
+Файлы передаются без изменений. NBT-AAD бесплатен и лицензирован по PolyForm Noncommercial License 1.0.0 (<https://polyformproject.org/licenses/noncommercial/1.0.0>): некоммерческое использование; продажа или включение в любой продаваемый комплект запрещены.
 
 > Required Notice: Copyright (c) 2026 nanaisu - NBT-AAD (https://github.com/Sq00ky/Supra-iDrive6-Android-Auto)
 
-## The CIC Android Auto package (not part of this program)
+## Android Auto для CIC (не часть программы)
 
-The CIC tab puts AAPlugin by josemalm32 on a USB stick (<https://github.com/josemalm32/bmw-cic-androidauto>). It is not
-part of this program and not in its release zip: the installer downloads the project's official release when the stick
-is made and refuses any other file.
+Вкладка CIC записывает на USB-накопитель AAPlugin от josemalm32 (<https://github.com/josemalm32/bmw-cic-androidauto>). Он не входит в программу и её ZIP: при подготовке накопителя скачивается официальный релиз, другие файлы отвергаются.
 
-- release: <https://github.com/josemalm32/bmw-cic-androidauto/releases/tag/1.1.2>
-- file: `AAPlugin-1.1.2-usb.zip`
-- sha256: `a313910725e2f279836c92a078ebedb55bd27a686c1a494a8ebc86f9ba64c9bc`
+- Релиз: <https://github.com/josemalm32/bmw-cic-androidauto/releases/tag/1.1.2>
+- Файл: `AAPlugin-1.1.2-usb.zip`
+- SHA256: `a313910725e2f279836c92a078ebedb55bd27a686c1a494a8ebc86f9ba64c9bc`
 
-Its files are copied unchanged, licence files included. The certificate and key in that zip (`AAHU.CRT`, `AAHU.KEY`)
-are not covered by its licence (its NOTICE says no head-unit certificate is included): they are never copied, kept
-or used; each user adds their own. AAPlugin is licensed under the PolyForm Noncommercial License 1.0.0: any
-noncommercial use; selling it, or devices or installation services that include it, needs josemalm32's written
-permission. It includes mbed TLS 3.6.7 (Apache License 2.0).
+Файлы копируются без изменений, в том числе лицензии. Сертификат и ключ из ZIP (`AAHU.CRT`, `AAHU.KEY`) не покрываются лицензией (в NOTICE указано, что сертификат ГУ не включён): они не копируются, не сохраняются и не используются; пользователь добавляет собственные. AAPlugin распространяется по PolyForm Noncommercial License 1.0.0: некоммерческое использование; продажа или устройства и услуги установки, содержащие его, требуют письменного разрешения josemalm32. Включает mbed TLS 3.6.7 (Apache License 2.0).
 
 > Required Notice: Copyright (c) 2026 josemalm32 (https://github.com/josemalm32)
 
-## The CIC CarPlay package (not part of this program)
+## CarPlay для CIC (не часть программы)
 
-With Apple CarPlay picked, the CIC tab puts CarPlay from bmw-cic-mmi on the USB stick
-(<https://github.com/wdijahah/bmw-cic-mmi>). It is not part of this program and not in its release zip: the installer
-downloads the project's official release when the stick is made and refuses any other file.
+Вкладка CIC записывает CarPlay из bmw-cic-mmi (<https://github.com/wdijahah/bmw-cic-mmi>) на USB. Он не входит в программу или её ZIP; при подготовке накопителя скачивается официальный релиз, другие файлы отвергаются.
 
-- release: <https://github.com/wdijahah/bmw-cic-mmi/releases/tag/2026.12.16>
-- file: `cic_install-2026.12.16.zip`
-- sha256: `6199277b1ae6190f34f132b78c424fb382edde3bd5d58c75f1a4b37ddf956a34`
-- Remove CarPlay: `cic_cpl-recovery.zip` of release 2026.12.15,
-  sha256 `c6a4d290e61107c18681a9841e371773d49c28a1c8f2bf2184162ee658a45be0`
+- Релиз: <https://github.com/wdijahah/bmw-cic-mmi/releases/tag/2026.12.16>
+- Файл: `cic_install-2026.12.16.zip`
+- SHA256: `6199277b1ae6190f34f132b78c424fb382edde3bd5d58c75f1a4b37ddf956a34`
+- Удаление CarPlay: `cic_cpl-recovery.zip` из релиза 2026.12.15, SHA256 `c6a4d290e61107c18681a9841e371773d49c28a1c8f2bf2184162ee658a45be0`.
 
-Its files are copied unchanged, licence files included. No MFi identity is in that zip or in this program; each user
-adds their own. CPPlugin, libcicplay and the c64avc decoder are licensed under the GNU General Public License v3.0;
-its `cicaalive` and `dspload` come from AAPlugin and stay under the PolyForm Noncommercial License 1.0.0
-(Required Notice: Copyright (c) 2026 josemalm32). Its install menu (`INSTMENU`) is under the same PolyForm license
-(Required Notice: Install menu by jmalm and scrypt_tokens). Its NOTICE file lists mbed TLS, lwIP and its other parts.
+Файлы копируются без изменений, включая лицензии. Ни ZIP, ни программа не содержат MFi identity; пользователь добавляет свою. CPPlugin, libcicplay и декодер c64avc лицензированы по GNU General Public License v3.0; `cicaalive` и `dspload` происходят из AAPlugin и остаются под PolyForm Noncommercial License 1.0.0 (Required Notice: Copyright (c) 2026 josemalm32). Меню установки (`INSTMENU`) — под той же лицензией PolyForm (Required Notice: Install menu by jmalm and scrypt_tokens). В NOTICE перечислены mbed TLS, lwIP и другие компоненты.
 
 > Copyright (C) 2026 CPL-CIC_Plugin contributors
 
-## More apps from other authors (not part of this program)
+## Другие приложения сторонних авторов (не часть программы)
 
-Each is its project's official release, checked against its sha256 and never changed:
+Каждый пакет — официальный релиз проекта, проверяемый по SHA256 и не изменяемый:
 
-- HUD Plus by LeongKY (<https://github.com/LeongKY/HUD-Plus>), release v1.0.9, `HUD-Plus-v1.0.9-Windows.zip`,
-  sha256 `5ece1e36d96655446b741fc7f219297c07b601b48f5c482a5954f19a7f5f2cbb`. Installed by the release's own head-unit
-  script (the part `scripts/Install-F15HudPlus.ps1` sends to the car), filled in as that script fills it. MIT License;
-  its menu plugin (`src/hudplus_plugin.cpp`, `libHUDPlus.so`) is under the PolyForm Noncommercial License 1.0.0.
+- HUD Plus от LeongKY (<https://github.com/LeongKY/HUD-Plus>), v1.0.9, `HUD-Plus-v1.0.9-Windows.zip`, SHA256 `5ece1e36d96655446b741fc7f219297c07b601b48f5c482a5954f19a7f5f2cbb`. Установка собственным скриптом релиза на ГУ (часть, которую отправляет `scripts/Install-F15HudPlus.ps1`), с теми же подстановками, что в скрипте. MIT License; плагин меню (`src/hudplus_plugin.cpp`, `libHUDPlus.so`) — PolyForm Noncommercial License 1.0.0.
   Required Notice: Copyright 2026 nbtevo-carplay-advanced contributors.
   Required Notice: Copyright (c) 2026 nanaisu - NBT-AAD (https://github.com/Sq00ky/Supra-iDrive6-Android-Auto).
-- BoostDeck, ShiftDeck and Engine Fault Codes from EntryNav-Apps by CallMeLewis
-  (<https://github.com/CallMeLewis/EntryNav-Apps>), release v0.1.3, each its own `*-0.1.3-armhf.tar`, installed by its
-  own `setup.sh`. MIT License (Copyright (c) 2026 ID6 Apps contributors; full text in `packages/README.txt`).
-- myNBT Apps Manager by Kammelleon (<https://github.com/Kammelleon/myNBT-iD4-Apps>), release v1.3.0,
-  `myNBT-Apps-Manager-1.3.0.exe`, sha256 `d571a884ef15f18e3d4b0ec2bfb1a23c587cf6a304e2eea07bd161da9c164de6`.
-  Not in the release zip: downloaded when its button is clicked and opened unchanged; it installs the apps itself.
-  GPL-3.0-only with an author attribution term; its readers contain a PolyForm Noncommercial 1.0.0 part, so a release
-  as a whole is for noncommercial use only.
+- BoostDeck, ShiftDeck и Engine Fault Codes из EntryNav-Apps от CallMeLewis (<https://github.com/CallMeLewis/EntryNav-Apps>), v0.1.3, отдельные архивы `*-0.1.3-armhf.tar`, каждый устанавливается своим `setup.sh`. MIT License (Copyright (c) 2026 ID6 Apps contributors; полный текст в `packages/README.txt`).
+- myNBT Apps Manager от Kammelleon (<https://github.com/Kammelleon/myNBT-iD4-Apps>), v1.3.0, `myNBT-Apps-Manager-1.3.0.exe`, SHA256 `d571a884ef15f18e3d4b0ec2bfb1a23c587cf6a304e2eea07bd161da9c164de6`. Не входит в ZIP; скачивается по нажатию кнопки и запускается без изменений, самостоятельно устанавливает приложения. GPL-3.0-only с условием указания авторства; его модули чтения содержат компонент PolyForm Noncommercial 1.0.0, поэтому релиз в целом только для некоммерческого использования.
   Required Notice: Copyright (c) 2026 nanaisu - NBT-AAD (https://github.com/Sq00ky/Supra-iDrive6-Android-Auto).
-- ID6 Apps by CalgonDD (<https://github.com/CalgonDD/Custom-ID6-Apps>), release v2.1.1,
-  `ID6-App-Installer-Windows-x64.zip`, sha256 `d3d97bb93d7fc05bb0fb9cdbad973cd7a97ce225fb19f0716f253476a60fd157`.
-  Not in the release zip: downloaded when its button is clicked, unpacked unchanged next to the app and opened; it
-  installs the apps itself. PolyForm Strict License 1.0.0 (free for personal use; not sold, copied on or installed for
-  payment); its third-party licences are in its folder.
+- ID6 Apps от CalgonDD (<https://github.com/CalgonDD/Custom-ID6-Apps>), v2.1.1, `ID6-App-Installer-Windows-x64.zip`, SHA256 `d3d97bb93d7fc05bb0fb9cdbad973cd7a97ce225fb19f0716f253476a60fd157`. Не входит в ZIP; скачивается по нажатию кнопки, распаковывается без изменений рядом с приложением и запускается, самостоятельно устанавливает приложения. PolyForm Strict License 1.0.0 (бесплатно для личного использования; нельзя продавать, распространять копии или устанавливать за плату); сторонние лицензии находятся в его папке.
   Required Notice: Copyright (c) 2026 CalgonDD (https://github.com/CalgonDD/Custom-ID6-Apps).
+- mgu Store от Robert Nisipeanu и IterioDev (<https://github.com/robertnisipeanu/mgu-store>), Windows-установщик `mgu-install-windows-x64.exe.gz` из релиза `installer` (опубликован 2026-11-01), SHA256 `ef2bd527c00336b33fc78b82ecb3d2605a77e8fbc8bfebb6cfe613109c147d3f`. Не входит в ZIP; скачивается по нажатию, распаковывается без изменений рядом с приложением и открывается в отдельном окне. Устанавливает Store, который устанавливает приложения на автомобиль из источников их авторов. GPL-3.0-or-later; сторонние компоненты перечислены в `THIRD_PARTY_NOTICES.md`.
+- NBT-Evo SSH Unlocker от Xayanix (<https://github.com/Xayanix/nbt-evo-ssh-unlocker>), коммит `1791228bb5d8`, все три файла проверяются по SHA256 (`notices/PERMISSION-xayanix-nbt-evo-ssh-unlocker.txt`). Используется с разрешения автора, не входит в ZIP, скачивается по нажатию и запускается без изменений собственным лаунчером.
+- MGU-SSH от cauliflowermossgrape (<https://github.com/cauliflowermossgrape/idrive7-8-ssh-root>), v1.4.0, `MGU-SSH-windows.zip`, SHA256 `68452a4389617fefc851ed435ef789353f15a38505b18230ed9db561359c3fe5`. Не входит в ZIP; скачивается по нажатию, распаковывается без изменений рядом с приложением и запускается, самостоятельно открывает root SSH; сохранённые ключи остаются в собственной папке. The Unlicense (общественное достояние).
 
-- mgu Store by Robert Nisipeanu and IterioDev (<https://github.com/robertnisipeanu/mgu-store>), its Windows installer
-  `mgu-install-windows-x64.exe.gz` from the release named `installer` (published 2026-11-01), sha256
-  `ef2bd527c00336b33fc78b82ecb3d2605a77e8fbc8bfebb6cfe613109c147d3f`. Not in the release zip: downloaded when its
-  button is clicked, unpacked unchanged next to the app and opened in a window of its own; it installs the Store, and
-  the Store installs every app on the car from its authors' own sources. GPL-3.0-or-later; its third-party parts are
-  listed in its `THIRD_PARTY_NOTICES.md`.
+## Папка packages в ZIP-релизе
 
-- NBT-Evo SSH Unlocker by Xayanix (<https://github.com/Xayanix/nbt-evo-ssh-unlocker>), commit `1791228bb5d8`, its
-  three files each checked by sha256 (`notices/PERMISSION-xayanix-nbt-evo-ssh-unlocker.txt`). Used with the author's
-  permission; not in the release zip: downloaded when its button is clicked and opened unchanged with its own launcher.
-- MGU-SSH by cauliflowermossgrape (<https://github.com/cauliflowermossgrape/idrive7-8-ssh-root>), release v1.4.0,
-  `MGU-SSH-windows.zip`, sha256 `68452a4389617fefc851ed435ef789353f15a38505b18230ed9db561359c3fe5`. Not in the release
-  zip: downloaded when its button is clicked, unpacked unchanged next to the app and opened; it turns root SSH on
-  itself, and the keys it saves stay in its own folder. The Unlicense (public domain).
+ZIP также включает вышеуказанные пакеты NBT, nbt-wireless, NBT EVO (два), EntryNav2 (два) и три архива EntryNav-Apps в отдельной папке `packages`. Каждый — официальный побайтно неизменённый релиз, SHA256 проверяется приложением, чтобы установка работала без интернета в машине. Они не являются частью программы и не покрываются её GPL: распространяются бесплатно для некоммерческого использования в соответствии с их лицензиями и всеми обязательными уведомлениями. В `packages/README.txt` перечислены проекты, лицензии и уведомления каждого пакета. Не продавайте их и не включайте в любые продаваемые комплекты.
 
-## The packages folder of the release zip
-
-The release zip also carries the NBT, nbt-wireless, NBT EVO (two) and EntryNav2 (two) packages above and the three
-EntryNav-Apps archives in a folder of their own (`packages`), each the official
-release byte for byte, unchanged, with its sha256 checked by the app, so every Install works in the car without
-internet. They are not part of this program and not under its GPL licence: they are passed on free of charge, for
-noncommercial use, as their licences allow, with every Required Notice; `packages/README.txt` lists each one with
-its project, licence and notices. Do not sell them or bundle them with anything sold.
-
-## Upstream notices (reproduced in full and unmodified; also shown on the installer's About tab)
+## Уведомления исходных проектов (полностью без изменений; также в разделе About установщика)
 
 Required Notice: Copyright (c) 2026 the NBT Android Auto contributors
 
@@ -214,7 +137,6 @@ Required Notice: Copyright (c) 2026 JayJay3071 and the NBT Android Auto contribu
 
 Required Notice: Copyright (c) 2026 nanaisu - NBT-AAD (https://github.com/Sq00ky/Supra-iDrive6-Android-Auto)
 
-Source of the GPL-3.0-only contributions: <https://github.com/JayJay3071/nbt-android-auto>
+Исходники компонентов GPL-3.0-only: <https://github.com/JayJay3071/nbt-android-auto>
 
-The full text of Valentin Radu's Additional Permission for Binary Releases is in
-[notices/PERMISSION-valinet-binary-releases.txt](notices/PERMISSION-valinet-binary-releases.txt), unmodified.
+Полный текст Additional Permission for Binary Releases от Valentin Radu сохранён без изменений в [notices/PERMISSION-valinet-binary-releases.txt](notices/PERMISSION-valinet-binary-releases.txt).

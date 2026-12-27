@@ -5,7 +5,8 @@ param([switch]$NoSign)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $version = (Select-String -LiteralPath (Join-Path $root 'Cargo.toml') -Pattern '^version = "(.+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
-$exeName = 'NBT-CarPlay.exe'
+$built = 'NBT-CarPlay.exe'   # cargo's name
+$exeName = 'NBT-CarPlay-RU.exe'
 Push-Location $root
 try {
     $env:AWS_LC_SYS_PREBUILT_NASM = '1'
@@ -20,10 +21,10 @@ try {
     cargo build --release --manifest-path car-link\Cargo.toml
     if ($LASTEXITCODE -ne 0) { throw 'cargo build car-link failed' }
 } finally { Pop-Location }
-$out = Join-Path $root "dist\NBT-CarPlay-$version"
+$out = Join-Path $root "dist\NBT-CarPlay-$version-RU"
 if (Test-Path $out) { Remove-Item -Recurse -Force $out }
 New-Item -ItemType Directory -Force (Join-Path $out 'notices') | Out-Null
-Copy-Item (Join-Path $root "target\release\$exeName") $out
+Copy-Item (Join-Path $root "target\release\$built") (Join-Path $out $exeName)
 Copy-Item (Join-Path $root 'car-link\target\release\car-link.exe') $out
 if ($NoSign) {
     Write-Host "  NOT signed (-NoSign: a local check build, never shipped)" -ForegroundColor Yellow
@@ -31,7 +32,7 @@ if ($NoSign) {
     $tool = Join-Path $env:USERPROFILE '.dotnet\tools\sign.exe'
     $azure = 'C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin'
     if (($env:PATH -split ';') -notcontains $azure) { $env:PATH = "$azure;$env:PATH" }
-    foreach ($e in @(@($exeName, 'NBT CarPlay'), @('car-link.exe', 'NBT CarPlay car link'))) {
+    foreach ($e in @(@($exeName, 'NBT CarPlay RU'), @('car-link.exe', 'NBT CarPlay car link'))) {
         & $tool code artifact-signing -ase 'https://eus.codesigning.azure.net' -asa 'esysmaxsign' -ascp 'esysmaxpublic' -act azure-cli -d $e[1] -u 'https://esysmax.com' -b $out $e[0] -v warning
         if ($LASTEXITCODE -ne 0) { throw 'Artifact Signing failed (az login expired?)' }
         $sig = Get-AuthenticodeSignature -LiteralPath (Join-Path $out $e[0])
@@ -43,29 +44,29 @@ if ($NoSign) {
 # the GPL program: each keeps its own licence, see notices\PACKAGES.txt), so every Install works with no internet
 $pk = Join-Path $out 'packages'
 New-Item -ItemType Directory $pk | Out-Null
-Copy-Item (Join-Path $root "target\release\$exeName") $pk
+Copy-Item (Join-Path $root "target\release\$built") (Join-Path $pk $exeName)
 # a Downloads folder of its own: the copies must land here, not be found in this PC's Downloads
 $home0 = $env:USERPROFILE; $env:USERPROFILE = $pk
 try { $p = Start-Process -FilePath (Join-Path $pk $exeName) -ArgumentList 'prefetch' -Wait -PassThru -WindowStyle Hidden } finally { $env:USERPROFILE = $home0 }
 Remove-Item (Join-Path $pk $exeName)
 if ($p.ExitCode -ne 0 -or (Get-ChildItem $pk -File).Count -ne 9) { throw 'the 9 app packages could not be fetched and checked (internet on?)' }
 Copy-Item (Join-Path $root 'notices\PACKAGES.txt') (Join-Path $pk 'README.txt')
-foreach ($f in 'README.md', 'LICENSE', 'NOTICE.md') { Copy-Item (Join-Path $root $f) $out }
+foreach ($f in 'README.md', 'README.en.md', 'LICENSE', 'NOTICE.md', 'NOTICE.en.md') { Copy-Item (Join-Path $root $f) $out }
 foreach ($f in 'PERMISSION-valinet-binary-releases.txt', 'PERMISSION-hutool-nbt-ssh.txt') { Copy-Item (Join-Path $root "notices\$f") (Join-Path $out 'notices') }
 # the complete corresponding source
-$src = Join-Path $env:TEMP "max-screen-nbt-src-$version"
+$src = Join-Path $env:TEMP "max-screen-nbt-src-$version-RU"
 if (Test-Path $src) { Remove-Item -Recurse -Force $src }
 New-Item -ItemType Directory $src | Out-Null
-foreach ($f in 'src', 'radxa', 'icon', 'notices', 'unlock', 'tools', '.cargo', 'build.rs', 'Cargo.toml', 'Cargo.lock', 'README.md', 'LICENSE', 'NOTICE.md') {
+foreach ($f in 'src', 'radxa', 'icon', 'notices', 'unlock', 'tools', '.cargo', 'build.rs', 'Cargo.toml', 'Cargo.lock', 'README.md', 'README.en.md', 'LICENSE', 'NOTICE.md', 'NOTICE.en.md') {
     Copy-Item -Recurse (Join-Path $root $f) $src
 }
 New-Item -ItemType Directory (Join-Path $src 'car-link') | Out-Null
 foreach ($f in 'src', 'Cargo.toml', 'Cargo.lock') { Copy-Item -Recurse (Join-Path $root "car-link\$f") (Join-Path $src 'car-link') }
-Compress-Archive -Path (Join-Path $src '*') -DestinationPath (Join-Path $out "NBT-CarPlay-$version-source.zip") -Force
+Compress-Archive -Path (Join-Path $src '*') -DestinationPath (Join-Path $out "NBT-CarPlay-$version-RU-source.zip") -Force
 Remove-Item -Recurse -Force $src
-$zip = Join-Path $root "dist\NBT-CarPlay-$version.zip"
+$zip = Join-Path $root "dist\NBT-CarPlay-$version-RU.zip"
 Compress-Archive -Path (Join-Path $out '*') -DestinationPath $zip -Force
 $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $zip).Hash.ToLowerInvariant()
-"$hash  NBT-CarPlay-$version.zip" | Set-Content -Encoding ascii -LiteralPath "$zip.sha256"
+"$hash  NBT-CarPlay-$version-RU.zip" | Set-Content -Encoding ascii -LiteralPath "$zip.sha256"
 Write-Host "Built $zip ($((Get-Item $zip).Length) bytes)"
 Write-Host "sha256 $hash"
