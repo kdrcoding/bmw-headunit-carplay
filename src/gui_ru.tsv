@@ -381,7 +381,7 @@ Could not remove it (§). Turn the ignition off and on, then try again; the back
 SD card: Windows did not open it (§). Take it out, put it in again, then click again. Nothing was erased.	Windows не открыла SD-карту (§). Извлеките карту, вставьте снова и нажмите ещё раз. Данные не стёрты.
 SD card: writing stopped (§). Card out and in again and click again; the same again: use another card.	Запись SD-карты прервана (§). Извлеките карту, вставьте снова и нажмите ещё раз. Если не помогло, используйте другую карту.
 The installer stopped (§): §. Click Uninstall to put back what it changed, then restart the head unit.	Установщик остановлен (§) — §. Нажмите «Удалить», чтобы вернуть изменённые файлы, затем перезагрузите ГУ.
-SD card: writing the Wi-Fi stopped (§). Take it out, put it in again, then click Only add the Wi-Fi.	Запись настроек Wi-Fi прервана (§). Извлеките карту, вставьте снова и нажмите «Только добавить Wi-Fi».
+SD card: writing the Wi-Fi stopped (§). Take it out, put it in again, then click Only add the Wi-Fi.	Запись настроек Wi-Fi прервана (§). Извлеките карту, вставьте снова и нажмите «Добавить Wi-Fi».
 Payload damaged: the downloaded § is not the official release (sha256 differs). Nothing was copied.	Загруженный файл § не прошёл проверку SHA256. Ничего не скопировано.
 Removed § from the stick: it was the certificate inside the project's download, which is not yours.	С флешки удалён чужой сертификат или ключ §.
 Read back: § of § files are right. Click Uninstall, restart the head unit, then click Install again.	После записи совпало § из § файлов. Удалите приложение, перезапустите ГУ и повторите установку.
