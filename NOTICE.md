@@ -1,8 +1,8 @@
 # Уведомления об авторских правах и лицензиях (NOTICE)
 
-Русская версия NBT CarPlay 1.2.5, изменена 26 декабря 2026 г.: тексты переведены участником сообщества и доработаны esysmax, работа с автомобилем не изменена. Лицензия та же, GPL-3.0-only. Оригинальные условия лицензий, обязательные уведомления и разрешения авторов сохраняются без изменений; при расхождениях применяется оригинал NOTICE.en.md.
+Русская версия NBT CarPlay 1.3.0, изменена 27 декабря 2026 г.: тексты переведены участником сообщества и доработаны esysmax, работа с автомобилем не изменена. Лицензия та же, GPL-3.0-only. Оригинальные условия лицензий, обязательные уведомления и разрешения авторов сохраняются без изменений; при расхождениях применяется оригинал NOTICE.en.md.
 
-**NBT CarPlay** разработан и опубликован esysmax (<https://esysmax.com>) как бесплатный установщик. Основан на nbt-android-auto авторов JayJay3071, Valentin Radu, nanaisu: <https://github.com/JayJay3071/nbt-android-auto>.
+**NBT CarPlay** разработан и опубликован esysmax (<https://esysmax.com>) как бесплатный установщик. Основан на nbt-android-auto авторов JayJay3071, Valentin Radu, nanaisu: <https://github.com/JayJay3071/nbt-android-auto>, сейчас <https://github.com/valinet/nbt-aacp>.
 
 ## Установщик
 
@@ -18,23 +18,14 @@
 
 ## Пакет CarPlay (не является частью программы)
 
-Программа не содержит пакета CarPlay / Android Auto. Если его ещё нет на компьютере, установщик скачивает официальный ZIP-релиз nbt-android-auto с GitHub:
+Программа не содержит пакета CarPlay / Android Auto. Если его ещё нет на компьютере, установщик скачивает официальный ZIP-релиз nbt-aacp (nbt-android-auto) с GitHub:
 
-- Релиз: <https://github.com/JayJay3071/nbt-android-auto/releases/tag/v2026.12.14>
-- Файл: `NBT-AndroidAuto-Python-2026.12.14.zip`
-- SHA256: `8d73e42c5c69e4403a22ba83c05d0fe87f92498b71c0b85ef2bce10c5dd96aea` (из SHA256SUMS.txt релиза).
+- Релиз: <https://github.com/valinet/nbt-aacp/releases/tag/v2026.12.25.154-0d6c4616>
+- Файл: `NBT-AndroidAuto-Installer-2026.12.25.154-0d6c4616-python.zip`
+- SHA256: `f8a397a5ad32abea1086c9c0bcce84035cc0093f1bfc6d5bfe4f18593c0bb464`
+- Исходный код: <https://github.com/valinet/nbt-aacp/tree/0d6c461679ddca6cda108250052e19281848de7a>
 
-Другие файлы отвергаются. Пакет устанавливается побайтно в исходном виде, без изменений и шифрования, с неизменными страницей About и уведомлениями. У пакета собственные лицензии: PolyForm Noncommercial License 1.0.0 для бинарного релиза, программы Valentin Radu по GPL-3.0-only с его Additional Permission for Binary Releases. `nbt_carplay` (с FAAD2) — GPL-3.0. См. LICENSE.md и NOTICE.md пакета.
-
-## nbt-wireless (не является частью программы)
-
-Для беспроводных CarPlay и Android Auto на классическом NBT используется nbt-wireless от aurimelisprojects (<https://github.com/aurimelisprojects/nbt-wireless>). Установщик берёт официальный ZIP из папки packages либо загружает его; другие файлы отвергаются.
-
-- Релиз: <https://github.com/aurimelisprojects/nbt-wireless/releases/tag/v2026.12.25>
-- Файл: `nbt-wireless-v2026.12.25.zip`
-- SHA256: `54d71c44969eb1c65a31bf462a5a6c4a89fd1d69e4ad979a2ab0ad46037d6035`
-
-Файлы передаются без изменений. `src/wireless.rs` устанавливает их на ГУ; он написан на Rust для данной программы, использует те же пути, настройки и порядок безопасных действий, что и `install.py` проекта, который не включён в программу. nbt-wireless лицензирован по PolyForm Noncommercial License 1.0.0 (<https://polyformproject.org/licenses/noncommercial/1.0.0>), некоторые части — GNU General Public License v3.0 (см. NOTICE проекта). Разрешено некоммерческое использование; для продажи программы либо продукта или услуги, содержащих или устанавливающих её, необходимо письменное разрешение автора.
+Другие файлы отвергаются. Файлы пакета устанавливаются побайтно в исходном виде, с неизменными страницей About и уведомлениями. Два файла не устанавливаются, как и в установщике самих авторов по умолчанию: `/var/opt/sys/srm.cfg` и `/var/opt/sys/libnbt_aa_guard.so` («Install with SRM»). У пакета собственные лицензии: PolyForm Noncommercial License 1.0.0, а для частей, названных в его уведомлениях (в том числе `nbt_carplay` и `nbt_decoder`), GNU General Public License версии 3. Уведомления авторов дословно: [notices/nbt-aacp-NOTICE.md](notices/nbt-aacp-NOTICE.md).
 
 ## Android Auto для EntryNav2 (не часть программы)
 
@@ -125,7 +116,7 @@
 
 ## Папка packages в ZIP-релизе
 
-ZIP также включает вышеуказанные пакеты NBT, nbt-wireless, NBT EVO (два), EntryNav2 (два) и три архива EntryNav-Apps в отдельной папке `packages`. Каждый — официальный побайтно неизменённый релиз, SHA256 проверяется приложением, чтобы установка работала без интернета в машине. Они не являются частью программы и не покрываются её GPL: распространяются бесплатно для некоммерческого использования в соответствии с их лицензиями и всеми обязательными уведомлениями. В `packages/README.txt` перечислены проекты, лицензии и уведомления каждого пакета. Не продавайте их и не включайте в любые продаваемые комплекты.
+ZIP также включает вышеуказанные пакеты NBT, NBT EVO (два), EntryNav2 (два) и три архива EntryNav-Apps в отдельной папке `packages`. Каждый — официальный побайтно неизменённый релиз, SHA256 проверяется приложением, чтобы установка работала без интернета в машине. Они не являются частью программы и не покрываются её GPL: распространяются бесплатно для некоммерческого использования в соответствии с их лицензиями и всеми обязательными уведомлениями. В `packages/README.txt` перечислены проекты, лицензии и уведомления каждого пакета. Не продавайте их и не включайте в любые продаваемые комплекты.
 
 ## Уведомления исходных проектов (полностью без изменений; также в разделе About установщика)
 
@@ -137,6 +128,6 @@ Required Notice: Copyright (c) 2026 JayJay3071 and the NBT Android Auto contribu
 
 Required Notice: Copyright (c) 2026 nanaisu - NBT-AAD (https://github.com/Sq00ky/Supra-iDrive6-Android-Auto)
 
-Исходники компонентов GPL-3.0-only: <https://github.com/JayJay3071/nbt-android-auto>
+Исходники компонентов GPL-3.0-only: <https://github.com/JayJay3071/nbt-android-auto> и <https://github.com/valinet/nbt-aacp>
 
 Полный текст Additional Permission for Binary Releases от Valentin Radu сохранён без изменений в [notices/PERMISSION-valinet-binary-releases.txt](notices/PERMISSION-valinet-binary-releases.txt).

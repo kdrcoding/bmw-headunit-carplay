@@ -15,7 +15,7 @@ const ORANGE: Color32 = Color32::from_rgb(235, 150, 60);
 
 const TITLE: &str = "NBT CarPlay";
 const ESYSMAX: &str = "https://esysmax.com";
-const UPSTREAM: &str = "https://github.com/JayJay3071/nbt-android-auto";
+const UPSTREAM: &str = "https://github.com/valinet/nbt-aacp";
 const BASED_ON: &str = "На основе nbt-android-auto от JayJay3071, Valentin Radu и nanaisu";
 /// The upstream notices, shown in full and unmodified on the About page (the permission's condition 3).
 const REQUIRED_NOTICES: &str = "Required Notice: Copyright (c) 2026 the NBT Android Auto contributors\n\n\
@@ -32,8 +32,7 @@ const HUDPLUS: &str = "https://github.com/LeongKY/HUD-Plus";
 const MYNBT: &str = "https://github.com/Kammelleon/myNBT-iD4-Apps";
 const ID6APPS: &str = "https://github.com/CalgonDD/Custom-ID6-Apps";
 const ADAPTER_CIC: &str = "https://www.tp-link.com/us/home-networking/usb-adapter/archer-t2ub-nano/";
-const ADAPTER: &str = "https://www.tp-link.com/us/home-networking/usb-adapter/archer-t2u-nano/";
-const WIRELESS: &str = "https://github.com/aurimelisprojects/nbt-wireless";
+const ADAPTER: &str = "https://www.tp-link.com/us/home-networking/usb-adapter/archer-t3u-nano/";
 const BAVSSH: &str = "https://ssh.bavarian-aa.uk/";
 const ENAPPS: &str = "https://github.com/CallMeLewis/EntryNav-Apps";
 /// where to find esysmax.com: shown first on About
@@ -185,8 +184,7 @@ fn about(ui: &mut egui::Ui, update: &Arc<Mutex<Update>>) {
             const EVO_SSH: &str = "https://github.com/Xayanix/nbt-evo-ssh-unlocker";
             for (unit, rows) in [
                 ("NBT (iDrive 4)", &[
-                    ("JayJay3071, Valentin Radu, nanaisu", "nbt-android-auto: CarPlay, Android Auto", UPSTREAM),
-                    ("aurimelisprojects", "nbt-wireless — беспроводные CarPlay и Android Auto", WIRELESS),
+                    ("JayJay3071, Valentin Radu, nanaisu", "nbt-aacp — CarPlay, Android Auto, беспроводной режим", UPSTREAM),
                     ("Kammelleon", "myNBT iD4 Apps — приборы, таймер, перегрузки", MYNBT),
                     ("Автор HU Tool", "Файл NBT-SSH в разделе «Открыть SSH» с разрешения автора", ""),
                 ][..]),
@@ -780,7 +778,7 @@ impl App {
         let (en_carplay, evo_aa) = (std::mem::take(&mut self.en_carplay), std::mem::take(&mut self.evo_aa)); // one job only too
         let radxa = action.starts_with("radxa");
         let remote = remote_target(&self.remote_addr, &self.remote_code);
-        let stick = action.starts_with("cic") || matches!(action, "ssh-stick" | "stick-normal");
+        let stick = action.starts_with("cic") || matches!(action, "ssh-stick" | "stick-normal" | "off-stick");
         if !radxa && !stick && remote.is_none() && self.link_requested() { return; }
         let car = {
             let mut g = self.s.lock().unwrap();
@@ -1421,10 +1419,10 @@ impl App {
             egui::CollapsingHeader::new("Исправления при неполадках").open(open).show(ui, |ui| {
                 if g == Unit::Nbt {
                     ui.label(bold("iPhone постоянно подключается и отключается (кабель)", 14.5));
-                    ui.label("1. Обновите iPhone: на iOS 27.2.1 связь обрывалась и у других владельцев, у одного из них помогла iOS 27.3. 2. Очень короткий кабель с передачей данных (около 20 см) прямо в USB-порт подлокотника, без хаба. 3. В настройках CarPlay на экране автомобиля: Advanced, отметьте Charge iPhone with 500 mA и подключите iPhone снова. Не помогло? Сразу после попытки нажмите «Проверить», затем «Сохранить логи».");
+                    ui.label("1. Обновите iPhone: на iOS 27.2.1 связь обрывалась и у других владельцев, у одного из них помогла iOS 27.3. 2. Очень короткий кабель с передачей данных (около 20 см) прямо в USB-порт подлокотника, без хаба. 3. На экране автомобиля удерживайте BACK, нажмите OPTION, затем Settings, Connections, Wired: отметьте Limit supplied power for connected device и подключите iPhone снова. Не помогло? Сразу после попытки нажмите «Проверить», затем «Сохранить логи».");
                     ui.separator();
                     ui.label(bold("Нет звука в CarPlay или Android Auto", 14.5));
-                    ui.label("В настройках CarPlay на экране автомобиля смените источник звука с F3 на F6 и нажмите «Перезагрузить ГУ». На некоторых старых версиях ПО NBT это не помогает.");
+                    ui.label("На экране автомобиля удерживайте BACK, нажмите OPTION, затем Settings, Sound, Playback method: выберите Legacy (F6) и нажмите «Перезагрузить ГУ». На некоторых старых версиях ПО NBT это не помогает.");
                     ui.separator();
                 }
                 for a in fixes {
@@ -1440,7 +1438,7 @@ impl App {
         ui.horizontal(|ui| {
             ui.label(bold(a.name, 14.5));
             // who made it, next to the name (a click opens the project); cut short, or left out, so the buttons always fit
-            let width = ui.available_width() - if a.btn == Btn::InStore { 130.0 } else { 255.0 };
+            let width = ui.available_width() - if matches!(a.btn, Btn::InStore | Btn::BuiltIn) { 130.0 } else { 255.0 };
             if !a.url.is_empty() && width > 50.0 {
                 ui.scope(|ui| {
                     ui.set_max_width(width);
@@ -1457,6 +1455,9 @@ impl App {
                 Btn::InStore => {
                     ui.label(RichText::new("в магазине").weak().size(12.0));
                 }
+                Btn::BuiltIn => {
+                    ui.label(RichText::new("встроено").weak().size(12.0));
+                }
                 Btn::Open(action, label) => {
                     // its author's installer, on this laptop: it connects, installs and removes by itself
                     if ui.add(Self::go(label, 186.0, main)).clicked() {
@@ -1465,7 +1466,7 @@ impl App {
                 }
                 Btn::Pair((first, first_label), (second, second_label)) => {
                     self.armed(ui, a.id, second_label, second, ctx);
-                    let sure = first.starts_with("knob") || first.starts_with("online") || first == "wireless-install"; // a fix restarts the head unit, wireless is experimental: asked twice
+                    let sure = first.starts_with("knob") || first.starts_with("online"); // a fix restarts the head unit: asked twice
                     if sure {
                         let key = first;
                         let armed = self.confirm == Some(key);
@@ -1838,9 +1839,10 @@ impl eframe::App for App {
                         "reboot" => "ГУ перезагружается.",
                         "logs" => "Журналы сохранены. Имя файла указано ниже.",
                         "radxa-make" | "radxa-sd" => "SD-карта готова. Вставьте её в Radxa и включите питание. Через 3 минуты нажмите «Настроить Radxa».",
-                        "radxa-setup" => "Radxa настроена и перезапустится в режиме автомобильного Wi-Fi. Затем подключите её к NBT.",
+                        "radxa-setup" => "Radxa настроена и перезапустится в режиме автомобильного Wi-Fi. Затем подключите её к NBT и один раз отметьте: BACK, OPTION, Settings > Connections > Wired.",
                         "radxa-check" => "Проверка Radxa завершена. Подробности ниже.",
                         "stick-normal" => "Флешка восстановлена и пуста.",
+                        "off-stick" => "Аварийная флешка готова. В автомобиле: отключите телефон, вставьте флешку, перезапустите ГУ.",
                         "ssh-stick" => "Флешка готова. Выполните шаги 3 и 4 в автомобиле.",
                         "cic-stick" => "Флешка CIC готова. Выполните шаг 3 в автомобиле.",
                         "cic-update" => "Флешка обновления готова. В автомобиле выполните шаг 3 — Update CarPlay.",
@@ -1855,11 +1857,6 @@ impl eframe::App for App {
                         "cic-result" => "Отчёт CIC приведён ниже.",
                         "knob-fix" if log.contains("fix added") => "Исправление esysmax применено. После перезагрузки ГУ проверьте контроллер iDrive в CarPlay.",
                         "knob-unfix" if log.contains("fix removed") => "Исправление контроллера отменено. ГУ перезагружается.",
-                        "wireless-install" => "Установлено. Отключите телефон, вставьте USB-адаптер Wi-Fi и нажмите «Пробный запуск».",
-                        "wireless-start" => "Запущено. Разблокируйте телефон и подключите к Bluetooth автомобиля. Подождите 1–2 минуты. Если всё работает, нажмите «Автозапуск».",
-                        "wireless-enable" => "Готово. Беспроводной режим включится при запуске автомобиля.",
-                        "wireless-remove" if log.contains("nothing to remove") => "Приложение не установлено. Удалять нечего.",
-                        "wireless-remove" => "Беспроводной режим удалён. Проводной CarPlay сохранён.",
                         "online-fix" if log.contains("online fix done") => "Исправление esysmax применено. После перезагрузки ГУ подождите несколько минут до восстановления My BMW и дистанционной блокировки.",
                         "online-undo" if log.contains("fix undone") => "Отменено. ГУ перезагружается.",
                         "online-fix" | "online-undo" | "knob-fix" | "knob-unfix" => UNCHANGED,
@@ -2096,6 +2093,7 @@ enum Btn {
     Pair((&'static str, &'static str), (&'static str, &'static str)), // two jobs: (action, label), the second asked twice
     Open(&'static str, &'static str),                            // its author's installer on this laptop: (action, label)
     InStore,                                                     // iDrive 7 / 8: picked in the mgu Store on the car
+    BuiltIn,                                                     // comes with the row above
 }
 
 /// one add-on in the Apps list: its author's official release, installed unchanged (pinned and checked by the job)
@@ -2126,7 +2124,7 @@ macro_rules! app {
 impl AppEntry {
     /// a repair, not an app: folded away under Fixes
     fn is_fix(&self) -> bool {
-        matches!(self.id, "app-nbt-knob" | "app-nbt-online")
+        matches!(self.id, "app-nbt-off" | "app-nbt-knob" | "app-nbt-online")
     }
     const BASE: AppEntry = AppEntry { id: "", unit: Unit::Nbt, name: "", by: "", url: "", what: "", car: "", new: false,
         carplay: false, android_auto: false, app: None, btn: Btn::App, buy: None, page: None };
@@ -2148,22 +2146,21 @@ const IDRIVE7_APPS: &str = "https://github.com/cauliflowermossgrape/idrive7-apps
 const MGU_STORE: &str = "https://github.com/robertnisipeanu/mgu-store";
 
 static APPS: [AppEntry; 26] = [
-    app!("app-nbt", Nbt, "CarPlay + Android Auto", "JayJay3071, valinet, nanaisu (nbt-android-auto)", UPSTREAM,
-        "Проводные Apple CarPlay и Android Auto на экране NBT с управлением через iDrive и кнопки руля.",
-        "В HU_NBT включите REMOTE_HMI и при наличии TERMINAL_UI (без принудительного включения). После установки NBT перезапустится. Оставьте зажигание включённым на 2 минуты. Подключите телефон к USB подлокотника, разблокируйте iPhone и нажмите «Доверять». Первое подключение занимает до 3 минут. ПО BMW сохраняется. При удалении файлы приложения удаляются и NBT перезапускается."),
-    app!("app-nbt-wireless", Nbt, "Беспроводные CarPlay и Android Auto", "aurimelisprojects (nbt-wireless)", WIRELESS,
-        "Экспериментальный режим без кабеля. Используются Bluetooth NBT и USB-адаптер Wi-Fi TP-Link Archer T2U Nano (только эта модель).",
-        "Для адаптера нужен свободный USB. Включите постоянный SSH без флешки через «NBT — открыть SSH». Проверьте проводной CarPlay и отключите Maintain Bluetooth в настройках CarPlay / Android Auto в iDrive. После установки подключите телефон к Bluetooth автомобиля, отсоедините кабель и вставьте адаптер напрямую в USB без концентратора. Кабель можно вернуть вместо адаптера. Сбой программы может перезапустить NBT даже в движении. Только для бесплатного некоммерческого использования. Удаление сохраняет CarPlay.",
-        new: true, buy: Some(("Купить TP-Link Archer T2U Nano (AC600 без Bluetooth)", ADAPTER)),
-        btn: Btn::Pair(("wireless-install", "Установить"), ("wireless-remove", "Удалить"))),
-    app!("app-nbt-wireless-on", Nbt, "Беспроводной режим и автозапуск", "aurimelisprojects (nbt-wireless)", WIRELESS,
-        "Пробный запуск действует до перезагрузки NBT. Включайте автозапуск только после первого успешного подключения.",
-        "На стоянке разблокируйте телефон и нажмите «Пробный запуск». Первый запуск CarPlay или Android Auto занимает 1–2 минуты. После проверки включите «Автозапуск». При двух перезапусках NBT за 3 минуты беспроводной режим отключится, кабель продолжит работать.",
-        new: true, btn: Btn::Pair(("wireless-start", "Пробный запуск"), ("wireless-enable", "Автозапуск"))),
+    app!("app-nbt", Nbt, "CarPlay + Android Auto", "valinet, JayJay3071, nanaisu (nbt-aacp)", UPSTREAM,
+        "Apple CarPlay и Android Auto на экране NBT, по кабелю или без него, с управлением через iDrive и кнопки руля.",
+        "В HU_NBT включите REMOTE_HMI и при наличии TERMINAL_UI (без принудительного включения). После установки NBT перезапустится. Оставьте зажигание включённым на 2 минуты. Затем один раз отметьте телефон, также после обновления: подключите его к USB подлокотника (iPhone разблокируйте, нажмите «Доверять»), удерживайте BACK, нажмите OPTION, Settings > Connections > Wired. ПО BMW сохраняется, прежняя версия остаётся рядом с новой. При удалении файлы приложения удаляются и NBT перезапускается."),
+    app!("app-nbt-wireless", Nbt, "Беспроводной режим", "valinet, JayJay3071, nanaisu (nbt-aacp)", UPSTREAM,
+        "Входит в CarPlay + Android Auto выше. Нужен USB-адаптер Wi-Fi. Подходят: TP-Link Archer T2U Nano, T3U, T3U Nano, Mercusys MA30N. Не подходят: Archer T2U, T2U Plus, T2U v3, T3U Plus, T2UB Nano.",
+        "Новая функция, владельцы ещё проверяют её. Не уверены, какой у вас адаптер? Вставьте его в ПК: Диспетчер устройств > адаптер > Свойства > Сведения > ИД оборудования. Подходят VID_2357 с PID_011E (T2U Nano), PID_012D (T3U) или PID_012E (T3U Nano) и VID_2C4E с PID_010A (MA30N). SSH должен работать без флешки (постоянный SSH в «NBT — открыть SSH»): адаптеру нужен этот USB. 1. Вставьте адаптер прямо в USB подлокотника, без концентратора, и оставьте его там. 2. Подключите телефон к Bluetooth автомобиля; Bluetooth и Wi-Fi в телефоне включены. 3. Удерживайте BACK, нажмите OPTION, Settings > Connections > Wireless и отметьте телефон. 4. Подождите полминуты. Дальше телефон подключается сам. Приставки «wireless CarPlay» в NBT не работают. Старое дополнение nbt-wireless удаляется само при установке выше.",
+        new: true, buy: Some(("Купить адаптер TP-Link Archer T3U Nano (AC1300)", ADAPTER)), btn: Btn::BuiltIn),
     app!("app-nbt-mynbt", Nbt, "Выбор приложений myNBT", "Kammelleon (myNBT-iD4-Apps)", MYNBT,
         "В разделе «Информация об автомобиле» появятся спортивные приборы, таймер разгона, данные поездки и расхода, перегрузки, температуры, наддув, параметры тюнинга, ошибки и xDrive.",
         "Включите REMOTE_HMI и TERMINAL_UI в HU_NBT. В проверенном менеджере автора выберите Auto-connect, введите пароль root, нажмите Connect, выберите приложение, затем Install и Restart NBT. Оставьте зажигание включённым на 2 минуты. Удаление через тот же менеджер. Не выбирайте Android Auto and CarPlay, иначе текущий CarPlay будет заменён. Совместная работа пока не проверена.",
         new: true, btn: Btn::Open("mynbt-apps", "Открыть менеджер")),
+    app!("app-nbt-off", Nbt, "NBT постоянно перезапускается", "esysmax", ESYSMAX,
+        "Сначала отключите телефон и адаптер Wi-Fi. Не помогло? Подготовьте эту флешку: пока она вставлена, iDrive запускается без CarPlay.",
+        "Вставьте флешку FAT32 в ноутбук и нажмите кнопку: добавится один маленький файл (disable_aacp.txt), остальное на флешке не меняется. В автомобиле вставьте её в USB NBT и удерживайте ручку громкости, пока iDrive не выключится и не запустится снова. Затем нажмите «Удалить». Авторы CarPlay ещё не проверяли эту флешку в автомобиле. Без телефона и флешек удаление тоже работает, если iDrive остаётся включённым хотя бы минуту.",
+        new: true, btn: Btn::Open("off-stick", "Создать флешку")),
     app!("app-nbt-knob", Nbt, "Контроллер iDrive", "esysmax", ESYSMAX,
         "Только если CarPlay работает, но контроллер iDrive в нём не реагирует (старое ПО NBT).",
         "Исправление добавляет строку настройки контроллера и перезапускает NBT. Проверьте iDrive в CarPlay. Отмена убирает строку и перезапускает ГУ.",
