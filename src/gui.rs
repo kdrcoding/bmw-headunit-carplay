@@ -1418,6 +1418,9 @@ impl App {
             let open = (log.contains("click Fix iDrive controller") || crate::test_hook("NBT_GUI_FIXES").is_some()).then_some(true);
             egui::CollapsingHeader::new("Исправления при неполадках").open(open).show(ui, |ui| {
                 if g == Unit::Nbt {
+                    ui.label(bold("iPhone постоянно подключается и отключается (кабель)", 14.5));
+                    ui.label("1. Обновите iPhone: на iOS 27.2.1 связь обрывалась и у других владельцев, у одного из них помогла iOS 27.3. 2. Очень короткий кабель с передачей данных (около 20 см) прямо в USB-порт подлокотника, без хаба. 3. В настройках CarPlay на экране автомобиля: Advanced, отметьте Charge iPhone with 500 mA и подключите iPhone снова. Не помогло? Сразу после попытки нажмите «Проверить», затем «Сохранить логи».");
+                    ui.separator();
                     ui.label(bold("Нет звука в CarPlay или Android Auto", 14.5));
                     ui.label("В настройках CarPlay на экране автомобиля смените источник звука с F3 на F6 и нажмите «Перезагрузить ГУ». На некоторых старых версиях ПО NBT это не помогает.");
                     ui.separator();
@@ -1839,7 +1842,7 @@ impl eframe::App for App {
                         "ssh-stick" => "Флешка готова. Выполните шаги 3 и 4 в автомобиле.",
                         "cic-stick" => "Флешка CIC готова. Выполните шаг 3 в автомобиле.",
                         "cic-update" => "Флешка обновления готова. В автомобиле выполните шаг 3 — Update CarPlay.",
-                        "id6-installer" => "В ID6 App Installer выберите приложения. Оставьте MStrobe и M Apps выключенными.",
+                        "id6-installer" => "В ID6 App Installer выберите приложения. Оставьте Strobe и MApps выключенными.",
                         "mynbt-apps" => "В myNBT Apps Manager нажмите Connect и выберите приложения. Не меняйте CarPlay, чтобы сохранить текущую версию.",
                         "bav-ssh" => "В Bavarian SSH Client оставьте Car IP пустым, нажмите Enable SSH, затем здесь «Проверить».",
                         "evo-ssh" => "ПО NBT EVO 007.xxx. Открыта утилита SSH. Подключите зарядное устройство к АКБ и следуйте инструкциям.",
@@ -2188,7 +2191,7 @@ static APPS: [AppEntry; 26] = [
         new: true, app: Some("hudplus")),
     app!("app-evo-id6", Evo, "Выбор приложений ID6", "CalgonDD (Custom-ID6-Apps)", ID6APPS,
         "18 приложений в разделе «Мой автомобиль», 36 тем. Наддув, переключение передач, температуры, шины, ошибки, история обслуживания, разгон 0–100 и другое. Для iDrive 6.",
-        "При первом запуске проверенного установщика автора потребуется около 760 МБ. Загрузите дома. Нажмите Find car для определения пароля и размера экрана, добавьте приложения, нажмите Install и перезапустите iDrive регулятором громкости. Удаление через тот же установщик. Оставьте MStrobe и M Apps выключенными, они вызывают мигание внешних огней. Тестовые MxDrive и MDPF меняют работу xDrive и сажевого фильтра.",
+        "При первом запуске проверенного установщика автора потребуется около 780 МБ. Загрузите дома. Нажмите Find car для определения пароля и размера экрана, добавьте приложения, нажмите Install и перезапустите iDrive регулятором громкости. Удаление через тот же установщик. Оставьте Strobe (MStrobe) и MApps выключенными, они вызывают мигание внешних огней. Тестовые xDrive и DPF меняют работу xDrive и сажевого фильтра.",
         new: true, btn: Btn::Open("id6-installer", "Установщик")),
     app!("app-en-aa", EntryNav2, "Android Auto", "Jiraiya43 (EntryNav2-Android-Auto)", ENTRYNAV2,
         "Android Auto на экране EntryNav2.",
@@ -2455,7 +2458,7 @@ mod tests {
         assert_eq!(unit_kind(""), None);
         assert_eq!(unit_kind("System: QNX 6.5.0\n  ok      HMI data directory"), Some(Unit::Nbt));
         assert_eq!(unit_kind("System: QNX 6.5.0\nERROR: This head unit has parts of an NBT EVO"), None);
-        assert_eq!(unit_kind("NBT EVO head unit: Android Auto 1.9.133"), Some(Unit::Evo));
+        assert_eq!(unit_kind("NBT EVO head unit: Android Auto 1.9.134"), Some(Unit::Evo));
         assert_eq!(unit_kind("EntryNav2 head unit: Android Auto 1.0.0"), Some(Unit::EntryNav2));
     }
 

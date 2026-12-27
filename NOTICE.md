@@ -74,9 +74,9 @@
 
 Используется NBT-AAD от nanaisu (<https://github.com/Sq00ky/Supra-iDrive6-Android-Auto>). При отсутствии на ПК скачивается официальный пакет, другие файлы отвергаются.
 
-- Релиз: <https://github.com/Sq00ky/Supra-iDrive6-Android-Auto/releases/tag/v1.9.133>
-- Файл: `com.github.sq00ky.android-auto-1.9.133.nbtpkg`
-- SHA256: `fc05a3f82f47a9d0bfc5ea250b109be3385dc29988781837cd7dc2047f1b56d9`
+- Релиз: <https://github.com/Sq00ky/Supra-iDrive6-Android-Auto/releases/tag/v1.9.134>
+- Файл: `com.github.sq00ky.android-auto-1.9.134.nbtpkg`
+- SHA256: `7d3238d7ca7259cd8eaf420bfd44aba3d7dd672e8796ffd3329f089b3a8ed84e`
 
 Файлы передаются без изменений. NBT-AAD бесплатен и лицензирован по PolyForm Noncommercial License 1.0.0 (<https://polyformproject.org/licenses/noncommercial/1.0.0>): некоммерческое использование; продажа или включение в любой продаваемый комплект запрещены.
 
@@ -115,13 +115,13 @@
   Required Notice: Copyright 2026 nbtevo-carplay-advanced contributors.
   Required Notice: Copyright (c) 2026 nanaisu - NBT-AAD (https://github.com/Sq00ky/Supra-iDrive6-Android-Auto).
 - BoostDeck, ShiftDeck и Engine Fault Codes из EntryNav-Apps от CallMeLewis (<https://github.com/CallMeLewis/EntryNav-Apps>), v0.1.3, отдельные архивы `*-0.1.3-armhf.tar`, каждый устанавливается своим `setup.sh`. MIT License (Copyright (c) 2026 ID6 Apps contributors; полный текст в `packages/README.txt`).
-- myNBT Apps Manager от Kammelleon (<https://github.com/Kammelleon/myNBT-iD4-Apps>), v1.3.0, `myNBT-Apps-Manager-1.3.0.exe`, SHA256 `d571a884ef15f18e3d4b0ec2bfb1a23c587cf6a304e2eea07bd161da9c164de6`. Не входит в ZIP; скачивается по нажатию кнопки и запускается без изменений, самостоятельно устанавливает приложения. GPL-3.0-only с условием указания авторства; его модули чтения содержат компонент PolyForm Noncommercial 1.0.0, поэтому релиз в целом только для некоммерческого использования.
+- myNBT Apps Manager от Kammelleon (<https://github.com/Kammelleon/myNBT-iD4-Apps>), v1.3.3, `myNBT-Apps-Manager-1.3.3.exe`, SHA256 `98fdc67ecbdfbee21f0d97a0f4a2a3f12033a5815de39e3fa8bc69368cfd053e`. Не входит в ZIP; скачивается по нажатию кнопки и запускается без изменений, самостоятельно устанавливает приложения. GPL-3.0-only с условием указания авторства; его модули чтения содержат компонент PolyForm Noncommercial 1.0.0, поэтому релиз в целом только для некоммерческого использования.
   Required Notice: Copyright (c) 2026 nanaisu - NBT-AAD (https://github.com/Sq00ky/Supra-iDrive6-Android-Auto).
-- ID6 Apps от CalgonDD (<https://github.com/CalgonDD/Custom-ID6-Apps>), v2.1.1, `ID6-App-Installer-Windows-x64.zip`, SHA256 `d3d97bb93d7fc05bb0fb9cdbad973cd7a97ce225fb19f0716f253476a60fd157`. Не входит в ZIP; скачивается по нажатию кнопки, распаковывается без изменений рядом с приложением и запускается, самостоятельно устанавливает приложения. PolyForm Strict License 1.0.0 (бесплатно для личного использования; нельзя продавать, распространять копии или устанавливать за плату); сторонние лицензии находятся в его папке.
+- ID6 Apps от CalgonDD (<https://github.com/CalgonDD/Custom-ID6-Apps>), v2.1.2, `ID6-App-Installer-Windows-x64.zip`, SHA256 `1cd04c79ca27ae0d0aa7b188797f2946ceb3a15e47aa913bc5f26d1ff2c475c8`. Не входит в ZIP; скачивается по нажатию кнопки, распаковывается без изменений рядом с приложением и запускается, самостоятельно устанавливает приложения. PolyForm Strict License 1.0.0 (бесплатно для личного использования; нельзя продавать, распространять копии или устанавливать за плату); сторонние лицензии находятся в его папке.
   Required Notice: Copyright (c) 2026 CalgonDD (https://github.com/CalgonDD/Custom-ID6-Apps).
 - mgu Store от Robert Nisipeanu и IterioDev (<https://github.com/robertnisipeanu/mgu-store>), Windows-установщик `mgu-install-windows-x64.exe.gz` из релиза `installer` (опубликован 2026-11-01), SHA256 `ef2bd527c00336b33fc78b82ecb3d2605a77e8fbc8bfebb6cfe613109c147d3f`. Не входит в ZIP; скачивается по нажатию, распаковывается без изменений рядом с приложением и открывается в отдельном окне. Устанавливает Store, который устанавливает приложения на автомобиль из источников их авторов. GPL-3.0-or-later; сторонние компоненты перечислены в `THIRD_PARTY_NOTICES.md`.
 - NBT-Evo SSH Unlocker от Xayanix (<https://github.com/Xayanix/nbt-evo-ssh-unlocker>), коммит `1791228bb5d8`, все три файла проверяются по SHA256 (`notices/PERMISSION-xayanix-nbt-evo-ssh-unlocker.txt`). Используется с разрешения автора, не входит в ZIP, скачивается по нажатию и запускается без изменений собственным лаунчером.
-- MGU-SSH от cauliflowermossgrape (<https://github.com/cauliflowermossgrape/idrive7-8-ssh-root>), v1.4.0, `MGU-SSH-windows.zip`, SHA256 `68452a4389617fefc851ed435ef789353f15a38505b18230ed9db561359c3fe5`. Не входит в ZIP; скачивается по нажатию, распаковывается без изменений рядом с приложением и запускается, самостоятельно открывает root SSH; сохранённые ключи остаются в собственной папке. The Unlicense (общественное достояние).
+- MGU-SSH от cauliflowermossgrape (<https://github.com/cauliflowermossgrape/idrive7-8-ssh-root>), v1.4.1, `MGU-SSH-windows.zip`, SHA256 `104c8d6e495646c381cf2c9a54b2ef9fec92984cd69e740a1ed458b94bf41e84`. Не входит в ZIP; скачивается по нажатию, распаковывается без изменений рядом с приложением и запускается, самостоятельно открывает root SSH; сохранённые ключи остаются в собственной папке. The Unlicense (общественное достояние).
 
 ## Папка packages в ZIP-релизе
 
