@@ -431,6 +431,7 @@ CPPlugin — GPL-3.0; `cicaalive` и `dspload` из AAPlugin, меню уста�
 | E41 | Windows не разрешила доступ к файлу/диску | Переподключить накопитель; полностью распаковать архив в обычную папку |
 | E42 | Windows не запустила программу | Распаковать весь архив, Yes при запросе Windows |
 | E43 | Требуется Python | Следовать сообщению |
+| E44 | У mgu Store вышел новый установщик | **Check for updates / Проверить обновления** или установка со [страницы автора](https://github.com/robertnisipeanu/mgu-store) |
 | E50 | Флешка или сертификат CIC | Следовать сообщению, CIC > Common problems and answers |
 | E60 | Radxa не обнаружена | Wi-Fi на SD до первого запуска |
 | E61 | Неверная система на карте Radxa | Make SD card повторно |
