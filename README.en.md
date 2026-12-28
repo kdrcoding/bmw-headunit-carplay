@@ -66,6 +66,14 @@ Free for everyone: no licence, no account.
 > official release, but this app's steps for them were never proven on a real car of that kind. Only the original NBT
 > (iDrive 4) rows are not early access.
 
+### NBT CarPlay doesn't work?
+
+Please do not contact me, use one of these 😂
+
+<img src="docs/plan-b.svg" alt="A phone in a phone holder" width="260">
+
+(Just kidding. Look up your [error code](#error-codes) first, then ask in [our Telegram group](https://t.me/Esysmaxchat).)
+
 ### Quick start
 
 1. Open SSH on the head unit once (see the box below), plug the ENET cable into the car, ignition on, wait until iDrive
