@@ -221,6 +221,7 @@ NBT-CarPlay install|check|logs|reboot|uninstall|radxa-sd|radxa-setup|radxa-check
 | Адаптер | USB ID |
 |---|---|
 | [TP-Link Archer T3U Nano](https://www.tp-link.com/us/home-networking/usb-adapter/archer-t3u-nano/) (AC1300) | `2357:012e` |
+| TP-Link Archer T1300U Nano: тот же ID, что у T3U Nano, [у одного владельца работает](../../issues/82) | `2357:012e` |
 | TP-Link Archer T3U (AC1300) | `2357:012d` |
 | Mercusys MA30N (AC1300 Nano) | `2c4e:010a` |
 | TP-Link Archer T2U Nano (AC600): медленнее, для CarPlay достаточно | `2357:011e` |

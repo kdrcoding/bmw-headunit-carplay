@@ -12,7 +12,7 @@ Fault Codes, and the mgu Store with every iDrive 7 / 8 app): [see the list](#mor
 Free for everyone: no licence, no account.
 
 > **New in 1.3.0:** the newest CarPlay + Android Auto for the original NBT (2026.12.25.154, by valinet, JayJay3071 and nanaisu).
-> - **Wireless is built in**, for iPhone and Android, with four USB Wi-Fi sticks: [which ones and how](#wireless-on-the-original-nbt-experimental). The old wireless add-on comes off by itself.
+> - **Wireless is built in**, for iPhone and Android, with five USB Wi-Fi sticks: [which ones and how](#wireless-on-the-original-nbt-experimental). The old wireless add-on comes off by itself.
 > - **iPhone on the cable:** the package's authors fixed iPhones that dropped off before "Trust".
 > - **After the update tick your phone once** in the car: [how](#carplay-stays-away-after-an-update-nbt). Your settings stay, and the version before stays next to the new one.
 > - **By esysmax:** Check says when no phone is ticked or the Wi-Fi stick is not a supported one, an emergency USB stick for an [NBT that restarts again and again](#the-nbt-restarts-again-and-again), and the wireless logs in Save logs.
@@ -301,16 +301,17 @@ NBT-CarPlay install|check|logs|reboot|uninstall|radxa-sd|radxa-setup|radxa-check
 
 ## Wireless on the original NBT (experimental)
 
-> **New.** Owners report it working with the four sticks below; we have not tried it in our own car yet. Car parked while you set it up.
+> **New.** Owners report it working with the sticks below; we have not tried it in our own car yet. Car parked while you set it up.
 
 Since 1.3.0 wireless CarPlay and Android Auto are part of **CarPlay + Android Auto** itself: no second Install. The phone finds the
 car over the NBT's own Bluetooth, then picture and sound go over a small USB Wi-Fi stick.
 
-**You need one of these four sticks.** The NBT knows them by their USB ID, so a look-alike does not work:
+**You need one of these sticks.** The NBT knows them by their USB ID, so a look-alike does not work:
 
 | Stick | USB ID |
 |---|---|
 | [TP-Link Archer T3U Nano](https://www.tp-link.com/us/home-networking/usb-adapter/archer-t3u-nano/) (AC1300) | `2357:012e` |
+| TP-Link Archer T1300U Nano: same ID as the T3U Nano, [an owner uses it](../../issues/82) | `2357:012e` |
 | TP-Link Archer T3U (AC1300) | `2357:012d` |
 | Mercusys MA30N (AC1300 Nano) | `2c4e:010a` |
 | TP-Link Archer T2U Nano (AC600): slower, enough for CarPlay | `2357:011e` |
