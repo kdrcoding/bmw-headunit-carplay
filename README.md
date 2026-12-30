@@ -634,7 +634,7 @@ without the B has no Bluetooth and does not work on a CIC.
 
 | Problem | Answer |
 |---|---|
-| Nothing happens with the stick in | Wait until the CIC has fully started, then plug in. Glovebox port. Make the stick again; try another stick (USB 2, 32 GB or less). |
+| Nothing happens with the stick in | Wait until the CIC has fully started, then plug into the glovebox port. Before making the stick again, use **Read CIC result** and save any reports on your laptop. Preparing the stick can erase them. If needed, try another stick (USB 2, 32 GB or less). |
 | The menu says "CIC Unsupported" | With Install CarPlay in the menu: the coding is missing (`REMOTE_HMI = aktiv`). With only Extract FS0 and Close: your CIC software is not known to CarPlay yet. Nothing is changed. |
 | CarPlay opens by itself | Stick in again: menu > Config > **Auto-open: OFF**. |
 | No CarPlay in CD/Multimedia | Check the coding: `REMOTE_HMI = aktiv`. **Read CIC result** says if the install itself worked. Both fine? On CIC software B1003-500-0947B it is a [known bug of the CarPlay project](https://github.com/wdijahah/bmw-cic-mmi/issues/33), not your car: wait for its next version. |
@@ -642,6 +642,10 @@ without the B has no Bluetooth and does not work on a CIC.
 | No sound in calls or Siri | Code `SVS = aktiv`. |
 | "This CIC's software is not supported" | CarPlay knows most 2009-2012 CIC software, not all ([list](https://github.com/wdijahah/bmw-cic-mmi/blob/main/cpl/README.md)). Nothing is broken; a newer version of this app may bring yours. |
 | Take CarPlay off again | **Remove CarPlay** on the CIC page makes the project's remove stick: it needs no menu and removes by itself. Or choose Uninstall CarPlay in the install stick's menu. Your coding stays. |
+
+On a CarPlay stick, `INSTALL.TXT` records the menu choice and `INSTMENU.TXT` records what the menu detected.
+`CPLINSTALL.TXT` is the CarPlay installer’s own report. If you only opened and closed the menu, it may be missing
+or left over from an earlier run. Check the latest menu choice before relying on it.
 
 The stick's `fs0.img` holds your car's and your own data: never post it.
 CPPlugin is GPL-3.0; its `cicaalive` and `dspload` come from AAPlugin, and the install menu is by jmalm and
