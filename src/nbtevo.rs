@@ -90,7 +90,7 @@ pub fn detect(nbt: &Nbt) -> R<Option<String>> {
         // an NBT EVO's hu-jacinto whose hu-omap is not answering yet looks like an NBT's Jacinto board: an NBT shows its
         // Intel board (hu-intel.nbt); with neither one it waits, it never guesses
         ("hu-jacinto", false) if omap => Err(format!("{NO_ID5} (its iDrive 5 / 6 menu folder is not there; most likely iDrive 4, software 001.xxx). \
-            The NBT EVO apps here need iDrive 5 or 6, so there is nothing for this head unit yet. Nothing was written.")),
+            This app needs iDrive 5 or 6; for iDrive 4 there is NBT Evo ID4 in the same list. Nothing was written.")),
         ("hu-jacinto", false) if !intel => Err(format!("{NOT_YET} (node {full_node}: no hu-intel and no hu-omap board seen). Nothing was written. \
             Wait until iDrive has fully started (about 2 minutes after the ignition), then try again. Still this? Click Reboot head unit, wait 2 minutes, then click Check.")),
         _ => Ok(None),

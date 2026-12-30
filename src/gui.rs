@@ -29,6 +29,7 @@ const ENCARPLAY: &str = "https://github.com/oguzkarcan/EntryNav2-CarPlay";
 const NBTEVO: &str = "https://github.com/st1ng/nbtevo-carplay-advanced";
 const NBTAAD: &str = "https://github.com/Sq00ky/Supra-iDrive6-Android-Auto";
 const HUDPLUS: &str = "https://github.com/LeongKY/HUD-Plus";
+const EVOID4: &str = "https://github.com/cars-done/NBT-EVO-ID4-AACP";
 const MYNBT: &str = "https://github.com/Kammelleon/myNBT-iD4-Apps";
 const ID6APPS: &str = "https://github.com/CalgonDD/Custom-ID6-Apps";
 const ADAPTER_CIC: &str = "https://www.tp-link.com/us/home-networking/usb-adapter/archer-t2ub-nano/";
@@ -194,6 +195,7 @@ fn about(ui: &mut egui::Ui, update: &Arc<Mutex<Update>>) {
                     ("Xayanix", "NBT-Evo SSH Unlocker с разрешения автора", EVO_SSH),
                     ("Автор Bavarian SSH Client", "Bavarian SSH Client (бесплатно)", BAVSSH),
                     ("LeongKY", "HUD Plus", HUDPLUS),
+                    ("Kordoff @ Cars Done", "NBT Evo ID4: Android Auto и CarPlay на iDrive 4", EVOID4),
                     ("CalgonDD", "ID6 Apps", ID6APPS),
                 ][..]),
                 ("EntryNav2", &[
@@ -1835,6 +1837,7 @@ impl eframe::App for App {
                     let t = match action {
                         "install" => "Готово. ГУ перезагружается. Не выключайте зажигание 2 минуты.",
                         "uninstall" if log.contains("nothing to remove") => "Приложение не установлено. Удалять нечего.",
+                        "uninstall" if log.contains("NBT Evo ID4 removed") => "Удалено. Выключите зажигание, дождитесь, пока экран погаснет, и включите снова.",
                         "uninstall" => "Удалено. ГУ перезагружается.",
                         "reboot" => "ГУ перезагружается.",
                         "logs" => "Журналы сохранены. Имя файла указано ниже.",
@@ -1986,6 +1989,36 @@ fn secret(ui: &mut egui::Ui, text: &mut String, hint: &str, width: f32, show: &m
     });
 }
 
+#[cfg(windows)]
+#[link(name = "user32")]
+extern "system" {
+    fn MessageBoxW(owner: *mut u8, text: *const u16, title: *const u16, kind: u32) -> i32;
+}
+
+/// set for the second try: the window with DirectX, after OpenGL could not open it (holds OpenGL's error)
+const DIRECTX: &str = "NBT_WINDOW_DIRECTX";
+
+/// the window did not open with OpenGL: try once more with DirectX, which every Windows 10 / 11 has (a program of its
+/// own, as a window loop starts only once in each). Not there either: say so, never just end.
+fn no_window(gl: &str) {
+    let mut why = gl.to_string();
+    if let Ok(first) = std::env::var(DIRECTX) {
+        why = format!("OpenGL: {first}\nDirectX: {gl}");
+    } else {
+        // waits for it, so the "one window at a time" guard stays held
+        match std::env::current_exe().and_then(|e| std::process::Command::new(e).env(DIRECTX, gl.replace('\0', " ")).status()) {
+            Ok(_) => return, // it opened, or it said why not
+            Err(e) => why = format!("{why}\nDirectX: {e}"),
+        }
+    }
+    #[cfg(windows)]
+    if crate::test_hook("NBT_GUI_SHOT").is_none() {
+        let wide = |s: &str| s.encode_utf16().filter(|c| *c != 0).chain([0]).collect::<Vec<u16>>();
+        let text = wide(&format!("Не удалось открыть окно на этом компьютере.\n\nЧто делать: установите новейший драйвер видеокарты с сайта производителя ноутбука, перезагрузите Windows и попробуйте снова. При удалённом рабочем столе запустите программу на самом ноутбуке.\n\n{why}"));
+        unsafe { MessageBoxW(std::ptr::null_mut(), text.as_ptr(), wide("NBT CarPlay").as_ptr(), 0x10) }; // MB_ICONERROR
+    }
+}
+
 /// one window at a time: two installs at once would write the same files
 fn first_instance() -> bool {
     #[cfg(windows)]
@@ -1999,7 +2032,7 @@ fn first_instance() -> bool {
 }
 
 pub fn run(exe_dir: PathBuf) {
-    if crate::test_hook("NBT_GUI_SHOT").is_none() && !first_instance() { // test pictures run next to an open window
+    if std::env::var_os(DIRECTX).is_none() && crate::test_hook("NBT_GUI_SHOT").is_none() && !first_instance() { // test pictures run next to an open window
         return; // the window is already open
     }
     // left by a job that was ended by force: such a file can hold the Wi-Fi
@@ -2040,6 +2073,11 @@ pub fn run(exe_dir: PathBuf) {
     let shot = app.shot.as_ref().map(|s| s.0.with_extension("err"));
     let test = test || shot.is_some();
     let options = eframe::NativeOptions { viewport: options.viewport.with_active(!test), ..options };
+    let directx = std::env::var_os(DIRECTX).is_some();
+    let options = eframe::NativeOptions { renderer: if directx { eframe::Renderer::Wgpu } else { eframe::Renderer::Glow }, ..options };
+    if !directx && crate::test_hook("NBT_GUI_NOGL").is_some() {
+        return no_window("test: no OpenGL");
+    }
     let r = eframe::run_native(
         TITLE,
         options,
@@ -2055,8 +2093,11 @@ pub fn run(exe_dir: PathBuf) {
             Ok(Box::new(app))
         }),
     );
-    if let (Err(e), Some(f)) = (r, shot) {
-        let _ = std::fs::write(f, e.to_string()); // tests: why no picture came
+    if let Err(e) = r {
+        if let Some(f) = shot {
+            let _ = std::fs::write(f, e.to_string()); // tests: why no picture came
+        }
+        no_window(&e.to_string());
     }
 }
 
@@ -2145,17 +2186,17 @@ const EARLY: &str = "Ранний доступ. На iDrive 6/7 пока не п
 const IDRIVE7_APPS: &str = "https://github.com/cauliflowermossgrape/idrive7-apps";
 const MGU_STORE: &str = "https://github.com/robertnisipeanu/mgu-store";
 
-static APPS: [AppEntry; 26] = [
+static APPS: [AppEntry; 27] = [
     app!("app-nbt", Nbt, "CarPlay + Android Auto", "valinet, JayJay3071, nanaisu (nbt-aacp)", UPSTREAM,
         "Apple CarPlay и Android Auto на экране NBT, по кабелю или без него, с управлением через iDrive и кнопки руля.",
-        "В HU_NBT включите REMOTE_HMI и при наличии TERMINAL_UI (без принудительного включения). После установки NBT перезапустится. Оставьте зажигание включённым на 2 минуты. Затем один раз отметьте телефон, также после обновления: подключите его к USB подлокотника (iPhone разблокируйте, нажмите «Доверять»), удерживайте BACK, нажмите OPTION, Settings > Connections > Wired. ПО BMW сохраняется, прежняя версия остаётся рядом с новой. При удалении файлы приложения удаляются и NBT перезапускается."),
+        "В HU_NBT включите REMOTE_HMI. TERMINAL_UI не меняйте: после его включения в некоторых автомобилях экран iDrive стал чёрным. После установки NBT перезапустится. Оставьте зажигание включённым на 2 минуты. Затем один раз отметьте телефон, также после обновления: подключите его к USB подлокотника (iPhone разблокируйте, нажмите «Доверять»), удерживайте BACK, нажмите OPTION, Settings > Connections > Wired. ПО BMW сохраняется, прежняя версия остаётся рядом с новой. При удалении файлы приложения удаляются и NBT перезапускается."),
     app!("app-nbt-wireless", Nbt, "Беспроводной режим", "valinet, JayJay3071, nanaisu (nbt-aacp)", UPSTREAM,
         "Входит в CarPlay + Android Auto выше. Нужен USB-адаптер Wi-Fi. Подходят: TP-Link Archer T2U Nano, T3U, T3U Nano, Mercusys MA30N. Не подходят: Archer T2U, T2U Plus, T2U v3, T3U Plus, T2UB Nano.",
         "Новая функция, владельцы ещё проверяют её. Не уверены, какой у вас адаптер? Вставьте его в ПК: Диспетчер устройств > адаптер > Свойства > Сведения > ИД оборудования. Подходят VID_2357 с PID_011E (T2U Nano), PID_012D (T3U) или PID_012E (T3U Nano) и VID_2C4E с PID_010A (MA30N). SSH должен работать без флешки (постоянный SSH в «NBT — открыть SSH»): адаптеру нужен этот USB. 1. Вставьте адаптер прямо в USB подлокотника, без концентратора, и оставьте его там. 2. Подключите телефон к Bluetooth автомобиля; Bluetooth и Wi-Fi в телефоне включены. 3. Удерживайте BACK, нажмите OPTION, Settings > Connections > Wireless и отметьте телефон. 4. Подождите полминуты. Дальше телефон подключается сам. Приставки «wireless CarPlay» в NBT не работают. Старое дополнение nbt-wireless удаляется само при установке выше.",
         new: true, buy: Some(("Купить адаптер TP-Link Archer T3U Nano (AC1300)", ADAPTER)), btn: Btn::BuiltIn),
     app!("app-nbt-mynbt", Nbt, "Выбор приложений myNBT", "Kammelleon (myNBT-iD4-Apps)", MYNBT,
         "В разделе «Информация об автомобиле» появятся спортивные приборы, таймер разгона, данные поездки и расхода, перегрузки, температуры, наддув, параметры тюнинга, ошибки и xDrive.",
-        "Включите REMOTE_HMI и TERMINAL_UI в HU_NBT. В проверенном менеджере автора выберите Auto-connect, введите пароль root, нажмите Connect, выберите приложение, затем Install и Restart NBT. Оставьте зажигание включённым на 2 минуты. Удаление через тот же менеджер. Не выбирайте Android Auto and CarPlay, иначе текущий CarPlay будет заменён. Совместная работа пока не проверена.",
+        "Включите REMOTE_HMI в HU_NBT, TERMINAL_UI не меняйте. В проверенном менеджере автора выберите Auto-connect, введите пароль root, нажмите Connect, выберите приложение, затем Install и Restart NBT. Оставьте зажигание включённым на 2 минуты. Удаление через тот же менеджер. Не выбирайте Android Auto and CarPlay, иначе текущий CarPlay будет заменён. Совместная работа пока не проверена.",
         new: true, btn: Btn::Open("mynbt-apps", "Открыть менеджер")),
     app!("app-nbt-off", Nbt, "NBT постоянно перезапускается", "esysmax", ESYSMAX,
         "Сначала отключите телефон и адаптер Wi-Fi. Не помогло? Подготовьте эту флешку: пока она вставлена, iDrive запускается без CarPlay.",
@@ -2184,6 +2225,10 @@ static APPS: [AppEntry; 26] = [
         "Android Auto через Wi-Fi системы CarPlay. CarPlay должен уже работать.",
         "Подключите Android как для беспроводного CarPlay. Устанавливаются Android Auto, меню и правило брандмауэра. Удаление возвращает исходный файл брандмауэра. Выберите одно приложение — расширенные настройки CarPlay или Android Auto.",
         new: true, android_auto: true),
+    app!("app-evo-id4", Evo, "NBT Evo ID4 (только iDrive 4)", "Kordoff @ Cars Done (NBT-EVO-ID4-AACP)", EVOID4,
+        "Для NBT EVO, на котором ещё стоит iDrive 4: Android Auto и Apple CarPlay, по кабелю или без него. Совсем новое.",
+        "Программа проверяет, что это действительно iDrive 4, и на другие ГУ ничего не устанавливает. SSH должен быть открыт. После установки ГУ перезапускается: около минуты нет экрана, парктроников и камеры, поэтому стойте на месте. Затем подключите телефон к Bluetooth автомобиля: Multimedia > Android Auto или Apple CarPlay > Open. Для беспроводного режима нужна антенна Wi-Fi автомобиля. Добавляются две собственные папки, файлы BMW не меняются. Удаление убирает их, затем выключите и включите зажигание. Автор называет 1.6 тестовой версией; три владельца сообщили, что CarPlay по кабелю с ней работает. Мы проверяли её только на симуляторе ГУ.",
+        new: true, app: Some(crate::evoid4::APP)),
     app!("app-evo-hud", Evo, "HUD Plus", "LeongKY (HUD Plus)", HUDPLUS,
         "Дополнительные страницы штатного HUD с индикатором переключения передач, навигацией и данными движения.",
         "Проверено на X5 F15 и 3 Series F30. Конфигурация HUD определяется автоматически. После перезапуска iDrive откройте «Мой автомобиль» → HUD Plus и включите HUD+ Enable. Перед обновлением или удалением снимите флажок. Удаление сохраняет настройки и перезапускает iDrive.",
@@ -2265,7 +2310,7 @@ impl Unit {
     }
     fn years(self) -> &'static str {
         match self {
-            Unit::Nbt => "iDrive 4, 2013–2016", Unit::Evo => "iDrive 5 и 6, 2016–2019",
+            Unit::Nbt => "iDrive 4, 2013–2016", Unit::Evo => "iDrive 5 и 6, 2016–2019; иногда iDrive 4",
             Unit::EntryNav2 => "iDrive 6 Entry, серии F и G", Unit::Mgu => "большинство G с 2019 г.",
         }
     }
@@ -2276,13 +2321,13 @@ impl Unit {
                 "1. Подключите ноутбук Windows к питанию и соедините его кабелем ENET с разъёмом OBD автомобиля.",
                 "2. Проверьте заряд АКБ или подключите зарядное устройство. Включите зажигание и дождитесь запуска iDrive.",
                 "3. Откройте SSH через «NBT — открыть SSH» (флешка с файлом HU Tool в USB подлокотника) или FeatureInstaller (FC).",
-                "4. Сохраните кодировку в E-Sys. В HU_NBT включите REMOTE_HMI и при наличии TERMINAL_UI. Некоторые ГУ работают без TERMINAL_UI. Не включайте принудительно.",
+                "4. Сохраните кодировку в E-Sys. В HU_NBT включите REMOTE_HMI. TERMINAL_UI не меняйте: после его включения в некоторых автомобилях экран iDrive стал чёрным.",
                 "5. Нажмите «Проверить», затем «Установить» у приложения. После перезапуска оставьте зажигание включённым на 2 минуты.",
                 "6. Извлеките флешку, подключите разблокированный iPhone и нажмите «Доверять». Первое подключение занимает до 3 минут.",
             ],
             Unit::Evo => &[
                 "1. Подключите ноутбук Windows к питанию, ENET к OBD. Проверьте АКБ, включите зажигание и дождитесь запуска iDrive.",
-                "2. Только для автомобилей с работающим CarPlay. Установщик не активирует CarPlay.",
+                "2. iDrive 5 и 6: только для автомобилей с работающим CarPlay, установщик его не активирует. iDrive 4: только NBT Evo ID4.",
                 "3. Расширенные настройки CarPlay и Android Auto несовместимы. Перед сменой нажмите «Удалить» у текущего приложения.",
                 "4. Откройте SSH одним из первых двух способов и введите пароль root выше.",
             ],
@@ -2422,7 +2467,7 @@ mod tests {
         use super::{Unit, APPS, EARLY};
         // every NBT EVO, EntryNav2 and iDrive 7/8 row says it; the original NBT's rows do not
         assert!(APPS.iter().all(|a| a.early() == (a.unit != Unit::Nbt)));
-        assert_eq!(APPS.iter().filter(|a| a.early()).count(), 20);
+        assert_eq!(APPS.iter().filter(|a| a.early()).count(), 21);
         let readme = include_str!("../README.md");
         assert!(readme.matches(EARLY).count() >= 6, "the README names the early-access line at the top and in each iDrive 6/7 section");
     }

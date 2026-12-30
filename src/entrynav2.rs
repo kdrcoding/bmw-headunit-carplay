@@ -4,7 +4,7 @@
 //! (docs/INSTALLATION.md of v1.1.0): copy to /tmp, md5sum -c, the loader check, `aa-supervisor --compat`, then the two
 //! folders copied while / is writable, read back with md5sum -c. Every command is a fixed text: nothing typed or read
 //! from the car goes into one.
-use crate::{ask, official_package, parse_df_avail, safe_name, Nbt, Opts, Package, LINK, R};
+use crate::{ask, official_package, parse_df_free, safe_name, Nbt, Opts, Package, LINK, R};
 use std::io::Write;
 use std::path::PathBuf;
 
@@ -155,7 +155,7 @@ fn install(nbt: &Nbt, data: &[u8], list: &[(String, String)]) -> R<bool> {
     if running(nbt)? {
         return Err(STOP_FIRST.into());
     }
-    match parse_df_avail(&nbt.read("df -k /")?) {
+    match parse_df_free(&nbt.read("df -k /")?) {
         Some(kb) if kb < MIN_FREE_KB => return Err(format!("Not enough space on the head unit: {} MB free, 16 MB needed. Nothing was written.", kb / 1024)),
         Some(kb) => println!("  ok      space: {} MB free", kb / 1024),
         None => return Err("Could not read the head unit's free space. Nothing was written.".into()),

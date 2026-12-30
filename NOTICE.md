@@ -41,9 +41,9 @@
 
 Используется EntryNav2-CarPlay от Oğuz Karcan (<https://github.com/oguzkarcan/EntryNav2-CarPlay>). При отсутствии на ПК скачивается официальный архив, другие файлы отвергаются.
 
-- Релиз: <https://github.com/oguzkarcan/EntryNav2-CarPlay/releases/tag/v0.4.3>
-- Файл: `entrynav2-carplay-v0.4.3-armhf.tar.gz`
-- SHA256: `05efaa655ad3395f3c2eecff8ef98f27475a1a405b438a9a903c4e1cd0c5f36d` (из SHA256SUMS релиза).
+- Релиз: <https://github.com/oguzkarcan/EntryNav2-CarPlay/releases/tag/v0.4.4>
+- Файл: `entrynav2-carplay-v0.4.4-armhf.tar.gz`
+- SHA256: `a82662b777af00682a9912d22e48c567a1db75ce0b66bbfc11ff9b1b59e24041` (из SHA256SUMS релиза).
 
 Передаётся без изменений; используются его собственные установщик и деинсталлятор. GNU General Public License v3.0 или более поздняя, за исключением платформенных файлов из EntryNav2-Android-Auto, оставшихся под PolyForm Noncommercial License 1.0.0; в целом не для коммерческого использования. См. LICENSE и THIRD_PARTY_NOTICES.md проекта.
 
@@ -102,17 +102,19 @@
 
 Каждый пакет — официальный релиз проекта, проверяемый по SHA256 и не изменяемый:
 
-- HUD Plus от LeongKY (<https://github.com/LeongKY/HUD-Plus>), v1.0.9, `HUD-Plus-v1.0.9-Windows.zip`, SHA256 `5ece1e36d96655446b741fc7f219297c07b601b48f5c482a5954f19a7f5f2cbb`. Установка собственным скриптом релиза на ГУ (часть, которую отправляет `scripts/Install-F15HudPlus.ps1`), с теми же подстановками, что в скрипте. MIT License; плагин меню (`src/hudplus_plugin.cpp`, `libHUDPlus.so`) — PolyForm Noncommercial License 1.0.0.
+- HUD Plus от LeongKY (<https://github.com/LeongKY/HUD-Plus>), v1.1.1, `HUD-Plus-v1.1.1-Windows.zip`, SHA256 `39a3aae2a60f83bdd1767aa2e7b85314d4965de81cd5361a9af9fb53ed0b65c7`. Установка собственным скриптом релиза на ГУ (часть, которую отправляет `scripts/Install-F15HudPlus.ps1`), с теми же подстановками, что в скрипте. MIT License; плагин меню (`src/hudplus_plugin.cpp`, `libHUDPlus.so`) — PolyForm Noncommercial License 1.0.0.
   Required Notice: Copyright 2026 nbtevo-carplay-advanced contributors.
   Required Notice: Copyright (c) 2026 nanaisu - NBT-AAD (https://github.com/Sq00ky/Supra-iDrive6-Android-Auto).
 - BoostDeck, ShiftDeck и Engine Fault Codes из EntryNav-Apps от CallMeLewis (<https://github.com/CallMeLewis/EntryNav-Apps>), v0.1.3, отдельные архивы `*-0.1.3-armhf.tar`, каждый устанавливается своим `setup.sh`. MIT License (Copyright (c) 2026 ID6 Apps contributors; полный текст в `packages/README.txt`).
-- myNBT Apps Manager от Kammelleon (<https://github.com/Kammelleon/myNBT-iD4-Apps>), v1.3.3, `myNBT-Apps-Manager-1.3.3.exe`, SHA256 `98fdc67ecbdfbee21f0d97a0f4a2a3f12033a5815de39e3fa8bc69368cfd053e`. Не входит в ZIP; скачивается по нажатию кнопки и запускается без изменений, самостоятельно устанавливает приложения. GPL-3.0-only с условием указания авторства; его модули чтения содержат компонент PolyForm Noncommercial 1.0.0, поэтому релиз в целом только для некоммерческого использования.
+- myNBT Apps Manager от Kammelleon (<https://github.com/Kammelleon/myNBT-iD4-Apps>), v1.4.2, `myNBT-Apps-Manager-1.4.2.exe`, SHA256 `bd521a1bbd98ba8ec9f8a43043718d7fccd1b34b01ae5a041fb13ee7061e6943`. Не входит в ZIP; скачивается по нажатию кнопки и запускается без изменений, самостоятельно устанавливает приложения. GPL-3.0-only с условием указания авторства; его модули чтения содержат компонент PolyForm Noncommercial 1.0.0, поэтому релиз в целом только для некоммерческого использования.
   Required Notice: Copyright (c) 2026 nanaisu - NBT-AAD (https://github.com/Sq00ky/Supra-iDrive6-Android-Auto).
 - ID6 Apps от CalgonDD (<https://github.com/CalgonDD/Custom-ID6-Apps>), v2.1.2, `ID6-App-Installer-Windows-x64.zip`, SHA256 `1cd04c79ca27ae0d0aa7b188797f2946ceb3a15e47aa913bc5f26d1ff2c475c8`. Не входит в ZIP; скачивается по нажатию кнопки, распаковывается без изменений рядом с приложением и запускается, самостоятельно устанавливает приложения. PolyForm Strict License 1.0.0 (бесплатно для личного использования; нельзя продавать, распространять копии или устанавливать за плату); сторонние лицензии находятся в его папке.
   Required Notice: Copyright (c) 2026 CalgonDD (https://github.com/CalgonDD/Custom-ID6-Apps).
 - mgu Store от Robert Nisipeanu и IterioDev (<https://github.com/robertnisipeanu/mgu-store>), Windows-установщик `mgu-install-windows-x64.exe.gz` из релиза `installer` (файл от 2026-12-27), SHA256 `04dddf7af23f71edbc8ed6d5b7173d147ebfaf9e0c2b69b42300efe7af783a07`. Не входит в ZIP; скачивается по нажатию, распаковывается без изменений рядом с приложением и открывается в отдельном окне. Устанавливает Store, который устанавливает приложения на автомобиль из источников их авторов. GPL-3.0-or-later; сторонние компоненты перечислены в `THIRD_PARTY_NOTICES.md`.
 - NBT-Evo SSH Unlocker от Xayanix (<https://github.com/Xayanix/nbt-evo-ssh-unlocker>), коммит `1791228bb5d8`, все три файла проверяются по SHA256 (`notices/PERMISSION-xayanix-nbt-evo-ssh-unlocker.txt`). Используется с разрешения автора, не входит в ZIP, скачивается по нажатию и запускается без изменений собственным лаунчером.
 - MGU-SSH от cauliflowermossgrape (<https://github.com/cauliflowermossgrape/idrive7-8-ssh-root>), v1.4.1, `MGU-SSH-windows.zip`, SHA256 `104c8d6e495646c381cf2c9a54b2ef9fec92984cd69e740a1ed458b94bf41e84`. Не входит в ZIP; скачивается по нажатию, распаковывается без изменений рядом с приложением и запускается, самостоятельно открывает root SSH; сохранённые ключи остаются в собственной папке. The Unlicense (общественное достояние).
+
+- NBT Evo ID4 от Kordoff @ Cars Done (<https://github.com/cars-done/NBT-EVO-ID4-AACP>), 1.6: загружается по нажатию кнопки, не входит в ZIP. Установщик и CarPlay — GPL-3.0, Android Auto и пункты меню — PolyForm Noncommercial 1.0.0. Подробно: [NOTICE.en.md](NOTICE.en.md).
 
 ## Папка packages в ZIP-релизе
 

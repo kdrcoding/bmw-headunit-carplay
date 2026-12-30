@@ -58,9 +58,9 @@ When Apple CarPlay is picked for an EntryNav2 head unit, the installer puts Entr
 (<https://github.com/oguzkarcan/EntryNav2-CarPlay>). It is not part of this program: the installer downloads the
 project's official release archive when it is not on the PC yet and refuses any other file.
 
-- release: <https://github.com/oguzkarcan/EntryNav2-CarPlay/releases/tag/v0.4.3>
-- file: `entrynav2-carplay-v0.4.3-armhf.tar.gz`
-- sha256: `05efaa655ad3395f3c2eecff8ef98f27475a1a405b438a9a903c4e1cd0c5f36d` (as published in the release's SHA256SUMS)
+- release: <https://github.com/oguzkarcan/EntryNav2-CarPlay/releases/tag/v0.4.4>
+- file: `entrynav2-carplay-v0.4.4-armhf.tar.gz`
+- sha256: `a82662b777af00682a9912d22e48c567a1db75ce0b66bbfc11ff9b1b59e24041` (as published in the release's SHA256SUMS)
 
 It is sent unchanged and its own installer and uninstaller do the work. It is licensed under the GNU General Public
 License v3.0 or later, except platform files derived from EntryNav2-Android-Auto, which stay under the PolyForm
@@ -142,17 +142,29 @@ its `cicaalive` and `dspload` come from AAPlugin and stay under the PolyForm Non
 
 Each is its project's official release, checked against its sha256 and never changed:
 
-- HUD Plus by LeongKY (<https://github.com/LeongKY/HUD-Plus>), release v1.0.9, `HUD-Plus-v1.0.9-Windows.zip`,
-  sha256 `5ece1e36d96655446b741fc7f219297c07b601b48f5c482a5954f19a7f5f2cbb`. Installed by the release's own head-unit
+- HUD Plus by LeongKY (<https://github.com/LeongKY/HUD-Plus>), release v1.1.1, `HUD-Plus-v1.1.1-Windows.zip`,
+  sha256 `39a3aae2a60f83bdd1767aa2e7b85314d4965de81cd5361a9af9fb53ed0b65c7`. Installed by the release's own head-unit
   script (the part `scripts/Install-F15HudPlus.ps1` sends to the car), filled in as that script fills it. MIT License;
   its menu plugin (`src/hudplus_plugin.cpp`, `libHUDPlus.so`) is under the PolyForm Noncommercial License 1.0.0.
   Required Notice: Copyright 2026 nbtevo-carplay-advanced contributors.
   Required Notice: Copyright (c) 2026 nanaisu - NBT-AAD (https://github.com/Sq00ky/Supra-iDrive6-Android-Auto).
+- NBT Evo ID4 by Kordoff @ Cars Done (<https://github.com/cars-done/NBT-EVO-ID4-AACP>), release v1.6-pre-release,
+  `NBT-Evo-ID4-1.6-pre-release-manual.zip`, sha256 `f7fe01e9e6e42622fd51430bdb3c8e0efb2bc57a392c57a61e7e831a5c159716`.
+  Downloaded on click, not in the release zip. Android Auto and the menu entries: PolyForm Noncommercial License 1.0.0 (free of
+  charge; never sold or bundled with anything sold); CarPlay (`nbt-carplay`): GPL-3.0-only. The licences, `NOTICE.md` and all
+  credits are inside the zip, the source is that repository at the release's tag.
+  `src/evoid4.rs` in this program is a Rust rewrite of the steps of its Windows installer (`installer/headunit.py`,
+  GPL-3.0-only, Copyright (C) 2026 Kordoff @ Cars Done), changed in December 2026.
+  Required Notice: Copyright (c) 2026 nanaisu - NBT-AAD (https://github.com/Sq00ky/Supra-iDrive6-Android-Auto).
+  Required Notice: Copyright (c) 2026 Valentin Radu <valentin.radu@valinet.ro>.
+  Required Notice: Copyright (c) 2026 Rainer Tok.
+  Required Notice: Copyright (c) 2026 JayJay3071 and the NBT Android Auto contributors.
+  Required Notice: Copyright (c) 2026 the NBT Android Auto contributors.
 - BoostDeck, ShiftDeck and Engine Fault Codes from EntryNav-Apps by CallMeLewis
   (<https://github.com/CallMeLewis/EntryNav-Apps>), release v0.1.3, each its own `*-0.1.3-armhf.tar`, installed by its
   own `setup.sh`. MIT License (Copyright (c) 2026 ID6 Apps contributors; full text in `packages/README.txt`).
-- myNBT Apps Manager by Kammelleon (<https://github.com/Kammelleon/myNBT-iD4-Apps>), release v1.3.3,
-  `myNBT-Apps-Manager-1.3.3.exe`, sha256 `98fdc67ecbdfbee21f0d97a0f4a2a3f12033a5815de39e3fa8bc69368cfd053e`.
+- myNBT Apps Manager by Kammelleon (<https://github.com/Kammelleon/myNBT-iD4-Apps>), release v1.4.2,
+  `myNBT-Apps-Manager-1.4.2.exe`, sha256 `bd521a1bbd98ba8ec9f8a43043718d7fccd1b34b01ae5a041fb13ee7061e6943`.
   Not in the release zip: downloaded when its button is clicked and opened unchanged; it installs the apps itself.
   GPL-3.0-only with an author attribution term; its readers contain a PolyForm Noncommercial 1.0.0 part, so a release
   as a whole is for noncommercial use only.

@@ -13,11 +13,11 @@ use crate::{official_package, Nbt, Opts, Package, LINK, R};
 use std::io::{Cursor, Read, Write};
 use std::path::PathBuf;
 
-pub const HUD_VERSION: &str = "1.0.9";
+pub const HUD_VERSION: &str = "1.1.1";
 pub const HUD_PACKAGE: Package = Package {
-    prefix: "hud-plus-v", ext: ".zip", file: "HUD-Plus-v1.0.9-Windows.zip",
-    url: "https://github.com/LeongKY/HUD-Plus/releases/download/v1.0.9/HUD-Plus-v1.0.9-Windows.zip",
-    sha256: "5ece1e36d96655446b741fc7f219297c07b601b48f5c482a5954f19a7f5f2cbb",
+    prefix: "hud-plus-v", ext: ".zip", file: "HUD-Plus-v1.1.1-Windows.zip",
+    url: "https://github.com/LeongKY/HUD-Plus/releases/download/v1.1.1/HUD-Plus-v1.1.1-Windows.zip",
+    sha256: "39a3aae2a60f83bdd1767aa2e7b85314d4965de81cd5361a9af9fb53ed0b65c7",
     sha_hook: "NBT_TEST_HUD_SHA256", url_hook: "NBT_HUD_URL", what: "HUD Plus package (NBT EVO)",
 };
 const HUD_DIR: &str = "/var/opt/hmi/data/ID5/Plugins/HUDPlus";
@@ -56,11 +56,11 @@ pub const ID6_PACKAGE: Package = Package {
 };
 const ID6_EXE: &str = "ID6 App Installer.exe";
 
-pub const MYNBT_VERSION: &str = "1.3.3";
+pub const MYNBT_VERSION: &str = "1.4.2";
 pub const MYNBT_PACKAGE: Package = Package {
-    prefix: "mynbt-apps-manager", ext: ".exe", file: "myNBT-Apps-Manager-1.3.3.exe",
-    url: "https://github.com/Kammelleon/myNBT-iD4-Apps/releases/download/v1.3.3/myNBT-Apps-Manager-1.3.3.exe",
-    sha256: "98fdc67ecbdfbee21f0d97a0f4a2a3f12033a5815de39e3fa8bc69368cfd053e",
+    prefix: "mynbt-apps-manager", ext: ".exe", file: "myNBT-Apps-Manager-1.4.2.exe",
+    url: "https://github.com/Kammelleon/myNBT-iD4-Apps/releases/download/v1.4.2/myNBT-Apps-Manager-1.4.2.exe",
+    sha256: "bd521a1bbd98ba8ec9f8a43043718d7fccd1b34b01ae5a041fb13ee7061e6943",
     sha_hook: "NBT_TEST_MYNBT_SHA256", url_hook: "NBT_MYNBT_URL", what: "myNBT Apps Manager (NBT)",
 };
 
@@ -633,14 +633,14 @@ mod tests {
         let opt = zip::write::SimpleFileOptions::default();
         let files: [(&str, &[u8]); 9] = [
             ("scripts/Install-F15HudPlus.ps1", ps1.as_bytes()),
-            ("plugin/HUDPlus.xml", b"<menu><label id=\"158\" text=\"V1.0.9\"/></menu>\r\n"),
+            ("plugin/HUDPlus.xml", b"<menu><label id=\"158\" text=\"V1.1.1\"/></menu>\r\n"),
             ("plugin/HUDPlus.manifest", b"<plugin><id>230</id></plugin>\n"),
             ("plugin/images/55001.png", b"png1"), ("plugin/images/55002.png", b"png2"),
             ("out/f15-hud-plus/libHUDPlus.so", b"P15"), ("out/f15-hud-plus/hudplus-worker.so", b"WORKER15"),
             ("out/f30-hud-plus/libHUDPlus.so", b"P30"), ("out/f30-hud-plus/hudplus-worker.so", b"WORKER30"),
         ];
         for (n, d) in files {
-            z.start_file(format!("HUD-Plus-v1.0.9-Windows/{n}"), opt).unwrap();
+            z.start_file(format!("HUD-Plus-v1.1.1-Windows/{n}"), opt).unwrap();
             z.write_all(d).unwrap();
         }
         z.finish().unwrap().into_inner()
@@ -705,7 +705,7 @@ mod tests {
         assert!(s.starts_with("op=Install p=Auto r=1 n="), "{s}");
         assert!(s.contains("        F15) plugin_offset=0; plugin_size=3; worker_offset=3; worker_size=8 ;;"), "{s}");
         assert!(s.contains("        F30) plugin_offset=11; plugin_size=3; worker_offset=14; worker_size=8 ;;"), "{s}");
-        assert!(s.contains("v=V1.0.9") && s.contains("<plugin><id>230</id></plugin>") && !s.contains('\r'));
+        assert!(s.contains("v=V1.1.1") && s.contains("<plugin><id>230</id></plugin>") && !s.contains('\r'));
         assert!(s.contains(&format!("n={} i=22/{}", payload.len(), payload.len() - 22)));
         assert_eq!(&payload[..22], b"P15WORKER15P30WORKER30");
         let (s, payload) = hud_script(&hud_zip(ps1), "Uninstall").unwrap();

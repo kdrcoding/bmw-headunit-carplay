@@ -5,20 +5,20 @@
 //! it), `install.sh --mode safe --dry-run`, `install.sh --mode safe` (which backs up every file it changes and leaves
 //! uninstall.sh next to the backup), then the files read back. Every command is a fixed text.
 use crate::entrynav2::{md5_line, reboot, tar_files, LIBS};
-use crate::{ask, official_package, parse_df_avail, safe_name, Nbt, Opts, Package, LINK, R};
+use crate::{ask, official_package, parse_df_free, safe_name, Nbt, Opts, Package, LINK, R};
 use std::io::{Read, Write};
 use std::path::PathBuf;
 
-pub const VERSION: &str = "0.4.3";
+pub const VERSION: &str = "0.4.4";
 /// where its author wants feedback and bug reports
 pub const PROJECT: &str = "https://github.com/oguzkarcan/EntryNav2-CarPlay";
 pub const PACKAGE: Package = Package {
     prefix: "entrynav2-carplay-v",
     ext: ".tar.gz",
-    file: "entrynav2-carplay-v0.4.3-armhf.tar.gz",
-    url: "https://github.com/oguzkarcan/EntryNav2-CarPlay/releases/download/v0.4.3/entrynav2-carplay-v0.4.3-armhf.tar.gz",
+    file: "entrynav2-carplay-v0.4.4-armhf.tar.gz",
+    url: "https://github.com/oguzkarcan/EntryNav2-CarPlay/releases/download/v0.4.4/entrynav2-carplay-v0.4.4-armhf.tar.gz",
     // as published in the release's SHA256SUMS
-    sha256: "05efaa655ad3395f3c2eecff8ef98f27475a1a405b438a9a903c4e1cd0c5f36d",
+    sha256: "a82662b777af00682a9912d22e48c567a1db75ce0b66bbfc11ff9b1b59e24041",
     sha_hook: "NBT_TEST_ENCP_SHA256",
     url_hook: "NBT_ENCP_URL",
     what: "Apple CarPlay package (EntryNav2)",
@@ -135,7 +135,7 @@ fn install(nbt: &Nbt, gz: &[u8], list: &[(String, String)]) -> R<bool> {
         }
         return Err(OTHER_VERSION.into());
     }
-    match parse_df_avail(&nbt.read("df -k /")?) {
+    match parse_df_free(&nbt.read("df -k /")?) {
         Some(kb) if kb < MIN_FREE_KB => return Err(format!("Not enough space on the head unit: {} MB free, 8 MB needed. Nothing was written.", kb / 1024)),
         Some(kb) => println!("  ok      space: {} MB free", kb / 1024),
         None => return Err("Could not read the head unit's free space. Nothing was written.".into()),
